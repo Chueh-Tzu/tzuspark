@@ -42,9 +42,11 @@
   }
   function statusLabel(value) {
     return ({
-      placed: t("待確認", "Placed"),
-      paid: t("已付款", "Paid"),
+      placed: t("待確認付款", "Awaiting payment"),
+      paid: t("已確認付款", "Payment confirmed"),
+      ready: t("待出貨", "Ready to ship"),
       shipped: t("已出貨", "Shipped"),
+      arrived: t("已到貨", "Arrived"),
       completed: t("已完成", "Completed"),
       cancelled: t("已取消", "Cancelled"),
       active: t("上架", "Listed"),
@@ -90,7 +92,7 @@
       ["shipped", "已出貨", "Shipped"],
       ["completed", "已完成", "Completed"]
     ];
-    const rank = { placed: 0, paid: 1, shipped: 2, completed: 3 };
+    const rank = { placed: 0, paid: 1, ready: 1, shipped: 2, arrived: 2, completed: 3 };
     const history = Array.isArray(order.history) && order.history.length ? order.history : [{ status: "placed", at: order.createdAt }];
     const when = {};
     history.forEach((entry) => { if (entry && entry.status) when[entry.status] = entry.at; });
@@ -153,6 +155,7 @@
     order.items.forEach((item) => extra.append(el("p", "", nameOf(item) + " × " + item.qty + " · " + money(item.price * item.qty))));
     if (order.fee) extra.append(el("p", "", t("平台手續費 ", "Platform fee ") + money(order.fee)));
     if (order.shipMethod) extra.append(el("p", "", t(order.shipMethod === "delivery" ? "宅配 · 運費 " : "面交 · 運費 ", order.shipMethod === "delivery" ? "Delivery · Shipping " : "Pickup · Shipping ") + money(order.shipping || 0)));
+    if (order.shipDate) extra.append(el("p", "", t("出貨日期 ", "Ship date ") + order.shipDate + (order.arrivalDate ? t(" · 抵達日期 ", " · Arrival date ") + order.arrivalDate : "")));
     if (order.receiver) {
       extra.append(el("p", "", t("收件人 ", "Recipient ") + order.receiver.name));
       extra.append(el("p", "", t("連絡電話 ", "Phone ") + order.receiver.phone));
@@ -702,6 +705,16 @@
     const form = root.querySelector("#shop-form");
     const body = root.querySelector("#shop-inventory");
     const orders = root.querySelector("#shop-seller-orders");
+    let deskNote = "";
+    let deskTimer = 0;
+    function notify(cn, en) {
+      deskNote = t(cn, en);
+      clearTimeout(deskTimer);
+      deskTimer = setTimeout(() => {
+        deskNote = "";
+        render();
+      }, 4200);
+    }
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const data = state();
@@ -783,50 +796,133 @@
         body.append(row);
       });
       orders.replaceChildren();
+      if (deskNote) orders.append(el("p", "desk-note", deskNote));
       if (!data.orders.length) {
         orders.append(el("p", "hint", t("還沒有買家訂單。", "No buyer orders yet.")));
         return;
       }
+      const wrap = el("div", "desk-wrap");
+      const table = document.createElement("table");
+      table.className = "desk-table";
+      const head = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      [["訂單編號", "Order no."], ["買家", "Buyer"], ["賣家", "Seller"], ["狀態", "Status"], ["金額", "Amount"], ["下單時間", "Placed"], ["明細", "Details"], ["訂單處理狀態", "Order action"]].forEach(([cn, en]) => {
+        headRow.append(el("th", "", t(cn, en)));
+      });
+      head.append(headRow);
+      const tableBody = document.createElement("tbody");
       data.orders.forEach((order) => {
-        const card = el("article", "shop-order");
-        const total = orderTotal(order);
-        card.append(el("strong", "", order.id + " · " + (order.buyerName || order.buyerEmail) + " · " + statusLabel(order.status)));
-        card.append(el("p", "hint", new Date(order.createdAt).toLocaleString() + " · " + money(total)));
-        if (order.fee) card.append(el("p", "hint", t("平台手續費 " + money(order.fee), "Platform fee " + money(order.fee))));
-        if (order.shipMethod) card.append(el("p", "hint", t((order.shipMethod === "delivery" ? "宅配 · 運費 " : "面交 · 運費 ") + money(order.shipping || 0), (order.shipMethod === "delivery" ? "Delivery · Shipping " : "Pickup · Shipping ") + money(order.shipping || 0))));
-        if (order.receiver) card.append(el("p", "hint", t("收件人 " + order.receiver.name + " · " + order.receiver.phone + " · " + order.receiver.address, "Recipient " + order.receiver.name + " · " + order.receiver.phone + " · " + order.receiver.address)));
-        order.items.forEach((item) => card.append(el("p", "", nameOf(item) + " × " + item.qty)));
-        const actions = el("div", "shop-actions");
-        const steps = {
-          placed: [["paid", "確認付款", "Mark paid"], ["cancelled", "取消", "Cancel"]],
-          paid: [["shipped", "出貨", "Ship"], ["cancelled", "取消", "Cancel"]],
-          shipped: [["completed", "完成", "Complete"]]
-        }[order.status] || [];
-        steps.forEach(([status, cn, en]) => {
-          const button = el("button", "btn btn-line", t(cn, en));
+        const row = document.createElement("tr");
+        const when = stamp(order.createdAt);
+        const sellerName = (order.items[0] && order.items[0].seller) || "TzuSpark";
+        const detail = el("td", "desk-detail");
+        order.items.forEach((item) => detail.append(el("div", "", nameOf(item) + " × " + item.qty)));
+        if (order.shipMethod === "delivery" && order.receiver) detail.append(el("div", "", t("宅配 · ", "Delivery · ") + order.receiver.name + " · " + order.receiver.phone + " · " + order.receiver.address));
+        else if (order.shipMethod === "pickup") detail.append(el("div", "", t("面交", "Pickup")));
+        else if (order.shipMethod === "delivery") detail.append(el("div", "", t("宅配", "Delivery")));
+        if (order.shipDate) detail.append(el("div", "", t("出貨日期 ", "Ship date ") + order.shipDate + t(" · 抵達日期 ", " · Arrival date ") + (order.arrivalDate || "")));
+        const actionCell = document.createElement("td");
+        const action = orderAction(order);
+        if (!action) actionCell.append(el("span", "desk-dash", "—"));
+        else {
+          const button = el("button", "desk-action", t(action.cn, action.en));
           button.type = "button";
           button.addEventListener("click", () => {
-            if (!Array.isArray(order.history)) order.history = [{ status: "placed", at: order.createdAt }];
-            order.history.push({ status: status, at: new Date().toISOString() });
-            order.status = status;
-            if (status === "cancelled") {
-              order.items.forEach((item) => {
-                const product = data.products.find((row) => row.id === item.id);
-                if (!product) return;
-                product.stock += item.qty;
-                product.sold = Math.max(0, product.sold - item.qty);
-              });
-            }
-            save(data);
-            render();
+            if (action.status === "ready") openShipDialog(order);
+            else moveOrder(order, action.status, action.notice);
           });
-          actions.append(button);
+          actionCell.append(button);
+        }
+        [order.id, order.buyerName || order.buyerEmail || "—", sellerName, statusLabel(order.status), money(orderTotal(order)), when ? when.day + " " + when.time : ""].forEach((value) => {
+          row.append(el("td", "", value));
         });
-        card.append(actions);
-        orders.append(card);
+        row.append(detail, actionCell);
+        tableBody.append(row);
       });
+      table.append(head, tableBody);
+      wrap.append(table);
+      orders.append(wrap);
+    }
+    function orderAction(order) {
+      return ({
+        placed: { status: "paid", cn: "確認付款", en: "Confirm payment", notice: ["訂單狀態已更新。", "Order status updated."] },
+        paid: { status: "ready", cn: "標記可出貨", en: "Mark ready to ship" },
+        ready: { status: "shipped", cn: "確認出貨", en: "Confirm shipment", notice: ["訂單狀態已更新。", "Order status updated."] },
+        shipped: { status: "arrived", cn: "標記已到貨", en: "Mark arrived", notice: ["訂單狀態已更新。", "Order status updated."] },
+        arrived: { status: "completed", cn: "標記訂單完成", en: "Mark complete", notice: ["訂單狀態已更新。", "Order status updated."] }
+      })[order.status] || null;
+    }
+    function moveOrder(order, status, notice, extra) {
+      const data = state();
+      const live = data.orders.find((row) => row.id === order.id);
+      if (!live) return;
+      if (!Array.isArray(live.history)) live.history = [{ status: "placed", at: live.createdAt }];
+      live.history.push({ status: status, at: new Date().toISOString() });
+      live.status = status;
+      if (extra) Object.assign(live, extra);
+      save(data);
+      if (notice) notify(notice[0], notice[1]);
+      render();
+    }
+    function dayKey(date) {
+      const pad = (value) => String(value).padStart(2, "0");
+      return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+    }
+    function openShipDialog(order) {
+      const created = new Date(order.createdAt);
+      const orderDay = dayKey(created);
+      const next = new Date(created.getTime());
+      next.setDate(next.getDate() + 1);
+      const arrivalFloor = dayKey(next);
+      const overlay = el("div", "ship-dialog");
+      const card = el("div", "ship-card");
+      card.append(el("h3", "", t("標記可出貨", "Mark ready to ship")));
+      card.append(el("p", "", order.id + " · " + order.items.map((item) => nameOf(item) + " × " + item.qty).join(t("、", ", "))));
+      if (order.shipMethod === "delivery" && order.receiver) card.append(el("p", "", order.receiver.name + " · " + order.receiver.phone + " · " + order.receiver.address));
+      else if (order.shipMethod === "pickup") card.append(el("p", "", t("面交", "Pickup")));
+      card.append(el("p", "", t("出貨日最早可選下單當天。抵達日最早為下單隔天，更早的日期不能選。", "The ship date can start on the order day. The arrival date starts the next day. Earlier dates cannot be selected.")));
+      const shipLabel = document.createElement("label");
+      shipLabel.append(bilingual("span", "出貨日期", "Ship date"));
+      const shipInput = document.createElement("input");
+      shipInput.type = "date";
+      shipInput.min = orderDay;
+      shipInput.value = orderDay;
+      shipLabel.append(shipInput);
+      const arriveLabel = document.createElement("label");
+      arriveLabel.append(bilingual("span", "抵達日期", "Arrival date"));
+      const arriveInput = document.createElement("input");
+      arriveInput.type = "date";
+      arriveInput.min = arrivalFloor;
+      arriveInput.value = arrivalFloor;
+      arriveLabel.append(arriveInput);
+      shipInput.addEventListener("change", () => {
+        const floor = shipInput.value && shipInput.value > arrivalFloor ? shipInput.value : arrivalFloor;
+        arriveInput.min = floor;
+        if (!arriveInput.value || arriveInput.value < floor) arriveInput.value = floor;
+      });
+      const actions = el("div", "ship-actions");
+      const confirm = el("button", "desk-action", t("確認日期", "Confirm dates"));
+      confirm.type = "button";
+      const cancel = el("button", "btn btn-line", t("取消", "Cancel"));
+      cancel.type = "button";
+      cancel.addEventListener("click", () => overlay.remove());
+      confirm.addEventListener("click", () => {
+        if (!shipInput.value || shipInput.value < orderDay || !arriveInput.value || arriveInput.value < arriveInput.min) {
+          notify("請選擇有效的出貨日期與抵達日期。", "Choose a valid ship date and arrival date.");
+          render();
+          return;
+        }
+        overlay.remove();
+        moveOrder(order, "ready", ["已標記可出貨，並記錄出貨日期與抵達日期。", "Marked ready to ship, with the ship date and arrival date saved."], { shipDate: shipInput.value, arrivalDate: arriveInput.value });
+      });
+      actions.append(confirm, cancel);
+      card.append(shipLabel, arriveLabel, actions);
+      overlay.append(card);
+      overlay.addEventListener("click", (event) => { if (event.target === overlay) overlay.remove(); });
+      document.body.append(overlay);
     }
     document.addEventListener("tzuspark-locale", render);
+    document.addEventListener("tz-locale", render);
     window.addEventListener("tzuspark-shop", render);
     render();
   }

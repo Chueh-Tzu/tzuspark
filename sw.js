@@ -1,4 +1,4 @@
-const CACHE = "tzuspark-v23";
+const CACHE = "tzuspark-v25";
 const FILES = [
   "./",
   "./index.html",
