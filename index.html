@@ -1022,6 +1022,139 @@
       appearance: none !important;
       -webkit-tap-highlight-color: transparent;
     }
+    body.view-page #order.is-shown h2 { display: block; }
+    .shop-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .shop-tools button { border: 1px solid #ead7d2; background: #fff; color: var(--wine); border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; }
+    .shop-tools button.is-on { background: var(--wine); color: #fff; border-color: var(--wine); }
+    .shop-note { color: #7d6670; margin: 0 0 16px; }
+    .shop-toast {
+      position: fixed;
+      z-index: 200;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f8a3b;
+      color: #fff;
+      border-radius: 14px;
+      max-width: min(560px, calc(100% - 32px));
+      padding: 14px 28px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(31, 138, 59, .28);
+    }
+    .shop-toast[hidden] { display: none; }
+    .shop-browse { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: start; }
+    .shop-filters, .shop-card, .shop-line, .shop-order { background: #fff; border-radius: 18px; box-shadow: 0 10px 28px rgba(107, 42, 54, .08); }
+    .shop-filters { padding: 22px 20px; }
+    .shop-filters h2 { margin: 0 0 16px; color: #243f73; font-size: 28px; }
+    .shop-filters label { display: block; margin: 12px 0 6px; color: #3d3a3a; font-weight: 700; }
+    .shop-filters input, .shop-filters select { width: 100%; box-sizing: border-box; border: 1px solid #e4e0ea; border-radius: 10px; padding: 11px 12px; background: #fff; }
+    .shop-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .shop-filters label.shop-check { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .shop-check input { width: auto; }
+    .shop-clear { width: 100%; margin-top: 16px; border: 1px solid #d9d3e4; background: #fff; color: #243f73; border-radius: 999px; padding: 11px 16px; font-weight: 700; cursor: pointer; }
+    .shop-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .shop-head h2 { margin: 0; color: #243f73; }
+    .shop-lead { color: #6d6470; margin: 6px 0 16px; }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .shop-card { overflow: hidden; display: flex; flex-direction: column; min-height: 100%; }
+    .shop-photo { height: 210px; display: grid; place-items: center; }
+    .shop-photo img { width: 96px; height: 96px; object-fit: contain; border-radius: 50%; background: rgba(255,255,255,.82); }
+    .shop-photo.ginger { background: linear-gradient(#f8e7a8, #e7b14a); }
+    .shop-photo.cran { background: linear-gradient(#f7b7c2, #d94b5c); }
+    .shop-photo.lime { background: linear-gradient(#e4f4b4, #8fbe3a); }
+    .shop-photo.cherry { background: linear-gradient(#f7c3de, #c44b8a); }
+    .shop-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .shop-meta, .shop-stock { margin: 0; color: #8a808c; font-size: 14px; }
+    .shop-title { margin: 4px 0; color: #2c241c; font-size: 22px; line-height: 1.35; }
+    .shop-price { margin: 8px 0; color: #1e3a5f; font-size: 28px; font-weight: 700; }
+    .shop-buy { margin-top: auto; align-self: center; border: 0; background: #c6a15a; color: #fff; border-radius: 999px; padding: 12px 26px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; }
+    .shop-buy:disabled { opacity: .45; cursor: default; }
+    .shop-order { display: block; padding: 22px 22px 8px; margin: 14px 0 0; }
+    .track-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 6px 12px 22px; overflow: hidden; }
+    .track-step { position: relative; text-align: center; }
+    .track-step::before { content: ""; position: absolute; top: 15px; right: 50%; left: -50%; height: 3px; background: #f0d5d8; }
+    .track-step:first-child::before { display: none; }
+    .track-step.is-done::before, .track-step.is-current::before { background: var(--wine); }
+    .track-dot { position: relative; z-index: 1; width: 32px; height: 32px; margin: 0 auto 8px; border: 2px solid #e7cfd3; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #fff; }
+    .track-dot svg { width: 16px; height: 16px; }
+    .track-step.is-done .track-dot, .track-step.is-current .track-dot { background: var(--wine); border-color: var(--wine); }
+    .track-label { display: block; color: #8a808c; font-size: 14px; font-weight: 700; }
+    .track-step.is-done .track-label, .track-step.is-current .track-label { color: var(--wine); }
+    .track-product { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 4px 0 8px; }
+    .track-name { display: block; color: #2c241c; font-size: 18px; }
+    .track-detail { border: 1.5px solid #e7cfd3; background: #fff; color: #5c4a62; border-radius: 999px; padding: 10px 18px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .track-timeline { margin: 8px 0 12px; }
+    .track-event { display: grid; grid-template-columns: 78px 22px minmax(0, 1fr); gap: 10px; min-height: 54px; }
+    .track-when { color: #8a808c; font-size: 12px; line-height: 1.35; text-align: right; }
+    .track-rail { position: relative; }
+    .track-rail::before { content: ""; position: absolute; top: 14px; bottom: -8px; left: 50%; width: 2px; background: #ead7db; transform: translateX(-50%); }
+    .track-event:last-child .track-rail::before { display: none; }
+    .track-node { position: relative; z-index: 1; width: 12px; height: 12px; margin: 4px auto 0; border-radius: 50%; background: #e7cfd3; }
+    .track-event.is-done .track-node { background: var(--gold); }
+    .track-event.is-current .track-node { background: var(--wine); box-shadow: 0 0 0 4px #f8e7ea; }
+    .track-event.is-current strong { color: var(--wine); }
+    .track-event.is-wait, .track-event.is-wait strong { color: #b9a8ac; }
+    .track-extra { margin: 0 0 14px 110px; color: #5c5360; }
+    .track-extra p { margin: 4px 0; }
+    .track-total { color: #1e3a5f; font-weight: 700; }
+    #shop-orders { padding-bottom: 72px; }
+    .shop-line-photo { width: 72px; height: 72px; border-radius: 14px; display: grid; place-items: center; }
+    .shop-line-photo img { width: 50px; height: 50px; object-fit: contain; border-radius: 50%; background: rgba(255,255,255,.82); }
+    .shop-line-photo.ginger { background: linear-gradient(#f8e7a8, #e7b14a); }
+    .shop-line-photo.cran { background: linear-gradient(#f7b7c2, #d94b5c); }
+    .shop-line-photo.lime { background: linear-gradient(#e4f4b4, #8fbe3a); }
+    .shop-line-photo.cherry { background: linear-gradient(#f7c3de, #c44b8a); }
+    .shop-line-name strong { display: block; color: #2c241c; font-size: 17px; }
+    .shop-line-amount { margin: 0; color: #1e3a5f; font-size: 16px; font-weight: 700; text-align: right; white-space: nowrap; }
+    .shop-fee-banner { margin: 0 0 18px; padding: 14px 18px; background: #fbf6ef; border: 1px solid #ead7c4; border-radius: 14px; color: var(--wine); font-weight: 700; }
+    #shop-cart h2, #shop-pay h2 { margin: 4px 0 16px; color: #243f73; font-size: 32px; }
+    .shop-select-all { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 8px 16px; border: 1.5px solid #c9bdd0; border-radius: 999px; background: #fff; color: #243f73; font-weight: 700; }
+    .shop-select-all input, .shop-pick input, .pay-ship input { accent-color: var(--wine); width: 16px; height: 16px; }
+    .shop-table-wrap { overflow-x: auto; background: #fff; border-radius: 18px; box-shadow: 0 10px 28px rgba(107, 42, 54, .08); }
+    .shop-table { min-width: 760px; }
+    .pay-table { min-width: 640px; }
+    .shop-table-head, .shop-table-row { display: grid; grid-template-columns: 72px 96px minmax(140px, 1fr) 88px 120px 100px 100px; gap: 8px; align-items: center; padding: 14px 16px; }
+    .pay-table .shop-table-head, .pay-table .shop-table-row { grid-template-columns: 96px minmax(160px, 1fr) 88px 140px; }
+    .shop-table-head { background: #f7f1ea; color: #243f73; font-size: 14px; font-weight: 700; border-radius: 18px 18px 0 0; }
+    .shop-table-row + .shop-table-row { border-top: 1px solid #f3e7ea; }
+    .shop-pick, .shop-qty { display: flex; justify-content: center; }
+    .shop-qty { color: #2c241c; font-weight: 700; }
+    .shop-qty input { width: 68px; border: 1px solid #e4e0ea; border-radius: 10px; padding: 8px; text-align: center; }
+    .shop-ghost, .shop-back { border: 1.5px solid #243f73; background: #fff; color: #243f73; border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .shop-back { padding: 12px 22px; }
+    .shop-sum-stack { display: grid; justify-items: end; gap: 6px; margin: 18px 4px 0; color: #5c5360; font-weight: 700; }
+    .shop-sum-stack p { margin: 0; }
+    .shop-due { color: #1e3a5f; font-size: 22px; }
+    #shop-cart, #shop-pay, #shop-orders { padding-bottom: 72px; }
+    .shop-cart-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
+    .shop-cart-actions .shop-buy, .pay-actions .shop-buy { margin-top: 0; }
+    .pay-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-top: 22px; }
+    .pay-foot .shop-sum-stack { margin: 0; min-width: 220px; }
+    .pay-freight.is-on { color: var(--wine); }
+    .pay-ship { border: 0; margin: 0; padding: 0; }
+    .pay-ship legend { color: #243f73; font-weight: 700; margin-bottom: 8px; }
+    .pay-ship label { display: flex; align-items: center; gap: 8px; margin: 8px 0; color: #2c241c; font-weight: 700; }
+    .pay-hint { margin: 4px 0 0; color: #6d6470; }
+    .pay-address { display: grid; gap: 12px; margin-top: 14px; padding: 16px; max-width: 480px; background: #fff; border: 1px solid #ead7d2; border-radius: 16px; box-shadow: 0 10px 28px rgba(107, 42, 54, .08); }
+    .pay-address[hidden] { display: none; }
+    .pay-address-title { margin: 0; color: var(--wine); font-weight: 700; }
+    .pay-address label { display: grid; gap: 6px; color: #243f73; font-weight: 700; }
+    .pay-address input, .pay-address textarea { width: 100%; box-sizing: border-box; border: 1px solid #e4e0ea; border-radius: 10px; padding: 10px 12px; font: inherit; color: #2c241c; background: #fff; }
+    .pay-address textarea { min-height: 78px; resize: vertical; }
+    .pay-address .is-missing { border-color: var(--wine); }
+    .pay-actions { display: flex; justify-content: flex-start; gap: 12px; margin-top: 28px; }
+    @media (max-width: 720px) {
+      .pay-foot { flex-direction: column; align-items: stretch; }
+      .pay-foot .shop-sum-stack { justify-items: end; }
+    }
+    .shop-text { border: 0; background: transparent; color: var(--wine); font-weight: 700; cursor: pointer; }
+    .shop-empty { color: #6d6470; }
+    @media (max-width: 980px) {
+      .shop-browse, .shop-grid { grid-template-columns: 1fr; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -1085,6 +1218,7 @@
               <div class="drop-menu">
                 <a href="#products"><span class="zh">產品介紹</span><span class="en">Our Products</span></a>
                 <a href="#details"><span class="zh">產品資訊</span><span class="en">Product Details</span></a>
+                <a href="#order"><span class="zh">產品訂購</span><span class="en">Order</span></a>
               </div>
             </div>
             <div class="drop">
@@ -1326,6 +1460,53 @@ Connecting Tomorrow.</p>
             <h3><span class="zh">黑櫻桃</span><span class="en">Black Cherry</span></h3>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="shop" id="order">
+      <div class="wrap">
+        <div class="shop-tools">
+          <button type="button" data-shop="browse" class="is-on"><span class="zh">瀏覽商品</span><span class="en">Browse</span></button>
+          <button type="button" data-shop="cart"><span class="zh">購物車</span><span class="en">Cart</span> <span id="shop-cart-count"></span></button>
+          <button type="button" data-shop="orders"><span class="zh">我的訂單</span><span class="en">My orders</span></button>
+        </div>
+        <p class="shop-note" id="shop-note"></p>
+        <div id="shop-browse" class="shop-browse">
+          <aside class="shop-filters">
+            <h2><span class="zh">篩選</span><span class="en">Filter</span></h2>
+            <label for="shop-search"><span class="zh">搜尋商品名稱</span><span class="en">Search by name</span></label>
+            <input id="shop-search" type="search" autocomplete="off">
+            <label for="shop-category"><span class="zh">分類</span><span class="en">Category</span></label>
+            <select id="shop-category">
+              <option value="">全部分類 / All categories</option>
+              <option value="soda">氣泡汽水 / Sparkling soda</option>
+              <option value="gift">禮盒 / Gift set</option>
+            </select>
+            <div class="shop-prices">
+              <div>
+                <label for="shop-min"><span class="zh">最低價</span><span class="en">Min price</span></label>
+                <input id="shop-min" type="number" min="0">
+              </div>
+              <div>
+                <label for="shop-max"><span class="zh">最高價</span><span class="en">Max price</span></label>
+                <input id="shop-max" type="number" min="0">
+              </div>
+            </div>
+            <label class="shop-check"><input id="shop-stock" type="checkbox"><span class="zh">只有庫存</span><span class="en">In stock only</span></label>
+            <button type="button" class="shop-clear" id="shop-clear"><span class="zh">清除篩選</span><span class="en">Clear filters</span></button>
+          </aside>
+          <div>
+            <div class="shop-head">
+              <h2><span class="zh">瀏覽商品</span><span class="en">Browse products</span></h2>
+              <p class="shop-stock" id="shop-count"></p>
+            </div>
+            <p class="shop-lead"><span class="zh">四款全天然氣泡汽水。登入後可以加入購物車並下單。</span><span class="en">Four all-natural sparkling sodas. Sign in to add them to the cart and place an order.</span></p>
+            <div class="shop-grid" id="shop-grid"></div>
+          </div>
+        </div>
+        <div id="shop-cart" hidden></div>
+        <div id="shop-pay" hidden></div>
+        <div id="shop-orders" hidden></div>
       </div>
     </section>
 
@@ -1634,6 +1815,7 @@ Connecting Tomorrow.</p>
       ["產品", "Products", "#products", "薑汁、蔓越莓薑汁、萊姆、黑櫻桃", "Ginger Ale, Cranberry, Lime, Black Cherry"],
       ["產品介紹", "Our Products", "#products", "薑汁、蔓越莓薑汁、萊姆、黑櫻桃", "Ginger Ale, Cranberry, Lime, Black Cherry"],
       ["產品資訊", "Product Details", "#details", "成分、罐裝規格、風味", "Ingredients, can size, tasting notes"],
+      ["產品訂購", "Order", "#order", "瀏覽、購物車、下單", "Browse, cart, and checkout"],
       ["ESG", "ESG", "#esg", "環境、社會、治理", "Environment, social, and governance"],
       ["環境", "Environment", "#esg-environment", "天然原料，無人工色素", "Natural ingredients, no artificial colors"],
       ["社會", "Social", "#esg-social", "小批量與每一則留言", "Small runs and every note"],
@@ -1672,6 +1854,7 @@ Connecting Tomorrow.</p>
       oem: ["公司介紹", "Company", "代工服務", "OEM Services"],
       products: ["產品", "Products", "產品介紹", "Our Products"],
       details: ["產品", "Products", "產品資訊", "Product Details"],
+      order: ["產品", "Products", "產品訂購", "Order"],
       esg: ["ESG", "ESG", "ESG", "ESG"],
       "esg-environment": ["ESG", "ESG", "環境", "Environment"],
       "esg-social": ["ESG", "ESG", "社會", "Social"],
@@ -1881,5 +2064,6 @@ Connecting Tomorrow.</p>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
   <script src="./supabase-live.js"></script>
+  <script src="./shop.js"></script>
 </body>
 </html>

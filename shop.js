@@ -1,0 +1,839 @@
+(function () {
+  const KEY = "tzuspark-shop-v1";
+  const CART = "tzuspark-cart-v1";
+  const tones = ["ginger", "cran", "lime", "cherry"];
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || { products: [], orders: [] }; }
+    catch (err) { return { products: [], orders: [] }; }
+  }
+  function write(data) {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    window.dispatchEvent(new Event("tzuspark-shop"));
+  }
+  function id() {
+    return "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+  function seed() {
+    return [
+      { id: "tz-ginger", sku: "TZ-GA", nameZh: "薑汁汽水", nameEn: "Ginger Ale", category: "soda", price: 45, stock: 12, sold: 0, descZh: "溫暖薑味，收尾乾淨。", descEn: "Warm ginger with a clean finish.", tone: "ginger", status: "active", seller: "TzuSpark" },
+      { id: "tz-cran", sku: "TZ-CG", nameZh: "蔓越莓薑汁汽水", nameEn: "Cranberry Ginger Ale", category: "soda", price: 48, stock: 8, sold: 0, descZh: "酸甜蔓越莓，托著薑味氣泡。", descEn: "Tart cranberry with ginger sparkle.", tone: "cran", status: "active", seller: "TzuSpark" },
+      { id: "tz-lime", sku: "TZ-LM", nameZh: "萊姆", nameEn: "Lime", category: "soda", price: 45, stock: 10, sold: 0, descZh: "萊姆清新，收尾爽口。", descEn: "Zesty lime with a crisp finish.", tone: "lime", status: "active", seller: "TzuSpark" },
+      { id: "tz-cherry", sku: "TZ-BC", nameZh: "黑櫻桃", nameEn: "Black Cherry", category: "soda", price: 48, stock: 6, sold: 0, descZh: "熟成黑櫻桃，順口清爽。", descEn: "Ripe black cherry, smooth and refreshing.", tone: "cherry", status: "active", seller: "TzuSpark" }
+    ];
+  }
+  function state() {
+    const data = read();
+    if (!Array.isArray(data.products) || !data.products.length) {
+      data.products = seed();
+      data.orders = data.orders || [];
+      write(data);
+    }
+    return data;
+  }
+  function save(data) { write(data); }
+  function zh() { return document.documentElement.getAttribute("data-locale") !== "en"; }
+  function t(cn, en) { return zh() ? cn : en; }
+  function nameOf(item) { return zh() ? item.nameZh : item.nameEn; }
+  function categoryLabel(value) {
+    if (value === "soda") return t("氣泡汽水", "Sparkling soda");
+    if (value === "gift") return t("禮盒", "Gift set");
+    return value || t("其他", "Other");
+  }
+  function statusLabel(value) {
+    return ({
+      placed: t("待確認", "Placed"),
+      paid: t("已付款", "Paid"),
+      shipped: t("已出貨", "Shipped"),
+      completed: t("已完成", "Completed"),
+      cancelled: t("已取消", "Cancelled"),
+      active: t("上架", "Listed"),
+      hidden: t("下架", "Hidden")
+    })[value] || value;
+  }
+  const FEE = 10;
+  const SHIP = 80;
+  function money(value) {
+    const amount = Number(value || 0).toLocaleString();
+    return t("台幣 " + amount + " 元", "TWD " + amount);
+  }
+  function goodsTotal(items) {
+    return items.reduce((sum, item) => sum + item.price * item.qty, 0);
+  }
+  function orderTotal(order) {
+    return goodsTotal(order.items) + (order.fee || 0) + (order.shipping || 0);
+  }
+  function stamp(iso) {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return null;
+    const pad = (value) => String(value).padStart(2, "0");
+    return { day: date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate()), time: pad(date.getHours()) + ":" + pad(date.getMinutes()) };
+  }
+  function checkIcon() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "m5 12 4.5 4.5L19 7");
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "2.6");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    svg.append(path);
+    return svg;
+  }
+  function orderCard(order) {
+    const flow = [
+      ["placed", "已下單", "Order placed"],
+      ["paid", "賣家已確認", "Seller confirmed"],
+      ["shipped", "已出貨", "Shipped"],
+      ["completed", "已完成", "Completed"]
+    ];
+    const rank = { placed: 0, paid: 1, shipped: 2, completed: 3 };
+    const history = Array.isArray(order.history) && order.history.length ? order.history : [{ status: "placed", at: order.createdAt }];
+    const when = {};
+    history.forEach((entry) => { if (entry && entry.status) when[entry.status] = entry.at; });
+    const cancelled = order.status === "cancelled";
+    const reached = cancelled ? Math.max(0, ...history.filter((entry) => rank[entry.status] != null).map((entry) => rank[entry.status])) : (rank[order.status] == null ? 0 : rank[order.status]);
+    const card = el("article", "shop-order track-card");
+    const steps = el("div", "track-steps");
+    flow.slice(1).forEach(([status, cn, en], index) => {
+      const stepRank = index + 1;
+      const step = el("div", "track-step" + (reached > stepRank ? " is-done" : reached === stepRank ? " is-current" : ""));
+      const dot = el("div", "track-dot");
+      if (reached >= stepRank) dot.append(checkIcon());
+      step.append(dot, bilingual("span", cn, en, "track-label"));
+      steps.append(step);
+    });
+    card.append(steps);
+    const first = order.items[0] || {};
+    const product = state().products.find((row) => row.id === first.id);
+    const tone = first.tone || (product && product.tone) || "ginger";
+    const head = el("div", "track-product");
+    const photo = el("div", "shop-line-photo " + (["ginger", "cran", "lime", "cherry"].indexOf(tone) >= 0 ? tone : "ginger"));
+    const image = document.createElement("img");
+    image.src = "icons/logo-mark-circle.png";
+    image.alt = "";
+    photo.append(image);
+    const info = el("div");
+    const title = first.nameZh ? nameOf(first) : t("商品", "Product");
+    info.append(el("strong", "track-name", order.items.length > 1 ? title + t(" 等 " + order.items.length + " 項", " and " + (order.items.length - 1) + " more") : title));
+    const sku = first.sku || (product && product.sku) || order.id;
+    info.append(el("p", "shop-stock", sku));
+    info.append(el("p", "shop-stock", t("賣家 ", "Seller ") + (first.seller || "TzuSpark") + " · " + money(orderTotal(order))));
+    const detailButton = el("button", "track-detail");
+    detailButton.type = "button";
+    detailButton.append(bilingual("span", "訂單詳情", "Order details"));
+    head.append(photo, info, detailButton);
+    card.append(head);
+    const timeline = el("div", "track-timeline");
+    const events = flow.slice().reverse();
+    if (cancelled) events.unshift(["cancelled", "已取消", "Cancelled"]);
+    events.forEach(([status, cn, en]) => {
+      const eventRank = rank[status];
+      const stateName = status === "cancelled" ? "is-current" : cancelled ? (eventRank <= reached ? "is-done" : "is-wait") : eventRank < reached ? "is-done" : eventRank === reached ? "is-current" : "is-wait";
+      const row = el("div", "track-event " + stateName);
+      const time = el("div", "track-when");
+      const marked = stamp(when[status]);
+      if (marked && stateName !== "is-wait") {
+        time.append(el("div", "", marked.day));
+        time.append(el("div", "", marked.time));
+      }
+      const rail = el("div", "track-rail");
+      rail.append(el("div", "track-node"));
+      const label = el("div", "track-event-label");
+      label.append(bilingual("strong", cn, en));
+      row.append(time, rail, label);
+      timeline.append(row);
+    });
+    card.append(timeline);
+    const extra = el("div", "track-extra");
+    extra.hidden = true;
+    order.items.forEach((item) => extra.append(el("p", "", nameOf(item) + " × " + item.qty + " · " + money(item.price * item.qty))));
+    if (order.fee) extra.append(el("p", "", t("平台手續費 ", "Platform fee ") + money(order.fee)));
+    if (order.shipMethod) extra.append(el("p", "", t(order.shipMethod === "delivery" ? "宅配 · 運費 " : "面交 · 運費 ", order.shipMethod === "delivery" ? "Delivery · Shipping " : "Pickup · Shipping ") + money(order.shipping || 0)));
+    if (order.receiver) {
+      extra.append(el("p", "", t("收件人 ", "Recipient ") + order.receiver.name));
+      extra.append(el("p", "", t("連絡電話 ", "Phone ") + order.receiver.phone));
+      extra.append(el("p", "", t("收件地址 ", "Address ") + order.receiver.address));
+    }
+    extra.append(el("p", "track-total", t("合計 ", "Total ") + money(orderTotal(order))));
+    detailButton.addEventListener("click", () => {
+      extra.hidden = !extra.hidden;
+      detailButton.replaceChildren(bilingual("span", extra.hidden ? "訂單詳情" : "收合詳情", extra.hidden ? "Order details" : "Hide details"));
+    });
+    card.append(extra);
+    return card;
+  }
+  function carts() {
+    try { return JSON.parse(localStorage.getItem(CART)) || {}; }
+    catch (err) { return {}; }
+  }
+  function cart(userId) { return carts()[userId] || []; }
+  function setCart(userId, items) {
+    const all = carts();
+    all[userId] = items;
+    localStorage.setItem(CART, JSON.stringify(all));
+    window.dispatchEvent(new Event("tzuspark-shop"));
+  }
+  async function who() {
+    const client = window.tzCreateClient ? window.tzCreateClient() : null;
+    if (!client) return null;
+    const session = (await client.auth.getSession()).data.session;
+    if (!session) return null;
+    const { data } = await client.from("profiles").select("id,email,display_name,role").eq("id", session.user.id).maybeSingle();
+    return { id: session.user.id, email: (data && data.email) || session.user.email || "", name: (data && data.display_name) || "", role: (data && data.role) || "visitor" };
+  }
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function bilingual(tag, cn, en, className) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    const zhSpan = el("span", "zh", cn);
+    const enSpan = el("span", "en", en);
+    node.append(zhSpan, enSpan);
+    return node;
+  }
+
+  function mountBuyer(root) {
+    if (!root) return;
+    const grid = root.querySelector("#shop-grid");
+    const count = root.querySelector("#shop-count");
+    const cartBox = root.querySelector("#shop-cart");
+    const payBox = root.querySelector("#shop-pay");
+    const ordersBox = root.querySelector("#shop-orders");
+    const note = root.querySelector("#shop-note");
+    const cartCount = root.querySelector("#shop-cart-count");
+    let person = null;
+    let view = "browse";
+    const deselected = new Set();
+    let editingId = "";
+    let draft = null;
+
+    function show(next) {
+      view = next;
+      root.querySelectorAll("[data-shop]").forEach((button) => {
+        button.classList.toggle("is-on", button.getAttribute("data-shop") === next);
+      });
+      root.querySelector("#shop-browse").hidden = next !== "browse";
+      cartBox.hidden = next !== "cart";
+      if (payBox) payBox.hidden = next !== "pay";
+      ordersBox.hidden = next !== "orders";
+      if (next === "cart") renderCart();
+      if (next === "pay") {
+        renderPay();
+        if (payBox) payBox.scrollIntoView({ block: "start" });
+      }
+      if (next === "orders") renderOrders();
+    }
+    root.querySelectorAll("[data-shop]").forEach((button) => {
+      button.addEventListener("click", () => show(button.getAttribute("data-shop")));
+    });
+    ["shop-search", "shop-category", "shop-min", "shop-max", "shop-stock"].forEach((id) => {
+      const node = root.querySelector("#" + id);
+      if (node) node.addEventListener("input", renderGrid);
+    });
+    root.querySelector("#shop-clear").addEventListener("click", () => {
+      root.querySelector("#shop-search").value = "";
+      root.querySelector("#shop-category").value = "";
+      root.querySelector("#shop-min").value = "";
+      root.querySelector("#shop-max").value = "";
+      root.querySelector("#shop-stock").checked = false;
+      renderGrid();
+    });
+
+    function renderGrid() {
+      const data = state();
+      const q = root.querySelector("#shop-search").value.trim().toLowerCase();
+      const category = root.querySelector("#shop-category").value;
+      const min = Number(root.querySelector("#shop-min").value);
+      const max = Number(root.querySelector("#shop-max").value);
+      const onlyStock = root.querySelector("#shop-stock").checked;
+      const rows = data.products.filter((item) => {
+        if (item.status !== "active") return false;
+        const title = (item.nameZh + " " + item.nameEn + " " + item.sku).toLowerCase();
+        if (q && title.indexOf(q) < 0) return false;
+        if (category && item.category !== category) return false;
+        if (root.querySelector("#shop-min").value !== "" && item.price < min) return false;
+        if (root.querySelector("#shop-max").value !== "" && item.price > max) return false;
+        if (onlyStock && item.stock < 1) return false;
+        return true;
+      });
+      count.textContent = t("共 " + rows.length + " 項", rows.length + " items");
+      grid.replaceChildren();
+      if (!rows.length) {
+        grid.append(el("p", "shop-empty", t("沒有符合的商品。", "No matching items.")));
+        return;
+      }
+      rows.forEach((item) => {
+        const card = el("article", "shop-card");
+        const photo = el("div", "shop-photo " + (tones.indexOf(item.tone) >= 0 ? item.tone : "ginger"));
+        photo.append(el("img", "", ""));
+        photo.querySelector("img").src = "icons/logo-mark-circle.png";
+        photo.querySelector("img").alt = "";
+        const body = el("div", "shop-body");
+        const meta = el("p", "shop-meta", item.sku + "  " + categoryLabel(item.category));
+        const title = el("h3", "shop-title", nameOf(item));
+        const price = el("p", "shop-price", money(item.price));
+        const stock = el("p", "shop-stock", t("剩下 " + item.stock + " 件 · 賣家：", item.stock + " left · Seller: ") + item.seller);
+        const button = el("button", "shop-buy");
+        button.type = "button";
+        button.append(bilingual("span", person ? "加入購物車" : "登入後下單", person ? "Add to cart" : "Sign in to order"));
+        button.disabled = item.stock < 1;
+        button.addEventListener("click", () => add(item));
+        body.append(meta, title, price, stock, button);
+        card.append(photo, body);
+        grid.append(card);
+      });
+    }
+    async function add(item) {
+      person = await who();
+      if (!person || person.role === "pending" || person.role === "rejected") {
+        location.href = "account.html";
+        return;
+      }
+      const items = cart(person.id);
+      const found = items.find((line) => line.id === item.id);
+      if (found) found.qty += 1;
+      else items.push({ id: item.id, qty: 1 });
+      const live = state().products.find((row) => row.id === item.id);
+      const line = items.find((row) => row.id === item.id);
+      if (live && line.qty > live.stock) line.qty = live.stock;
+      setCart(person.id, items);
+      showAdded();
+      renderCartCount();
+      show("cart");
+    }
+    let toastTimer = 0;
+    function showAdded() {
+      showNotice("已加入購物車", "Added to the cart");
+    }
+    function showNotice(cn, en, duration) {
+      let toast = document.getElementById("shop-toast");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "shop-toast";
+        toast.className = "shop-toast";
+        toast.setAttribute("role", "status");
+        document.body.append(toast);
+      }
+      toast.textContent = t(cn, en);
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, duration || 2600);
+    }
+    function renderCartCount() {
+      const items = person ? cart(person.id) : [];
+      const total = items.reduce((sum, line) => sum + line.qty, 0);
+      cartCount.textContent = total ? "(" + total + ")" : "";
+    }
+    function linePhoto(tone) {
+      const photo = el("div", "shop-line-photo " + (tones.indexOf(tone) >= 0 ? tone : "ginger"));
+      const image = document.createElement("img");
+      image.src = "icons/logo-mark-circle.png";
+      image.alt = "";
+      photo.append(image);
+      return photo;
+    }
+    function cartLines() {
+      const data = state();
+      return cart(person.id).map((line) => {
+        const product = data.products.find((row) => row.id === line.id);
+        return product ? { product, qty: line.qty } : null;
+      }).filter(Boolean);
+    }
+    function renderCart() {
+      cartBox.replaceChildren();
+      cartBox.append(el("p", "shop-fee-banner", t("每筆平台手續費為 " + money(FEE), "The platform fee is " + money(FEE) + " per order.")));
+      cartBox.append(bilingual("h2", "購物車", "Shopping cart"));
+      if (!person) {
+        const p = el("p", "shop-empty");
+        p.append(bilingual("span", "登入後才能查看購物車並下單。", "Sign in to see the cart and place an order."));
+        const link = document.createElement("a");
+        link.href = "account.html";
+        link.className = "shop-buy";
+        link.append(bilingual("span", "登入", "Sign in"));
+        cartBox.append(p, link);
+        return;
+      }
+      const items = cartLines();
+      if (!items.length) {
+        cartBox.append(el("p", "shop-empty", t("購物車是空的。", "The cart is empty.")));
+        return;
+      }
+      const selectAll = el("label", "shop-select-all");
+      const allBox = document.createElement("input");
+      allBox.type = "checkbox";
+      const picked = items.filter((line) => !deselected.has(line.product.id));
+      allBox.checked = picked.length === items.length;
+      allBox.addEventListener("change", () => {
+        items.forEach((line) => {
+          if (allBox.checked) deselected.delete(line.product.id);
+          else deselected.add(line.product.id);
+        });
+        renderCart();
+      });
+      selectAll.append(allBox, bilingual("span", "全選", "Select all"));
+      cartBox.append(selectAll);
+      const wrap = el("div", "shop-table-wrap");
+      const table = el("div", "shop-table");
+      const head = el("div", "shop-table-head");
+      [["選取", "Select"], ["商品圖片", "Photo"], ["商品名稱", "Item"], ["數量", "Qty"], ["金額", "Amount"], ["修改", "Edit"], ["刪除", "Delete"]].forEach(([cn, en]) => {
+        head.append(bilingual("span", cn, en));
+      });
+      table.append(head);
+      let goods = 0;
+      items.forEach((line) => {
+        const lineAmount = line.product.price * line.qty;
+        if (!deselected.has(line.product.id)) goods += lineAmount;
+        const row = el("div", "shop-table-row");
+        const pickCell = el("div", "shop-pick");
+        const pick = document.createElement("input");
+        pick.type = "checkbox";
+        pick.checked = !deselected.has(line.product.id);
+        pick.setAttribute("aria-label", t("選取", "Select") + " " + nameOf(line.product));
+        pick.addEventListener("change", () => {
+          if (pick.checked) deselected.delete(line.product.id);
+          else deselected.add(line.product.id);
+          renderCart();
+        });
+        pickCell.append(pick);
+        const name = el("div", "shop-line-name");
+        name.append(el("strong", "", nameOf(line.product)));
+        const qtyCell = el("div", "shop-qty");
+        if (editingId === line.product.id) {
+          const input = document.createElement("input");
+          input.type = "number";
+          input.min = "1";
+          input.max = String(line.product.stock);
+          input.value = String(line.qty);
+          input.setAttribute("aria-label", t("數量", "Quantity"));
+          const commit = () => {
+            const nextQty = Math.max(1, Math.min(line.product.stock, Number(input.value) || 1));
+            setCart(person.id, cart(person.id).map((item) => item.id === line.product.id ? { id: item.id, qty: nextQty } : item));
+            editingId = "";
+            renderCart();
+            renderCartCount();
+          };
+          input.addEventListener("change", commit);
+          input.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              commit();
+            }
+          });
+          qtyCell.append(input);
+          queueMicrotask(() => input.focus());
+        } else qtyCell.append(el("span", "", String(line.qty)));
+        const edit = el("button", "shop-ghost");
+        edit.type = "button";
+        edit.append(bilingual("span", editingId === line.product.id ? "儲存" : "修改", editingId === line.product.id ? "Save" : "Edit"));
+        edit.addEventListener("click", () => {
+          if (editingId === line.product.id) {
+            const input = qtyCell.querySelector("input");
+            if (input) input.dispatchEvent(new Event("change"));
+            return;
+          }
+          editingId = line.product.id;
+          renderCart();
+        });
+        const remove = el("button", "shop-ghost");
+        remove.type = "button";
+        remove.append(bilingual("span", "刪除", "Delete"));
+        remove.addEventListener("click", () => {
+          deselected.delete(line.product.id);
+          if (editingId === line.product.id) editingId = "";
+          setCart(person.id, cart(person.id).filter((item) => item.id !== line.product.id));
+          renderCart();
+          renderCartCount();
+        });
+        row.append(pickCell, linePhoto(line.product.tone), name, qtyCell, el("p", "shop-line-amount", money(lineAmount)), edit, remove);
+        table.append(row);
+      });
+      wrap.append(table);
+      const fee = picked.length ? FEE : 0;
+      const summary = el("div", "shop-sum-stack");
+      summary.append(el("p", "", t("商品金額 " + money(goods), "Items " + money(goods))));
+      summary.append(el("p", "", t("平台手續費 " + money(fee), "Platform fee " + money(fee))));
+      summary.append(el("p", "shop-due", t("總金額 " + money(goods + fee), "Total " + money(goods + fee))));
+      const actions = el("div", "shop-cart-actions");
+      const buy = el("button", "shop-buy");
+      buy.type = "button";
+      buy.append(bilingual("span", "送出訂單", "Place order"));
+      buy.addEventListener("click", openPay);
+      actions.append(buy);
+      cartBox.append(wrap, summary, actions);
+    }
+    function openPay() {
+      const items = cartLines().filter((line) => !deselected.has(line.product.id));
+      if (!items.length) {
+        note.textContent = t("請先勾選要下單的商品。", "Select an item before placing the order.");
+        return;
+      }
+      const data = state();
+      for (const line of items) {
+        const product = data.products.find((row) => row.id === line.product.id);
+        if (!product || product.stock < line.qty) {
+          note.textContent = t("庫存不夠，請調整數量。", "Not enough stock. Adjust the quantity.");
+          return;
+        }
+      }
+      note.textContent = t("已登入，可以把商品加入購物車並下單。", "You are signed in. Add items to the cart and place an order.");
+      draft = { items: items, method: "pickup", address: { name: "", phone: "", address: "" } };
+      show("pay");
+    }
+    function renderPay() {
+      if (!payBox) return;
+      payBox.replaceChildren();
+      if (!draft || !draft.items.length) {
+        show("cart");
+        return;
+      }
+      payBox.append(bilingual("h2", "付款", "Payment"));
+      payBox.append(el("p", "shop-lead", t("這是示意的付款畫面，不會真的扣款。送出後，店家會確認訂單。", "This is a sample payment screen and no real charge is made. After you send it, the shop confirms the order.")));
+      const wrap = el("div", "shop-table-wrap");
+      const table = el("div", "shop-table pay-table");
+      const head = el("div", "shop-table-head");
+      [["商品圖片", "Photo"], ["商品名稱", "Item"], ["數量", "Qty"], ["商品金額", "Amount"]].forEach(([cn, en]) => head.append(bilingual("span", cn, en)));
+      table.append(head);
+      let goods = 0;
+      draft.items.forEach((line) => {
+        const lineAmount = line.product.price * line.qty;
+        goods += lineAmount;
+        const row = el("div", "shop-table-row");
+        const name = el("div", "shop-line-name");
+        name.append(el("strong", "", nameOf(line.product)));
+        row.append(linePhoto(line.product.tone), name, el("div", "shop-qty", String(line.qty)), el("p", "shop-line-amount", money(lineAmount)));
+        table.append(row);
+      });
+      wrap.append(table);
+      const foot = el("div", "pay-foot");
+      const ship = el("fieldset", "pay-ship");
+      ship.append(bilingual("legend", "運送方式", "Shipping"));
+      const hint = el("p", "pay-hint");
+      const freight = el("p", "pay-freight");
+      const due = el("p", "shop-due");
+      const addressBox = el("div", "pay-address");
+      addressBox.append(bilingual("p", "宅配資料，三項都必填。", "Delivery details. All three fields are required.", "pay-address-title"));
+      function addressField(key, cn, en, kind) {
+        const label = document.createElement("label");
+        label.append(bilingual("span", cn, en));
+        const input = document.createElement(kind === "area" ? "textarea" : "input");
+        if (kind !== "area") input.type = kind;
+        input.value = draft.address[key] || "";
+        input.required = true;
+        input.addEventListener("input", () => {
+          draft.address[key] = input.value;
+          input.classList.toggle("is-missing", !input.value.trim());
+          paintTotals();
+        });
+        label.append(input);
+        addressBox.append(label);
+      }
+      addressField("name", "收件人", "Recipient", "text");
+      addressField("phone", "連絡電話", "Phone", "tel");
+      addressField("address", "收件地址", "Address", "area");
+      const confirm = el("button", "shop-buy");
+      confirm.type = "button";
+      confirm.append(bilingual("span", "確認付款", "Confirm payment"));
+      function deliveryReady() {
+        return ["name", "phone", "address"].every((key) => String(draft.address[key] || "").trim());
+      }
+      function paintTotals() {
+        const shipping = draft.method === "delivery" ? SHIP : 0;
+        freight.textContent = t("運費 " + money(shipping), "Shipping " + money(shipping));
+        freight.classList.toggle("is-on", shipping > 0);
+        due.textContent = t("應付金額 " + money(goods + FEE + shipping), "Amount due " + money(goods + FEE + shipping));
+        hint.textContent = shipping
+          ? t("宅配再加運費 " + money(SHIP) + "。請先填寫收件資料。", "Home delivery adds " + money(SHIP) + ". Enter the delivery details first.")
+          : t("面交免運，取貨時間由店家確認。", "Pickup is free. The shop confirms the pickup time.");
+        addressBox.hidden = draft.method !== "delivery";
+        confirm.disabled = draft.method === "delivery" && !deliveryReady();
+      }
+      [["pickup", "面交（免運）", "Pickup (free)"], ["delivery", "宅配（運費 " + money(SHIP) + "）", "Delivery (shipping " + money(SHIP) + ")"]].forEach(([value, cn, en]) => {
+        const label = el("label");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "shop-ship";
+        radio.value = value;
+        radio.checked = draft.method === value;
+        radio.addEventListener("change", () => {
+          draft.method = value;
+          paintTotals();
+          if (value === "delivery") addressBox.scrollIntoView({ block: "nearest" });
+        });
+        label.append(radio, bilingual("span", cn, en));
+        ship.append(label);
+      });
+      ship.append(hint, addressBox);
+      const summary = el("div", "shop-sum-stack");
+      summary.append(el("p", "", t("商品金額 " + money(goods), "Items " + money(goods))));
+      summary.append(el("p", "", t("平台費用 " + money(FEE), "Platform fee " + money(FEE))));
+      summary.append(freight, due);
+      paintTotals();
+      foot.append(ship, summary);
+      const actions = el("div", "pay-actions");
+      const back = el("button", "shop-back");
+      back.type = "button";
+      back.append(bilingual("span", "返回購物車", "Back to cart"));
+      back.addEventListener("click", () => show("cart"));
+      confirm.addEventListener("click", () => {
+        if (draft.method === "delivery" && !deliveryReady()) {
+          note.textContent = t("請填寫收件人、連絡電話與收件地址。", "Enter the recipient, phone, and address.");
+          addressBox.querySelectorAll("input, textarea").forEach((input) => input.classList.toggle("is-missing", !input.value.trim()));
+          return;
+        }
+        checkout(draft.items, draft.method);
+      });
+      actions.append(back, confirm);
+      payBox.append(wrap, foot, actions);
+    }
+    function checkout(items, method) {
+      const data = state();
+      for (const line of items) {
+        const product = data.products.find((row) => row.id === line.product.id);
+        if (!product || product.stock < line.qty) {
+          note.textContent = t("庫存不夠，請調整數量。", "Not enough stock. Adjust the quantity.");
+          show("cart");
+          return;
+        }
+      }
+      const shipping = method === "delivery" ? SHIP : 0;
+      let receiver = null;
+      if (method === "delivery") {
+        const info = draft && draft.address;
+        const name = info && String(info.name || "").trim();
+        const phone = info && String(info.phone || "").trim();
+        const address = info && String(info.address || "").trim();
+        if (!name || !phone || !address) {
+          note.textContent = t("請填寫收件人、連絡電話與收件地址。", "Enter the recipient, phone, and address.");
+          return;
+        }
+        receiver = { name: name, phone: phone, address: address };
+      }
+      const order = {
+        id: "TS" + Date.now().toString(36).toUpperCase(),
+        buyerId: person.id,
+        buyerName: person.name || person.email,
+        buyerEmail: person.email,
+        status: "placed",
+        fee: FEE,
+        shipping: shipping,
+        shipMethod: method,
+        receiver: receiver,
+        createdAt: new Date().toISOString(),
+        history: [{ status: "placed", at: new Date().toISOString() }],
+        items: items.map((line) => ({
+          id: line.product.id,
+          sku: line.product.sku,
+          tone: line.product.tone,
+          nameZh: line.product.nameZh,
+          nameEn: line.product.nameEn,
+          price: line.product.price,
+          qty: line.qty,
+          seller: line.product.seller
+        }))
+      };
+      const bought = new Set(items.map((line) => line.product.id));
+      items.forEach((line) => {
+        const product = data.products.find((row) => row.id === line.product.id);
+        product.stock -= line.qty;
+        product.sold += line.qty;
+        deselected.delete(line.product.id);
+      });
+      data.orders.unshift(order);
+      save(data);
+      setCart(person.id, cart(person.id).filter((item) => !bought.has(item.id)));
+      draft = null;
+      note.textContent = t("已登入，可以把商品加入購物車並下單。", "You are signed in. Add items to the cart and place an order.");
+      showNotice("已送出，等待店家確認訂單。", "Sent. Waiting for the shop to confirm the order.", 4500);
+      renderCartCount();
+      show("orders");
+    }
+    function renderOrders() {
+      ordersBox.replaceChildren();
+      ordersBox.append(bilingual("h2", "我的訂單", "My orders"));
+      if (!person) {
+        ordersBox.append(el("p", "shop-empty", t("登入後可以查看自己的訂單。", "Sign in to see your orders.")));
+        return;
+      }
+      const rows = state().orders.filter((order) => order.buyerId === person.id);
+      if (!rows.length) {
+        ordersBox.append(el("p", "shop-empty", t("還沒有訂單。", "No orders yet.")));
+        return;
+      }
+      rows.forEach((order) => ordersBox.append(orderCard(order)));
+    }
+    function syncCategoryLabels() {
+      const category = root.querySelector("#shop-category");
+      if (!category) return;
+      const current = category.value;
+      [["", "全部分類", "All categories"], ["soda", "氣泡汽水", "Sparkling soda"], ["gift", "禮盒", "Gift set"]].forEach(([value, cn, en]) => {
+        const option = category.querySelector('option[value="' + value + '"]');
+        if (option) option.textContent = t(cn, en);
+      });
+      category.value = current;
+    }
+    async function refresh() {
+      person = await who();
+      syncCategoryLabels();
+      note.textContent = person
+        ? t("已登入，可以把商品加入購物車並下單。", "You are signed in. Add items to the cart and place an order.")
+        : t("訪客可以瀏覽。登入後才能下單。", "Visitors can browse. Sign in to place an order.");
+      renderCartCount();
+      renderGrid();
+      if (view === "cart") renderCart();
+      if (view === "pay") renderPay();
+      if (view === "orders") renderOrders();
+    }
+    document.addEventListener("tzuspark-locale", refresh);
+    window.addEventListener("tzuspark-shop", () => { if (view === "browse") renderGrid(); });
+    refresh();
+  }
+
+  function mountSeller(root) {
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = "1";
+    const form = root.querySelector("#shop-form");
+    const body = root.querySelector("#shop-inventory");
+    const orders = root.querySelector("#shop-seller-orders");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = state();
+      const current = form.elements.id.value;
+      const product = {
+        id: current || id(),
+        sku: form.elements.sku.value.trim() || ("TZ-" + Math.random().toString(36).slice(2, 5).toUpperCase()),
+        nameZh: form.elements.nameZh.value.trim(),
+        nameEn: form.elements.nameEn.value.trim() || form.elements.nameZh.value.trim(),
+        category: form.elements.category.value,
+        price: Math.max(0, Number(form.elements.price.value) || 0),
+        stock: Math.max(0, Number(form.elements.stock.value) || 0),
+        sold: 0,
+        descZh: form.elements.descZh.value.trim(),
+        descEn: form.elements.descEn.value.trim(),
+        tone: form.elements.tone.value,
+        status: form.elements.status.value,
+        seller: "TzuSpark"
+      };
+      const existing = data.products.find((row) => row.id === product.id);
+      if (existing) {
+        product.sold = existing.sold;
+        Object.assign(existing, product);
+      } else data.products.unshift(product);
+      save(data);
+      form.reset();
+      form.elements.id.value = "";
+      render();
+    });
+    root.querySelector("#shop-form-clear").addEventListener("click", () => {
+      form.reset();
+      form.elements.id.value = "";
+    });
+    function showShopTab(name) {
+      root.querySelectorAll("[data-shop-tab]").forEach((button) => {
+        button.classList.toggle("is-on", button.getAttribute("data-shop-tab") === name);
+      });
+      root.querySelectorAll("[data-shop-pane]").forEach((pane) => {
+        pane.hidden = pane.getAttribute("data-shop-pane") !== name;
+      });
+    }
+    root.querySelectorAll("[data-shop-tab]").forEach((button) => {
+      button.addEventListener("click", () => showShopTab(button.getAttribute("data-shop-tab")));
+    });
+    function render() {
+      const data = state();
+      body.replaceChildren();
+      data.products.forEach((item) => {
+        const row = document.createElement("tr");
+        [nameOf(item), money(item.price), String(item.stock + item.sold), String(item.sold), String(item.stock), statusLabel(item.status)].forEach((value) => {
+          row.append(el("td", "", value));
+        });
+        const actions = el("td", "shop-actions");
+        const edit = el("button", "btn btn-line", t("編輯", "Edit"));
+        edit.type = "button";
+        edit.addEventListener("click", () => {
+          form.elements.id.value = item.id;
+          form.elements.sku.value = item.sku;
+          form.elements.nameZh.value = item.nameZh;
+          form.elements.nameEn.value = item.nameEn;
+          form.elements.category.value = item.category;
+          form.elements.price.value = item.price;
+          form.elements.stock.value = item.stock;
+          form.elements.descZh.value = item.descZh;
+          form.elements.descEn.value = item.descEn;
+          form.elements.tone.value = item.tone;
+          form.elements.status.value = item.status;
+          showShopTab("list");
+        });
+        const hide = el("button", "btn btn-line", item.status === "active" ? t("下架", "Hide") : t("上架", "List"));
+        hide.type = "button";
+        hide.addEventListener("click", () => {
+          item.status = item.status === "active" ? "hidden" : "active";
+          save(data);
+          render();
+        });
+        actions.append(edit, hide);
+        row.append(actions);
+        body.append(row);
+      });
+      orders.replaceChildren();
+      if (!data.orders.length) {
+        orders.append(el("p", "hint", t("還沒有買家訂單。", "No buyer orders yet.")));
+        return;
+      }
+      data.orders.forEach((order) => {
+        const card = el("article", "shop-order");
+        const total = orderTotal(order);
+        card.append(el("strong", "", order.id + " · " + (order.buyerName || order.buyerEmail) + " · " + statusLabel(order.status)));
+        card.append(el("p", "hint", new Date(order.createdAt).toLocaleString() + " · " + money(total)));
+        if (order.fee) card.append(el("p", "hint", t("平台手續費 " + money(order.fee), "Platform fee " + money(order.fee))));
+        if (order.shipMethod) card.append(el("p", "hint", t((order.shipMethod === "delivery" ? "宅配 · 運費 " : "面交 · 運費 ") + money(order.shipping || 0), (order.shipMethod === "delivery" ? "Delivery · Shipping " : "Pickup · Shipping ") + money(order.shipping || 0))));
+        if (order.receiver) card.append(el("p", "hint", t("收件人 " + order.receiver.name + " · " + order.receiver.phone + " · " + order.receiver.address, "Recipient " + order.receiver.name + " · " + order.receiver.phone + " · " + order.receiver.address)));
+        order.items.forEach((item) => card.append(el("p", "", nameOf(item) + " × " + item.qty)));
+        const actions = el("div", "shop-actions");
+        const steps = {
+          placed: [["paid", "確認付款", "Mark paid"], ["cancelled", "取消", "Cancel"]],
+          paid: [["shipped", "出貨", "Ship"], ["cancelled", "取消", "Cancel"]],
+          shipped: [["completed", "完成", "Complete"]]
+        }[order.status] || [];
+        steps.forEach(([status, cn, en]) => {
+          const button = el("button", "btn btn-line", t(cn, en));
+          button.type = "button";
+          button.addEventListener("click", () => {
+            if (!Array.isArray(order.history)) order.history = [{ status: "placed", at: order.createdAt }];
+            order.history.push({ status: status, at: new Date().toISOString() });
+            order.status = status;
+            if (status === "cancelled") {
+              order.items.forEach((item) => {
+                const product = data.products.find((row) => row.id === item.id);
+                if (!product) return;
+                product.stock += item.qty;
+                product.sold = Math.max(0, product.sold - item.qty);
+              });
+            }
+            save(data);
+            render();
+          });
+          actions.append(button);
+        });
+        card.append(actions);
+        orders.append(card);
+      });
+    }
+    document.addEventListener("tzuspark-locale", render);
+    window.addEventListener("tzuspark-shop", render);
+    render();
+  }
+
+  window.TzuShop = { mountBuyer, mountSeller, state };
+  const buyer = document.getElementById("order");
+  if (buyer) mountBuyer(buyer);
+  const seller = document.getElementById("panel-shop");
+  if (seller) mountSeller(seller);
+})();

@@ -72,6 +72,12 @@
     th { color: var(--wine); font-size: 14px; }
     #panel-changes th, #panel-changes td { white-space: nowrap; }
     #panel-changes .change-item { white-space: pre-wrap; line-height: 1.5; min-width: 280px; }
+    .shop-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .shop-tabs .btn { border-color: var(--line); }
+    .shop-tabs .btn.is-on { background: var(--plum); color: #fff; border-color: var(--plum); }
+    .shop-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .shop-order { border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin: 10px 0; background: #fff; }
+    .shop-order p { margin: 4px 0; }
     html[data-locale="en"] .zh { display: none; }
     html[data-locale="zh"] .en { display: none; }
     @media (max-width: 800px) {
@@ -176,6 +182,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/><path d="M16.5 3.5l1.2 2.3 2.3 1.2-2.3 1.2-1.2 2.3-1.2-2.3-2.3-1.2 2.3-1.2z"/></svg>
             <span><span class="zh">後台變更</span><span class="en">Office changes</span></span>
           </button>
+          <button type="button" class="side-link" data-section="shop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+            <span><span class="zh">產品訂購區</span><span class="en">Product orders</span></span>
+          </button>
           <button type="button" class="side-link" data-section="data">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
             <span><span class="zh">資料庫</span><span class="en">Database</span></span>
@@ -197,7 +207,81 @@
         <article class="panel" style="margin-top:14px"><h2><span class="zh">頁面瀏覽</span><span class="en">Page views</span></h2><p class="muted" id="page-note"></p><div id="db-bars"></div></article>
       </div>
 
+      <div id="panel-shop" hidden>
+        <div class="shop-tabs">
+          <button type="button" class="btn is-on" data-shop-tab="list"><span class="zh">上架商品</span><span class="en">List a product</span></button>
+          <button type="button" class="btn" data-shop-tab="stock"><span class="zh">庫存</span><span class="en">Inventory</span></button>
+          <button type="button" class="btn" data-shop-tab="orders"><span class="zh">訂單處理</span><span class="en">Orders</span></button>
+        </div>
+        <form class="card" id="shop-form" data-shop-pane="list">
+          <h2><span class="zh">上架商品</span><span class="en">List a product</span></h2>
+          <input type="hidden" name="id">
+          <div class="two">
+            <label><span class="zh">中文名稱</span><span class="en">Chinese name</span><input name="nameZh" required></label>
+            <label><span class="zh">英文名稱</span><span class="en">English name</span><input name="nameEn"></label>
+          </div>
+          <div class="two">
+            <label><span class="zh">商品編號</span><span class="en">SKU</span><input name="sku"></label>
+            <label><span class="zh">分類</span><span class="en">Category</span>
+              <select name="category">
+                <option value="soda">氣泡汽水 / Sparkling soda</option>
+                <option value="gift">禮盒 / Gift set</option>
+              </select>
+            </label>
+          </div>
+          <div class="two">
+            <label><span class="zh">價格（元）</span><span class="en">Price (TWD)</span><input name="price" type="number" min="0" required></label>
+            <label><span class="zh">可售數量</span><span class="en">Available</span><input name="stock" type="number" min="0" required></label>
+          </div>
+          <div class="two">
+            <label><span class="zh">顏色</span><span class="en">Color</span>
+              <select name="tone">
+                <option value="ginger">薑汁 / Ginger</option>
+                <option value="cran">蔓越莓 / Cranberry</option>
+                <option value="lime">萊姆 / Lime</option>
+                <option value="cherry">黑櫻桃 / Cherry</option>
+              </select>
+            </label>
+            <label><span class="zh">狀態</span><span class="en">Status</span>
+              <select name="status">
+                <option value="active">上架 / Listed</option>
+                <option value="hidden">下架 / Hidden</option>
+              </select>
+            </label>
+          </div>
+          <label><span class="zh">中文說明</span><span class="en">Chinese description</span><textarea name="descZh"></textarea></label>
+          <label><span class="zh">英文說明</span><span class="en">English description</span><textarea name="descEn"></textarea></label>
+          <p>
+            <button class="btn btn-fill" type="submit"><span class="zh">儲存商品</span><span class="en">Save product</span></button>
+            <button class="btn btn-line" type="button" id="shop-form-clear"><span class="zh">清空</span><span class="en">Clear</span></button>
+          </p>
+        </form>
+        <section class="panel" data-shop-pane="stock" hidden style="overflow-x:auto">
+          <h2><span class="zh">庫存</span><span class="en">Inventory</span></h2>
+          <table>
+            <thead>
+              <tr>
+                <th><span class="zh">項目</span><span class="en">Item</span></th>
+                <th><span class="zh">價格</span><span class="en">Price</span></th>
+                <th><span class="zh">庫存</span><span class="en">Inventory</span></th>
+                <th><span class="zh">已購買</span><span class="en">Purchased</span></th>
+                <th><span class="zh">可售</span><span class="en">Available</span></th>
+                <th><span class="zh">狀態</span><span class="en">Status</span></th>
+                <th><span class="zh">操作</span><span class="en">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="shop-inventory"></tbody>
+          </table>
+        </section>
+        <section class="panel" data-shop-pane="orders" hidden>
+          <h2><span class="zh">訂單處理</span><span class="en">Process orders</span></h2>
+          <p class="hint"><span class="zh">確認付款、出貨、完成，或在出貨前取消。取消會把數量退回庫存。</span><span class="en">Confirm payment, ship, complete, or cancel before shipping. Cancelling returns the quantity to stock.</span></p>
+          <div id="shop-seller-orders"></div>
+        </section>
+      </div>
+
       <div id="panel-visitor" hidden>
+        <p><a class="btn btn-fill" href="index.html#order"><span class="zh">前往產品訂購</span><span class="en">Order products</span></a></p>
         <form class="card" id="form-visitor" style="margin-top:14px">
           <h2><span class="zh">寫給官方</span><span class="en">Write to TzuSpark</span></h2>
           <label><span class="zh">類型</span><span class="en">Type</span>
@@ -285,6 +369,7 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
+  <script src="./shop.js"></script>
   <script>
     function isZh() { return document.documentElement.getAttribute("data-locale") !== "en"; }
     function t(zh, en) { return isZh() ? zh : en; }
@@ -436,7 +521,8 @@
         users: ["管理員審核", "Admin approval"],
         logins: ["登入總覽", "Login overview"],
         changes: ["後台變更", "Office changes"],
-        data: ["資料庫", "Database"]
+        data: ["資料庫", "Database"],
+        shop: ["產品訂購區", "Product orders"]
       };
       function setHero(zh, en) {
         document.getElementById("hero-title").innerHTML = '<span class="zh">' + zh + '</span><span class="en">' + en + '</span>';
@@ -657,12 +743,14 @@
         document.getElementById("panel-logins").hidden = name !== "logins";
         document.getElementById("panel-changes").hidden = name !== "changes";
         document.getElementById("panel-data").hidden = name !== "data";
+        document.getElementById("panel-shop").hidden = name !== "shop";
         const title = sectionTitles[name] || sectionTitles.news;
         setHero(title[0], title[1]);
         if (name === "data") drawData();
         if (name === "users") loadUsers();
         if (name === "changes") loadChanges();
         if (name === "logins") loadLogins();
+        if (name === "shop" && window.TzuShop) window.TzuShop.mountSeller(document.getElementById("panel-shop"));
       }
       document.querySelectorAll(".side-link").forEach((button) => {
         button.addEventListener("click", () => showSection(button.getAttribute("data-section")));

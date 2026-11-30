@@ -1,10 +1,11 @@
-const CACHE = "tzuspark-v19";
+const CACHE = "tzuspark-v23";
 const FILES = [
   "./",
   "./index.html",
   "./account.html",
   "./supabase-config.js",
   "./supabase-live.js",
+  "./shop.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
