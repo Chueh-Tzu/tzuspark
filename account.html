@@ -241,7 +241,7 @@
           <h2><span class="zh">上架商品</span><span class="en">List a product</span></h2>
           <input type="hidden" name="id">
           <div class="two">
-            <label><span class="zh">中文名稱</span><span class="en">Chinese name</span><input name="nameZh" required></label>
+            <label><span class="zh">中文名稱</span><span class="en">Chinese name</span><input name="nameZh"></label>
             <label><span class="zh">英文名稱</span><span class="en">English name</span><input name="nameEn"></label>
           </div>
           <div class="two">
@@ -275,6 +275,7 @@
           </div>
           <label><span class="zh">中文說明</span><span class="en">Chinese description</span><textarea name="descZh"></textarea></label>
           <label><span class="zh">英文說明</span><span class="en">English description</span><textarea name="descEn"></textarea></label>
+          <p class="hint"><span class="zh">用中文填寫時會自動翻譯成英文。用英文填寫時會自動翻譯成中文。</span><span class="en">Chinese entries are translated into English. English entries are translated into Chinese.</span></p>
           <p>
             <button class="btn btn-fill" type="submit"><span class="zh">儲存商品</span><span class="en">Save product</span></button>
             <button class="btn btn-line" type="button" id="shop-form-clear"><span class="zh">清空</span><span class="en">Clear</span></button>
@@ -325,11 +326,12 @@
       <form class="card" id="form-news" hidden style="margin-top:14px">
         <h2><span class="zh">新增最新資訊</span><span class="en">Add a news item</span></h2>
         <div class="two">
-          <label><span class="zh">中文標題</span><span class="en">Chinese title</span><input name="title_zh" required></label>
-          <label><span class="zh">英文標題</span><span class="en">English title</span><input name="title_en" required></label>
+          <label><span class="zh">中文標題</span><span class="en">Chinese title</span><input name="title_zh"></label>
+          <label><span class="zh">英文標題</span><span class="en">English title</span><input name="title_en"></label>
         </div>
-        <label><span class="zh">中文內容</span><span class="en">Chinese text</span><textarea name="body_zh" required></textarea></label>
-        <label><span class="zh">英文內容</span><span class="en">English text</span><textarea name="body_en" required></textarea></label>
+        <label><span class="zh">中文內容</span><span class="en">Chinese text</span><textarea name="body_zh"></textarea></label>
+        <label><span class="zh">英文內容</span><span class="en">English text</span><textarea name="body_en"></textarea></label>
+        <p class="hint"><span class="zh">用中文填寫時會自動翻譯成英文。用英文填寫時會自動翻譯成中文。</span><span class="en">Chinese entries are translated into English. English entries are translated into Chinese.</span></p>
         <p><button class="btn btn-fill" type="submit"><span class="zh">發布到首頁</span><span class="en">Publish</span></button></p>
       </form>
 
@@ -382,6 +384,7 @@
       <div id="panel-super" hidden>
         <form class="card" id="form-content" style="margin-top:14px">
           <h2><span class="zh">修改全站文字</span><span class="en">Edit site text</span></h2>
+          <p class="hint"><span class="zh">用中文修改時會自動翻譯成英文。用英文修改時會自動翻譯成中文。</span><span class="en">Chinese edits are translated into English. English edits are translated into Chinese.</span></p>
           <div id="content-fields"></div>
           <p><button class="btn btn-fill" type="submit"><span class="zh">儲存並同步到首頁</span><span class="en">Save</span></button></p>
         </form>
@@ -396,6 +399,11 @@
   <script>
     function isZh() { return document.documentElement.getAttribute("data-locale") !== "en"; }
     function t(zh, en) { return isZh() ? zh : en; }
+    function when(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "—";
+      return date.toLocaleString(isZh() ? "zh-TW" : "en-US");
+    }
     function setLocale(next) {
       const zh = next !== "en";
       document.documentElement.lang = zh ? "zh-Hant" : "en";
@@ -888,7 +896,7 @@
         }
         rows.forEach((row) => {
           const line = document.createElement("tr");
-          [row.display_name || "—", row.email || "—", new Date(row.created_at).toLocaleString(), roleLabel(row.role)].forEach((value) => {
+          [row.display_name || "—", row.email || "—", when(row.created_at), roleLabel(row.role)].forEach((value) => {
             const cell = document.createElement("td");
             cell.textContent = value;
             line.append(cell);
@@ -962,7 +970,7 @@
         }
         rows.forEach((row) => {
           const line = document.createElement("tr");
-          [row.display_name || "—", row.email || "—", new Date(row.created_at).toLocaleString(), roleLabel(row.role), actionLabel(row.action)].forEach((value) => {
+          [row.display_name || "—", row.email || "—", when(row.created_at), roleLabel(row.role), actionLabel(row.action)].forEach((value) => {
             const cell = document.createElement("td");
             cell.textContent = value;
             line.append(cell);
@@ -1043,6 +1051,7 @@
             en.name = row.key + ":en";
             en.value = row.value_en;
             en.dataset.original = row.value_en || "";
+            if (window.tzBindPair) window.tzBindPair(zh, en);
             block.append(title, fieldLabel("中文", "Chinese"), zh, fieldLabel("英文", "English"), en);
             fields.append(block);
           });
@@ -1060,13 +1069,25 @@
         showAlert(officeAlert, error ? error.message : t("已送出。", "Sent."), !error);
         if (!error) { event.currentTarget.reset(); loadOffice(); }
       });
-      document.getElementById("form-news").addEventListener("submit", async (event) => {
+      const newsForm = document.getElementById("form-news");
+      if (window.tzBindPair) {
+        window.tzBindPair(newsForm.elements.title_zh, newsForm.elements.title_en);
+        window.tzBindPair(newsForm.elements.body_zh, newsForm.elements.body_en);
+      }
+      newsForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-        const data = new FormData(event.currentTarget);
-        const titleZh = String(data.get("title_zh"));
-        const titleEn = String(data.get("title_en"));
-        const bodyZh = String(data.get("body_zh"));
-        const bodyEn = String(data.get("body_en"));
+        const form = event.currentTarget;
+        const ready = window.tzFillPair
+          ? await window.tzFillPair(form.elements.title_zh, form.elements.title_en) && await window.tzFillPair(form.elements.body_zh, form.elements.body_en)
+          : true;
+        const titleZh = form.elements.title_zh.value.trim();
+        const titleEn = form.elements.title_en.value.trim();
+        const bodyZh = form.elements.body_zh.value.trim();
+        const bodyEn = form.elements.body_en.value.trim();
+        if (!ready || !titleZh || !titleEn || !bodyZh || !bodyEn) {
+          showAlert(officeAlert, t("請填寫標題和內容。翻譯完成後會同時有中文和英文。", "Enter a title and the text. Translation adds both Chinese and English."), false);
+          return;
+        }
         const { error } = await client.from("news").insert({
           title_zh: titleZh, title_en: titleEn, body_zh: bodyZh, body_en: bodyEn, published: true, created_by: profile.id
         });
@@ -1083,11 +1104,18 @@
         const keys = new Set([...data.keys()].map((key) => key.split(":")[0]));
         let failed = "";
         const notes = [];
+        const zhMode = isZh();
         for (const key of keys) {
-          const nextZh = String(data.get(key + ":zh") || "");
-          const nextEn = String(data.get(key + ":en") || "");
           const zhField = event.currentTarget.querySelector('[name="' + key + ':zh"]');
           const enField = event.currentTarget.querySelector('[name="' + key + ':en"]');
+          const active = zhMode ? zhField : enField;
+          const previous = active ? active.dataset.original || "" : "";
+          if (active && active.value.trim() !== previous.trim() && window.tzFillPair) {
+            const ready = await window.tzFillPair(zhField, enField);
+            if (!ready) { failed = t("翻譯沒有完成，請再試一次。", "Translation did not finish. Try again."); break; }
+          }
+          const nextZh = zhField ? zhField.value : "";
+          const nextEn = enField ? enField.value : "";
           const prevZh = zhField ? zhField.dataset.original || "" : "";
           const prevEn = enField ? enField.dataset.original || "" : "";
           if (nextZh === prevZh && nextEn === prevEn) continue;

@@ -34,6 +34,97 @@
   function save(data) { write(data); }
   function zh() { return document.documentElement.getAttribute("data-locale") !== "en"; }
   function t(cn, en) { return zh() ? cn : en; }
+  function decodeText(value) {
+    const node = document.createElement("textarea");
+    node.innerHTML = value;
+    return node.value;
+  }
+  function textChunks(text) {
+    const chunks = [];
+    let rest = text;
+    while (rest.length > 450) {
+      let cut = rest.lastIndexOf("。", 450);
+      if (cut < 180) cut = rest.lastIndexOf(". ", 450);
+      if (cut < 180) cut = rest.lastIndexOf(" ", 450);
+      if (cut < 180) cut = 450;
+      else cut += 1;
+      chunks.push(rest.slice(0, cut));
+      rest = rest.slice(cut).trim();
+    }
+    if (rest) chunks.push(rest);
+    return chunks;
+  }
+  async function translateText(text, from, to) {
+    const source = String(text || "").trim();
+    if (!source) return "";
+    const pair = from === "en" ? "en|zh-TW" : "zh-TW|en";
+    const parts = [];
+    for (const chunk of textChunks(source)) {
+      const response = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(chunk) + "&langpair=" + pair);
+      const data = await response.json();
+      const translated = data && data.responseData && data.responseData.translatedText;
+      if (!response.ok || !translated || data.responseStatus !== 200 || /MYMEMORY WARNING/i.test(translated)) throw new Error("translate");
+      parts.push(decodeText(translated));
+    }
+    return parts.join("");
+  }
+  const translateJobs = new Map();
+  function translateNote(form, message) {
+    if (!form) return;
+    let note = form.querySelector(".translate-note");
+    if (!note) {
+      note = document.createElement("p");
+      note.className = "hint translate-note";
+      const button = form.querySelector("button[type='submit']");
+      if (button && button.parentElement) button.parentElement.before(note);
+      else form.append(note);
+    }
+    note.textContent = message;
+  }
+  async function fillPair(zhEl, enEl) {
+    if (!zhEl || !enEl) return true;
+    const zhMode = document.documentElement.getAttribute("data-locale") !== "en";
+    const fromEl = zhMode ? zhEl : enEl;
+    const toEl = zhMode ? enEl : zhEl;
+    const text = fromEl.value.trim();
+    if (!text) return true;
+    const key = (zhMode ? "zh>en:" : "en>zh:") + text;
+    if (toEl.dataset.translatedFrom === key && toEl.value.trim()) return true;
+    const form = fromEl.closest("form");
+    translateNote(form, zhMode ? "正在翻譯成英文…" : "Translating into Chinese…");
+    try {
+      let job = translateJobs.get(key);
+      if (!job) {
+        job = translateText(text, zhMode ? "zh" : "en", zhMode ? "en" : "zh");
+        translateJobs.set(key, job);
+        job.finally(() => translateJobs.delete(key));
+      }
+      const translated = await job;
+      if (fromEl.value.trim() !== text) return true;
+      toEl.value = translated;
+      toEl.dataset.translatedFrom = key;
+      translateNote(form, zhMode ? "已翻譯成英文。" : "Translated into Chinese.");
+      return true;
+    } catch (err) {
+      translateNote(form, zhMode ? "翻譯沒有完成，請再試一次。" : "Translation did not finish. Try again.");
+      return false;
+    }
+  }
+  function bindPair(zhEl, enEl) {
+    if (!zhEl || !enEl || zhEl.dataset.pairBound) return;
+    zhEl.dataset.pairBound = "1";
+    let timer = 0;
+    const run = () => fillPair(zhEl, enEl);
+    [zhEl, enEl].forEach((field) => {
+      field.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(run, 700);
+      });
+      field.addEventListener("blur", run);
+    });
+  }
+  window.tzFillPair = fillPair;
+  window.tzBindPair = bindPair;
   function nameOf(item) { return zh() ? item.nameZh : item.nameEn; }
   function categoryLabel(value) {
     if (value === "soda") return t("氣泡汽水", "Sparkling soda");
@@ -715,8 +806,12 @@
         render();
       }, 4200);
     }
-    form.addEventListener("submit", (event) => {
+    bindPair(form.elements.nameZh, form.elements.nameEn);
+    bindPair(form.elements.descZh, form.elements.descEn);
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      const ready = await fillPair(form.elements.nameZh, form.elements.nameEn) && await fillPair(form.elements.descZh, form.elements.descEn);
+      if (!ready || !form.elements.nameZh.value.trim() || !form.elements.nameEn.value.trim()) return;
       const data = state();
       const current = form.elements.id.value;
       const product = {
