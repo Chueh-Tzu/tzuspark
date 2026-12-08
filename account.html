@@ -264,6 +264,22 @@
                 <option value="cran">蔓越莓 / Cranberry</option>
                 <option value="lime">萊姆 / Lime</option>
                 <option value="cherry">黑櫻桃 / Cherry</option>
+                <option value="orange">柳橙 / Orange</option>
+                <option value="grapefruit">葡萄柚 / Grapefruit</option>
+                <option value="lemon">檸檬 / Lemon</option>
+                <option value="grape">葡萄 / Grape</option>
+                <option value="peach">水蜜桃 / Peach</option>
+                <option value="mango">芒果 / Mango</option>
+                <option value="pineapple">鳳梨 / Pineapple</option>
+                <option value="passion">百香果 / Passion Fruit</option>
+                <option value="watermelon">西瓜 / Watermelon</option>
+                <option value="strawberry">草莓 / Strawberry</option>
+                <option value="blueberry">藍莓 / Blueberry</option>
+                <option value="apple">青蘋果 / Green Apple</option>
+                <option value="honeydew">蜜瓜 / Honeydew</option>
+                <option value="osmanthus">桂花 / Osmanthus</option>
+                <option value="coconut">椰子 / Coconut</option>
+                <option value="mint">薄荷檸檬 / Lemon Mint</option>
               </select>
             </label>
             <label><span class="zh">狀態</span><span class="en">Status</span>
@@ -411,7 +427,7 @@
       localStorage.setItem("tzuspark-locale", zh ? "zh" : "en");
       document.dispatchEvent(new CustomEvent("tz-locale"));
     }
-    setLocale(localStorage.getItem("tzuspark-locale") || "en");
+    setLocale(localStorage.getItem("tzuspark-locale") || "zh");
     function syncKindOptions() {
       const select = document.getElementById("kind-select");
       if (!select) return;

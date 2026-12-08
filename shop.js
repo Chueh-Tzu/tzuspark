@@ -1,7 +1,7 @@
 (function () {
   const KEY = "tzuspark-shop-v1";
   const CART = "tzuspark-cart-v1";
-  const tones = ["ginger", "cran", "lime", "cherry"];
+  const tones = ["ginger", "cran", "lime", "cherry", "orange", "grapefruit", "lemon", "grape", "peach", "mango", "pineapple", "passion", "watermelon", "strawberry", "blueberry", "apple", "honeydew", "osmanthus", "coconut", "mint"];
 
   function read() {
     try { return JSON.parse(localStorage.getItem(KEY)) || { products: [], orders: [] }; }
@@ -16,19 +16,41 @@
   }
   function seed() {
     return [
-      { id: "tz-ginger", sku: "TZ-GA", nameZh: "薑汁汽水", nameEn: "Ginger Ale", category: "soda", price: 45, stock: 12, sold: 0, descZh: "溫暖薑味，收尾乾淨。", descEn: "Warm ginger with a clean finish.", tone: "ginger", status: "active", seller: "TzuSpark" },
-      { id: "tz-cran", sku: "TZ-CG", nameZh: "蔓越莓薑汁汽水", nameEn: "Cranberry Ginger Ale", category: "soda", price: 48, stock: 8, sold: 0, descZh: "酸甜蔓越莓，托著薑味氣泡。", descEn: "Tart cranberry with ginger sparkle.", tone: "cran", status: "active", seller: "TzuSpark" },
-      { id: "tz-lime", sku: "TZ-LM", nameZh: "萊姆", nameEn: "Lime", category: "soda", price: 45, stock: 10, sold: 0, descZh: "萊姆清新，收尾爽口。", descEn: "Zesty lime with a crisp finish.", tone: "lime", status: "active", seller: "TzuSpark" },
-      { id: "tz-cherry", sku: "TZ-BC", nameZh: "黑櫻桃", nameEn: "Black Cherry", category: "soda", price: 48, stock: 6, sold: 0, descZh: "熟成黑櫻桃，順口清爽。", descEn: "Ripe black cherry, smooth and refreshing.", tone: "cherry", status: "active", seller: "TzuSpark" }
+      { id: "tz-ginger", sku: "TZ-GA", nameZh: "薑汁汽水", nameEn: "Ginger Ale", category: "soda", price: 45, stock: 12, sold: 0, descZh: "溫暖薑味帶一點柑橘，收尾乾淨。", descEn: "Warm ginger and a snap of citrus, finished clean.", tone: "ginger", status: "active", seller: "TzuSpark" },
+      { id: "tz-cran", sku: "TZ-CG", nameZh: "蔓越莓薑汁汽水", nameEn: "Cranberry Ginger Ale", category: "soda", price: 48, stock: 8, sold: 0, descZh: "酸甜蔓越莓，托著同樣的薑味氣泡。", descEn: "Tart cranberry lifted by the same ginger sparkle.", tone: "cran", status: "active", seller: "TzuSpark" },
+      { id: "tz-lime", sku: "TZ-LM", nameZh: "萊姆", nameEn: "Lime", category: "soda", price: 45, stock: 10, sold: 0, descZh: "萊姆清新，收尾多汁又爽口。", descEn: "Zesty lime with a juicy, crisp finish.", tone: "lime", status: "active", seller: "TzuSpark" },
+      { id: "tz-cherry", sku: "TZ-BC", nameZh: "黑櫻桃", nameEn: "Black Cherry", category: "soda", price: 48, stock: 6, sold: 0, descZh: "熟成黑櫻桃，順口又清爽。", descEn: "Ripe dark cherry, smooth and refreshing.", tone: "cherry", status: "active", seller: "TzuSpark" },
+      { id: "tz-orange", sku: "TZ-OR", nameZh: "柳橙", nameEn: "Orange", category: "soda", price: 45, stock: 12, sold: 0, descZh: "甜橙，收尾乾淨。", descEn: "Sweet orange with a clean finish.", tone: "orange", status: "active", seller: "TzuSpark" },
+      { id: "tz-grapefruit", sku: "TZ-GF", nameZh: "葡萄柚", nameEn: "Grapefruit", category: "soda", price: 45, stock: 12, sold: 0, descZh: "微苦葡萄柚，氣泡清爽。", descEn: "A little bitter grapefruit, crisp and sparkling.", tone: "grapefruit", status: "active", seller: "TzuSpark" },
+      { id: "tz-lemon", sku: "TZ-LN", nameZh: "檸檬", nameEn: "Lemon", category: "soda", price: 45, stock: 12, sold: 0, descZh: "明亮檸檬，酸度乾淨。", descEn: "Bright lemon with a clean tartness.", tone: "lemon", status: "active", seller: "TzuSpark" },
+      { id: "tz-grape", sku: "TZ-GR", nameZh: "葡萄", nameEn: "Grape", category: "soda", price: 48, stock: 12, sold: 0, descZh: "熟成葡萄，順口。", descEn: "Ripe grape, smooth.", tone: "grape", status: "active", seller: "TzuSpark" },
+      { id: "tz-peach", sku: "TZ-PC", nameZh: "水蜜桃", nameEn: "Peach", category: "soda", price: 48, stock: 12, sold: 0, descZh: "成熟水蜜桃，尾韻柔和。", descEn: "Ripe peach with a soft finish.", tone: "peach", status: "active", seller: "TzuSpark" },
+      { id: "tz-mango", sku: "TZ-MG", nameZh: "芒果", nameEn: "Mango", category: "soda", price: 48, stock: 12, sold: 0, descZh: "熟芒果，香氣飽滿。", descEn: "Ripe mango, full aroma.", tone: "mango", status: "active", seller: "TzuSpark" },
+      { id: "tz-pineapple", sku: "TZ-PN", nameZh: "鳳梨", nameEn: "Pineapple", category: "soda", price: 45, stock: 12, sold: 0, descZh: "鳳梨明亮，收尾乾。", descEn: "Bright pineapple with a dry finish.", tone: "pineapple", status: "active", seller: "TzuSpark" },
+      { id: "tz-passion", sku: "TZ-PF", nameZh: "百香果", nameEn: "Passion Fruit", category: "soda", price: 48, stock: 12, sold: 0, descZh: "熱帶酸香，氣泡明顯。", descEn: "Tropical tart aroma and a clear fizz.", tone: "passion", status: "active", seller: "TzuSpark" },
+      { id: "tz-watermelon", sku: "TZ-WM", nameZh: "西瓜", nameEn: "Watermelon", category: "soda", price: 45, stock: 12, sold: 0, descZh: "清甜西瓜，很涼。", descEn: "Light sweet watermelon, cool.", tone: "watermelon", status: "active", seller: "TzuSpark" },
+      { id: "tz-strawberry", sku: "TZ-SB", nameZh: "草莓", nameEn: "Strawberry", category: "soda", price: 48, stock: 12, sold: 0, descZh: "新鮮草莓，酸甜。", descEn: "Fresh strawberry, sweet and tart.", tone: "strawberry", status: "active", seller: "TzuSpark" },
+      { id: "tz-blueberry", sku: "TZ-BB", nameZh: "藍莓", nameEn: "Blueberry", category: "soda", price: 48, stock: 12, sold: 0, descZh: "藍莓果香，收尾乾淨。", descEn: "Blueberry fruit with a clean finish.", tone: "blueberry", status: "active", seller: "TzuSpark" },
+      { id: "tz-apple", sku: "TZ-AP", nameZh: "青蘋果", nameEn: "Green Apple", category: "soda", price: 45, stock: 12, sold: 0, descZh: "青蘋果脆口。", descEn: "Crisp green apple.", tone: "apple", status: "active", seller: "TzuSpark" },
+      { id: "tz-honeydew", sku: "TZ-HD", nameZh: "蜜瓜", nameEn: "Honeydew", category: "soda", price: 45, stock: 12, sold: 0, descZh: "蜜瓜清甜。", descEn: "Light sweet honeydew.", tone: "honeydew", status: "active", seller: "TzuSpark" },
+      { id: "tz-osmanthus", sku: "TZ-OS", nameZh: "桂花", nameEn: "Osmanthus", category: "soda", price: 48, stock: 12, sold: 0, descZh: "桂花香，尾韻溫和。", descEn: "Osmanthus aroma with a gentle finish.", tone: "osmanthus", status: "active", seller: "TzuSpark" },
+      { id: "tz-coconut", sku: "TZ-CC", nameZh: "椰子", nameEn: "Coconut", category: "soda", price: 48, stock: 12, sold: 0, descZh: "椰子清香，不厚重。", descEn: "Light coconut, not heavy.", tone: "coconut", status: "active", seller: "TzuSpark" },
+      { id: "tz-mint", sku: "TZ-MT", nameZh: "薄荷檸檬", nameEn: "Lemon Mint", category: "soda", price: 45, stock: 12, sold: 0, descZh: "檸檬配一點薄荷。", descEn: "Lemon with a little mint.", tone: "mint", status: "active", seller: "TzuSpark" }
     ];
   }
   function state() {
     const data = read();
-    if (!Array.isArray(data.products) || !data.products.length) {
-      data.products = seed();
-      data.orders = data.orders || [];
-      write(data);
-    }
+    if (!Array.isArray(data.products)) data.products = [];
+    if (!Array.isArray(data.orders)) data.orders = [];
+    const ids = new Set(data.products.map((item) => item.id));
+    let added = false;
+    seed().forEach((item) => {
+      if (!ids.has(item.id)) {
+        data.products.push(item);
+        added = true;
+      }
+    });
+    if (added) write(data);
     return data;
   }
   function save(data) { write(data); }
@@ -366,10 +388,9 @@
       }
       rows.forEach((item) => {
         const card = el("article", "shop-card");
-        const photo = el("div", "shop-photo " + (tones.indexOf(item.tone) >= 0 ? item.tone : "ginger"));
-        photo.append(el("img", "", ""));
-        photo.querySelector("img").src = "icons/logo-mark-circle.png";
-        photo.querySelector("img").alt = "";
+        const tone = tones.indexOf(item.tone) >= 0 ? item.tone : "ginger";
+        const photo = el("div", "shop-photo " + tone);
+        photo.append(miniCan(item.nameEn));
         const body = el("div", "shop-body");
         const meta = el("p", "shop-meta", item.sku + "  " + categoryLabel(item.category));
         const title = el("h3", "shop-title", nameOf(item));
@@ -426,12 +447,16 @@
       const total = items.reduce((sum, line) => sum + line.qty, 0);
       cartCount.textContent = total ? "(" + total + ")" : "";
     }
+    function miniCan(nameEn) {
+      const can = document.createElement("div");
+      can.className = "can";
+      can.innerHTML = '<div class="lid" aria-hidden="true"><span></span></div><div class="sleeve"><span class="bubbles" aria-hidden="true"></span><p class="can-name">TzuSpark</p><p class="can-kind"></p><div class="mascot-wrap"><img class="mascot" src="icons/logo-mark.png" alt=""></div><p class="can-base">All Natural<br>Sparkling Soda</p></div>';
+      can.querySelector(".can-kind").textContent = nameEn || "";
+      return can;
+    }
     function linePhoto(tone) {
       const photo = el("div", "shop-line-photo " + (tones.indexOf(tone) >= 0 ? tone : "ginger"));
-      const image = document.createElement("img");
-      image.src = "icons/logo-mark-circle.png";
-      image.alt = "";
-      photo.append(image);
+      photo.append(miniCan(""));
       return photo;
     }
     function cartLines() {

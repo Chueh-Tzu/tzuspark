@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-locale="en">
+<html lang="zh-Hant" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TzuSpark — Innovating Today. Connecting Tomorrow.</title>
-  <meta name="description" content="TzuSpark is a personally created line of all-natural sparkling sodas, with OEM services and a clear look at how every can is made.">
+  <title>TzuSpark — 全天然氣泡汽水</title>
+  <meta name="description" content="TzuSpark 是個人創立的全天然氣泡汽水，二十種口味，沒有人工色素。">
   <meta name="theme-color" content="#6B2A36">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -306,13 +306,17 @@
     #oem,
     #process,
     #esg,
-    #faq { display: none; }
+    #faq,
+    #b2c,
+    #b2b { display: none; }
     body.view-page #order.is-shown,
     body.view-page #details.is-shown,
     body.view-page #oem.is-shown,
     body.view-page #process.is-shown,
     body.view-page #esg.is-shown,
-    body.view-page #faq.is-shown { display: block; }
+    body.view-page #faq.is-shown,
+    body.view-page #b2c.is-shown,
+    body.view-page #b2b.is-shown { display: block; }
     body.view-page main > section.is-shown h2 { display: none; }
     body.view-page section.card-focus .offer { display: none !important; }
     body.view-page section.card-focus .offer.is-shown { display: block !important; }
@@ -514,6 +518,49 @@
     }
     @keyframes dash { to { stroke-dashoffset: -220; } }
 
+    .paths { background: var(--cream); padding: 6px 0 8px; }
+    .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .path-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--gold);
+    }
+    .path-card.biz { border-top-color: var(--plum); }
+    .path-kicker {
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--plum);
+      font-size: 13px;
+    }
+    .path-card h2 { margin: 6px 0 8px; color: var(--wine); font-size: clamp(28px, 3vw, 36px); }
+    .path-card p { margin: 0 0 16px; color: #6d4450; line-height: 1.55; }
+    .lane { background: var(--cream); padding: 12px 0 78px; }
+    .lane.biz { background: #FBE6EA; }
+    .lane-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .lane-step {
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .lane-step b {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--wine);
+      margin-bottom: 8px;
+      font-family: Calistoga, Georgia, serif;
+    }
+    .lane-step h3 { margin: 0 0 4px; color: var(--wine); font-size: 18px; }
+    .lane-step p { margin: 0; color: #6d4450; line-height: 1.5; }
+    .lane-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
+    .lane .steps { margin-top: 48px; }
     .hub { background: var(--cream); padding: 10px 0 78px; }
     .hub-head {
       display: flex;
@@ -634,6 +681,7 @@
       z-index: 0;
       border-radius: 60% 40% 55% 45% / 48% 60% 40% 52%;
       transform: translateX(-50%);
+      background: var(--blob, #C4894A);
     }
     .can-card:nth-child(1) .blob { background: #C4894A; border-radius: 62% 38% 58% 42% / 42% 60% 40% 58%; transform: translateX(-54%) rotate(-8deg); }
     .can-card:nth-child(2) .blob { background: #8E3040; border-radius: 48% 52% 40% 60% / 58% 40% 60% 42%; transform: translateX(-46%) rotate(7deg) scale(1.08); }
@@ -691,6 +739,24 @@
         linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.22) 16%, transparent 34%, rgba(0,0,0,.2)),
         linear-gradient(#E56AAB, #C44B8A 46%, #8E3068);
     }
+    .orange .sleeve { color: #fff; background-image: linear-gradient(90deg, rgba(0,0,0,.16), rgba(255,255,255,.32) 16%, transparent 34%, rgba(0,0,0,.14)), linear-gradient(#FFB067, #F28A2E 45%, #D86A12); }
+    .grapefruit .sleeve { color: #fff; background-image: linear-gradient(90deg, rgba(0,0,0,.16), rgba(255,255,255,.3) 16%, transparent 34%, rgba(0,0,0,.14)), linear-gradient(#FFB0A4, #F07A6A 45%, #D45548); }
+    .lemon .sleeve { color: #8A3A22; background-image: linear-gradient(90deg, rgba(0,0,0,.1), rgba(255,255,255,.45) 16%, transparent 34%, rgba(0,0,0,.08)), linear-gradient(#FFF3A0, #F6E15A 45%, #E6C42A); }
+    .lemon .can-name { color: #E39B10; }
+    .grape .sleeve { color: #fff; background-image: linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.2) 16%, transparent 34%, rgba(0,0,0,.2)), linear-gradient(#A56BC4, #7B3FA0 46%, #542878); }
+    .peach .sleeve { color: #8A3A22; background-image: linear-gradient(90deg, rgba(0,0,0,.1), rgba(255,255,255,.4) 16%, transparent 34%, rgba(0,0,0,.1)), linear-gradient(#FFD0B8, #F6A27A 45%, #E8845C); }
+    .mango .sleeve { color: #8A3A22; background-image: linear-gradient(90deg, rgba(0,0,0,.12), rgba(255,255,255,.4) 16%, transparent 34%, rgba(0,0,0,.1)), linear-gradient(#FFE08A, #F0B429 45%, #D49212); }
+    .mango .can-name { color: #E07A20; }
+    .pineapple .sleeve { color: #8A3A22; background-image: linear-gradient(90deg, rgba(0,0,0,.1), rgba(255,255,255,.42) 16%, transparent 34%, rgba(0,0,0,.1)), linear-gradient(#FFF0A8, #E6C229 45%, #C9A010); }
+    .passion .sleeve { color: #fff; background-image: linear-gradient(90deg, rgba(0,0,0,.18), rgba(255,255,255,.22) 16%, transparent 34%, rgba(0,0,0,.16)), linear-gradient(#FF9A4A, #E85D04 46%, #C44700); }
+    .watermelon .sleeve { color: #fff; background-image: linear-gradient(90deg, rgba(0,0,0,.14), rgba(255,255,255,.28) 16%, transparent 34%, rgba(0,0,0,.14)), linear-gradient(#FF9AAA, #E85A6B 45%, #C43E52); }
+    .strawberry .sleeve { color: #fff; background-image: linear-gradient(90deg, rgba(0,0,0,.16), rgba(255,255,255,.26) 16%, transparent 34%, rgba(0,0,0,.16)), linear-gradient(#FF8AA0, #E23B5A 46%, #C21E40); }
+    .blueberry .sleeve { color: #fff; background-image: linear-gradient(90deg, rgba(0,0,0,.2), rgba(255,255,255,.22) 16%, transparent 34%, rgba(0,0,0,.18)), linear-gradient(#8AA4D8, #4C6CB3 46%, #314E8C); }
+    .apple .sleeve { color: #fff; background-image: linear-gradient(90deg, rgba(0,0,0,.14), rgba(255,255,255,.32) 16%, transparent 34%, rgba(0,0,0,.14)), linear-gradient(#C6E86A, #8FBE3A 45%, #6A9A22); }
+    .honeydew .sleeve { color: #5C4A20; background-image: linear-gradient(90deg, rgba(0,0,0,.08), rgba(255,255,255,.4) 16%, transparent 34%, rgba(0,0,0,.08)), linear-gradient(#F3F8C8, #C5D96A 45%, #A8C048); }
+    .osmanthus .sleeve { color: #8A3A22; background-image: linear-gradient(90deg, rgba(0,0,0,.1), rgba(255,255,255,.4) 16%, transparent 34%, rgba(0,0,0,.1)), linear-gradient(#FFF1C4, #E7C46A 45%, #D4A84A); }
+    .coconut .sleeve { color: #6B2A36; background-image: linear-gradient(90deg, rgba(0,0,0,.08), rgba(255,255,255,.55) 16%, transparent 34%, rgba(0,0,0,.08)), linear-gradient(#FFF8EE, #E8D5B5 48%, #D2B894); }
+    .mint .sleeve { color: #24584A; background-image: linear-gradient(90deg, rgba(0,0,0,.08), rgba(255,255,255,.4) 16%, transparent 34%, rgba(0,0,0,.1)), linear-gradient(#D8F6EC, #7DCFB6 45%, #4EAE94); }
     .can-name {
       position: relative;
       margin: 6px 0 0;
@@ -779,6 +845,12 @@
     }
     .specs strong { display: block; color: var(--wine); font-size: 20px; }
     .specs span { color: var(--muted); font-size: 14px; }
+    .flavor-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .flavor-tile { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); text-align: center; }
+    .swatch-hero { height: 112px; display: grid; place-items: center; }
+    .swatch-hero img { width: 72px; height: 72px; object-fit: contain; border-radius: 50%; background: rgba(255,255,255,.82); }
+    .flavor-tile h3 { margin: 12px 12px 0; color: var(--wine); font-family: Nunito, "Segoe UI", sans-serif; font-weight: 800; font-size: 16px; }
+    .flavor-tile p { margin: 6px 12px 16px; color: var(--plum); font-weight: 800; }
     .flavor-list { display: grid; gap: 12px; }
     .flavor {
       display: grid;
@@ -945,6 +1017,11 @@
     .faq-item[open] .mark::after { opacity: 0; }
 
     .site-footer { background: #542430; color: #F8E4E8; padding: 26px 0; }
+    .footer-install { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+    .install-app { appearance: none; border: 1px solid rgba(255,255,255,.55); background: transparent; color: #fff; font: inherit; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+    .install-app:hover { background: rgba(255,255,255,.12); }
+    .install-app:disabled { opacity: .7; cursor: default; }
+    .site-footer .install-hint { color: #F6E3E7; }
     .footer-bar {
       display: flex;
       align-items: center;
@@ -991,7 +1068,8 @@
       .nav > a, .nav .drop-trigger { padding: 8px 2px; }
       .nav-actions { margin: 4px 0 12px; padding: 0 12px; }
       .nav .drop-menu { position: static; width: max-content; min-width: 168px; box-shadow: none; }
-      .hub-grid { grid-template-columns: 1fr 1fr; }
+      .hub-grid, .lane-steps { grid-template-columns: 1fr 1fr; }
+      .flavor-board { grid-template-columns: repeat(3, 1fr); }
       .steps { grid-template-columns: 1fr 1fr; }
       .steps::before { display: none; }
     }
@@ -1007,7 +1085,8 @@
     }
     @media (max-width: 640px) {
       .wrap { width: min(1240px, calc(100% - 28px)); }
-      .hub-grid, .can-row, .specs, .oem-grid, .steps, .hero-grid, .split { grid-template-columns: 1fr; }
+      .hub-grid, .can-row, .specs, .oem-grid, .steps, .hero-grid, .split, .path-grid, .lane-steps { grid-template-columns: 1fr; }
+      .flavor-board { grid-template-columns: 1fr 1fr; }
       .can { width: 180px; }
       .step { display: grid; grid-template-columns: 56px 1fr; text-align: left; gap: 12px; align-items: start; }
       .step b { margin: 0; }
@@ -1072,7 +1151,20 @@
     .shop-lead { color: #6d6470; margin: 6px 0 16px; }
     .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
     .shop-card { overflow: hidden; display: flex; flex-direction: column; min-height: 100%; }
-    .shop-photo { height: 210px; display: grid; place-items: center; }
+    .shop-photo { height: auto; display: grid; place-items: center; background: #fff6f2; padding: 16px 8px 6px; }
+    .shop-photo .can { width: 112px; }
+    .shop-photo .sleeve { min-height: 164px; padding: 14px 8px 10px; }
+    .shop-photo .mascot-wrap { height: 64px; }
+    .shop-photo .mascot { width: 96px; height: 60px; border-radius: 0; background: transparent; object-fit: cover; }
+    .shop-photo .can-name { font-size: 14px; }
+    .shop-photo .can-kind { font-size: 8px; }
+    .shop-line-photo .can { width: 52px; filter: none; }
+    .shop-line-photo .lid { height: 10px; margin: 0 3px -5px; }
+    .shop-line-photo .sleeve { min-height: 72px; padding: 8px 3px 4px; border-radius: 4px 4px 8px 8px; }
+    .shop-line-photo .can-name { font-size: 7px; margin: 0; }
+    .shop-line-photo .can-kind, .shop-line-photo .can-base, .shop-line-photo .bubbles { display: none; }
+    .shop-line-photo .mascot-wrap { height: 28px; }
+    .shop-line-photo .mascot { width: 42px; height: 26px; border-radius: 0; background: transparent; object-fit: cover; }
     .shop-photo img { width: 96px; height: 96px; object-fit: contain; border-radius: 50%; background: rgba(255,255,255,.82); }
     .shop-photo.ginger { background: linear-gradient(#f8e7a8, #e7b14a); }
     .shop-photo.cran { background: linear-gradient(#f7b7c2, #d94b5c); }
@@ -1119,6 +1211,24 @@
     .shop-line-photo.cran { background: linear-gradient(#f7b7c2, #d94b5c); }
     .shop-line-photo.lime { background: linear-gradient(#e4f4b4, #8fbe3a); }
     .shop-line-photo.cherry { background: linear-gradient(#f7c3de, #c44b8a); }
+    .shop-photo.orange, .shop-line-photo.orange { background: linear-gradient(#ffd7b0, #f28a2e); }
+    .shop-photo.grapefruit, .shop-line-photo.grapefruit { background: linear-gradient(#ffc7bc, #f07a6a); }
+    .shop-photo.lemon, .shop-line-photo.lemon { background: linear-gradient(#fff4a8, #f6e15a); }
+    .shop-photo.grape, .shop-line-photo.grape { background: linear-gradient(#d7b4ea, #7b3fa0); }
+    .shop-photo.peach, .shop-line-photo.peach { background: linear-gradient(#ffd0bc, #f6a27a); }
+    .shop-photo.mango, .shop-line-photo.mango { background: linear-gradient(#ffe09a, #f0b429); }
+    .shop-photo.pineapple, .shop-line-photo.pineapple { background: linear-gradient(#fff0a0, #e6c229); }
+    .shop-photo.passion, .shop-line-photo.passion { background: linear-gradient(#ffc08a, #e85d04); }
+    .shop-photo.watermelon, .shop-line-photo.watermelon { background: linear-gradient(#ffc3cb, #e85a6b); }
+    .shop-photo.strawberry, .shop-line-photo.strawberry { background: linear-gradient(#ffb7c6, #e23b5a); }
+    .shop-photo.blueberry, .shop-line-photo.blueberry { background: linear-gradient(#c5d2f2, #4c6cb3); }
+    .shop-photo.apple, .shop-line-photo.apple { background: linear-gradient(#dff3b4, #8fbe3a); }
+    .shop-photo.honeydew, .shop-line-photo.honeydew { background: linear-gradient(#eef6c4, #c5d96a); }
+    .shop-photo.osmanthus, .shop-line-photo.osmanthus { background: linear-gradient(#fff0c2, #e7c46a); }
+    .shop-photo.coconut, .shop-line-photo.coconut { background: linear-gradient(#fff6ea, #e8d5b5); }
+    .shop-photo.mint, .shop-line-photo.mint { background: linear-gradient(#d9f6ec, #7dcfb6); }
+    .shop-card .shop-photo, .shop-line-photo[class] { background: #fff6f2; }
+    .shop-line-photo { width: 56px; height: auto; }
     .shop-line-name strong { display: block; color: #2c241c; font-size: 17px; }
     .shop-line-amount { margin: 0; color: #1e3a5f; font-size: 16px; font-weight: 700; text-align: right; white-space: nowrap; }
     .shop-fee-banner { margin: 0 0 18px; padding: 14px 18px; background: #fbf6ef; border: 1px solid #ead7c4; border-radius: 14px; color: var(--wine); font-weight: 700; }
@@ -1186,11 +1296,6 @@
           <span class="en">TzuSpark all-natural sparkling soda.</span>
         </p>
         <div class="notice-actions">
-          <p class="install-hint" id="install-hint" hidden></p>
-          <button type="button" class="notice-collapse-btn" id="install-app">
-            <span class="zh">安裝 App</span>
-            <span class="en">Install app</span>
-          </button>
           <button type="button" class="notice-collapse-btn" data-collapse-menu aria-controls="site-main-nav" aria-expanded="true">
             <span class="zh" data-collapse-label-zh>隱藏主選單</span>
             <span class="en" data-collapse-label-en>Collapse this menu</span>
@@ -1231,6 +1336,13 @@
                 <a href="#products"><span class="zh">產品介紹</span><span class="en">Our Products</span></a>
                 <a href="#details"><span class="zh">產品資訊</span><span class="en">Product Details</span></a>
                 <a href="#order"><span class="zh">產品訂購</span><span class="en">Order</span></a>
+              </div>
+            </div>
+            <div class="drop">
+              <span class="drop-trigger" tabindex="0" aria-haspopup="true" aria-expanded="false"><span class="zh">合作方式</span><span class="en">Partnerships</span></span>
+              <div class="drop-menu">
+                <a href="#b2c"><span class="zh">消費者 B2C</span><span class="en">Shoppers B2C</span></a>
+                <a href="#b2b"><span class="zh">企業合作 B2B</span><span class="en">Business B2B</span></a>
               </div>
             </div>
             <div class="drop">
@@ -1283,12 +1395,11 @@
       <div class="wrap hero-grid">
         <div>
           <h1>TzuSpark</h1>
-          <p class="slogan" data-content="hero_slogan">Innovating Today.
-Connecting Tomorrow.</p>
-          <p class="lede" data-content="hero_lede">Dedicated to providing high-quality products and professional services, helping you achieve greater success.</p>
+          <p class="slogan"><span class="zh">全天然氣泡汽水</span><span class="en">All-natural sparkling soda</span></p>
+          <p class="lede"><span class="zh">二十種口味。每一罐都用蔗糖調味，沒有人工色素。</span><span class="en">Twenty flavors. Every can is sweetened with cane sugar and made without artificial colors.</span></p>
           <div class="hero-actions">
-            <a class="btn btn-gold" href="#products"><span class="zh">產品介紹</span><span class="en">Our Products</span></a>
-            <a class="btn btn-outline" href="#contact"><span class="zh">聯絡我們</span><span class="en">Contact Us</span></a>
+            <a class="btn btn-gold" href="#b2b"><span class="zh">企業合作</span><span class="en">Work with us</span></a>
+            <a class="btn btn-outline" href="#contact"><span class="zh">聯絡我們</span><span class="en">Contact us</span></a>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
@@ -1356,29 +1467,87 @@ Connecting Tomorrow.</p>
       </svg>
     </section>
 
-    <section class="hub" id="hub" aria-labelledby="hub-title">
+    <section class="paths" id="paths" aria-labelledby="paths-title">
       <div class="wrap">
-        <div class="hub-head">
-          <span class="rule" aria-hidden="true"></span>
-          <h2 id="hub-title"><span class="zh">產品與服務</span><span class="en">Our Products &amp; Services</span></h2>
-          <span class="rule" aria-hidden="true"></span>
+        <h2 class="sr-only" id="paths-title"><span class="zh">兩種合作方式</span><span class="en">Two ways in</span></h2>
+        <div class="path-grid">
+          <article class="path-card">
+            <p class="path-kicker">B2C</p>
+            <h2><span class="zh">消費者</span><span class="en">Shoppers</span></h2>
+            <p><span class="zh">二十款氣泡汽水。登入後可以加入購物車並下單。</span><span class="en">Twenty sparkling sodas. Sign in to add them to the cart and place an order.</span></p>
+            <a class="btn btn-gold" href="#b2c"><span class="zh">了解怎麼買</span><span class="en">How to buy</span></a>
+          </article>
+          <article class="path-card biz">
+            <p class="path-kicker">B2B</p>
+            <h2><span class="zh">企業合作</span><span class="en">Business</span></h2>
+            <p><span class="zh">配方合作、自有品牌罐裝，小批量也歡迎。</span><span class="en">Recipe collaboration, private-label cans, and small runs are welcome.</span></p>
+            <a class="btn btn-outline" href="#b2b"><span class="zh">了解合作方式</span><span class="en">How to partner</span></a>
+          </article>
         </div>
-        <p class="hub-sub"><span class="zh">看看我們準備的每一項</span><span class="en">Explore our comprehensive solutions</span></p>
+      </div>
+    </section>
+
+    <section class="lane" id="b2c">
+      <div class="wrap">
+        <div class="center-copy">
+          <h2><span class="zh">消費者 B2C</span><span class="en">Shoppers B2C</span></h2>
+          <p><span class="zh">二十款全天然氣泡汽水，從薑汁、水果到桂花。每一罐 12 液盎司，用蔗糖調味，沒有人工色素。訪客可以瀏覽，登入後加入購物車並下單。完整名單在產品頁。</span><span class="en">Twenty all-natural sparkling sodas, from ginger and fruit to osmanthus. Every can is 12 fl oz, sweetened with cane sugar, and made without artificial colors. Visitors can browse. Sign in to add a can to the cart and place an order. The full list is on the product page.</span></p>
+        </div>
+        <div class="lane-steps">
+          <article class="lane-step"><b>1</b><h3><span class="zh">選商品</span><span class="en">Choose a soda</span></h3><p><span class="zh">從二十款裡挑想喝的口味。</span><span class="en">Pick the flavor you want from the twenty sodas.</span></p></article>
+          <article class="lane-step"><b>2</b><h3><span class="zh">購物車</span><span class="en">Cart</span></h3><p><span class="zh">登入後加入購物車，並確認數量。</span><span class="en">Sign in, add it to the cart, and check the quantity.</span></p></article>
+          <article class="lane-step"><b>3</b><h3><span class="zh">取貨方式</span><span class="en">Pickup or delivery</span></h3><p><span class="zh">面交免運。宅配運費台幣 80 元，需填收件人、電話與地址。</span><span class="en">Pickup is free. Delivery is TWD 80 and needs a recipient, phone, and address.</span></p></article>
+          <article class="lane-step"><b>4</b><h3><span class="zh">我的訂單</span><span class="en">Your orders</span></h3><p><span class="zh">確認付款後，到「我的訂單」查看出貨進度。</span><span class="en">After payment, follow the shipment in My orders.</span></p></article>
+        </div>
+        <p class="ingredients"><span class="zh">每筆平台手續費為台幣 10 元。</span><span class="en">The platform fee is TWD 10 on every order.</span></p>
+        <div class="lane-actions">
+          <a class="btn btn-gold" href="#order"><span class="zh">前往產品訂購</span><span class="en">Go to the shop</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lane biz" id="b2b">
+      <div class="wrap">
+        <div class="center-copy">
+          <h2><span class="zh">企業合作 B2B</span><span class="en">Business B2B</span></h2>
+          <p><span class="zh">你的品牌，我們的氣泡。夥伴可以用我們做 TzuSpark 的同一份用心，做出自己的氣泡汽水。</span><span class="en">Your brand, our spark. Partners can build a sparkling soda with the same care we give TzuSpark.</span></p>
+        </div>
+        <div class="oem-grid">
+          <article class="offer">
+            <h3><span class="zh">配方合作</span><span class="en">Recipe collaboration</span></h3>
+            <p><span class="zh">可以從 TzuSpark 的口味開始，也可以帶來你自己的想法。</span><span class="en">Start from a TzuSpark flavor or bring a flavor idea of your own.</span></p>
+          </article>
+          <article class="offer">
+            <h3><span class="zh">自有品牌罐裝</span><span class="en">Private-label cans</span></h3>
+            <p><span class="zh">把你的名字放上罐子。我們充填、封罐、包裝。</span><span class="en">Put your name on the can. We fill, seal, and pack it.</span></p>
+          </article>
+          <article class="offer">
+            <h3><span class="zh">小批量也歡迎</span><span class="en">Small runs welcome</span></h3>
+            <p><span class="zh">個人品牌不需要一開始就下很大的訂單。</span><span class="en">A personal brand does not need a giant first order.</span></p>
+          </article>
+        </div>
+        <div class="steps">
+          <article class="step"><b>1</b><div><h3><span class="zh">採集</span><span class="en">Gather</span></h3><p><span class="zh">為這一批選好原料。</span><span class="en">Choose the ingredients for the batch.</span></p></div></article>
+          <article class="step"><b>2</b><div><h3><span class="zh">調配</span><span class="en">Blend</span></h3><p><span class="zh">把風味調到明亮、乾淨。</span><span class="en">Build the flavor until it tastes bright and clear.</span></p></div></article>
+          <article class="step"><b>3</b><div><h3><span class="zh">起泡</span><span class="en">Sparkle</span></h3><p><span class="zh">打入均勻的氣泡。</span><span class="en">Carbonate for an even fizz.</span></p></div></article>
+          <article class="step"><b>4</b><div><h3><span class="zh">充填</span><span class="en">Fill</span></h3><p><span class="zh">封好每一罐。</span><span class="en">Seal each can.</span></p></div></article>
+          <article class="step"><b>5</b><div><h3><span class="zh">分享</span><span class="en">Share</span></h3><p><span class="zh">包裝這一批，送它上路。</span><span class="en">Pack the batch and send it on its way.</span></p></div></article>
+        </div>
+        <div class="lane-actions">
+          <a class="btn btn-gold" href="#oem"><span class="zh">看代工服務</span><span class="en">See OEM services</span></a>
+          <a class="btn btn-outline" href="#contact" data-topic="Business partnership"><span class="zh">聯絡我們</span><span class="en">Contact us</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub" id="hub" aria-label="Search">
+      <div class="wrap">
         <div class="hub-search">
           <form class="site-search" id="search-form" role="search">
             <label class="sr-only" for="q"><span class="zh">搜尋</span><span class="en">Search</span></label>
             <input id="q" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
             <ul class="search-results" id="search-results" role="listbox" hidden></ul>
           </form>
-        </div>
-        <div class="hub-grid">
-          <a class="hub-card" href="#products"><span class="hub-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 20 7.5 12 12 4 7.5 12 3Z"/><path d="M20 7.5V16.5L12 21 4 16.5V7.5"/><path d="M12 12v9"/></svg></span><span class="hub-label"><span class="zh">2. 產品介紹</span><span class="en">2. Our Products</span></span><span class="hub-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 7l5 5-5 5"/></svg></span></a>
-          <a class="hub-card" href="#details"><span class="hub-ico cran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20.5H7V3.5Z"/><path d="M14 3.5V8h4M9 12h6M9 16h6"/></svg></span><span class="hub-label"><span class="zh">3. 產品資訊</span><span class="en">3. Product Details</span></span><span class="hub-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 7l5 5-5 5"/></svg></span></a>
-          <a class="hub-card" href="#oem"><span class="hub-ico plum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v3a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 1zM20 13v3a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 1z"/></svg></span><span class="hub-label"><span class="zh">4. 代工服務</span><span class="en">4. OEM Services</span></span><span class="hub-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 7l5 5-5 5"/></svg></span></a>
-          <a class="hub-card" href="#process"><span class="hub-ico lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6 16.8 7.2M7.2 16.8 5.6 18.4"/></svg></span><span class="hub-label"><span class="zh">5. 製造流程</span><span class="en">5. Manufacturing Process</span></span><span class="hub-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 7l5 5-5 5"/></svg></span></a>
-          <a class="hub-card" href="#about"><span class="hub-ico terra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg></span><span class="hub-label"><span class="zh">6. 關於我們</span><span class="en">6. About Us</span></span><span class="hub-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 7l5 5-5 5"/></svg></span></a>
-          <a class="hub-card" href="#contact"><span class="hub-ico cherry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span class="hub-label"><span class="zh">7. 聯絡我們</span><span class="en">7. Contact Us</span></span><span class="hub-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 7l5 5-5 5"/></svg></span></a>
-          <a class="hub-card" href="#faq"><span class="hub-ico brown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.8.4-1.2 1-1.2 1.8V14.2"/><circle cx="11.5" cy="17" r=".8" fill="currentColor" stroke="none"/></svg></span><span class="hub-label"><span class="zh">8. 常見問題</span><span class="en">8. FAQ</span></span><span class="hub-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 7l5 5-5 5"/></svg></span></a>
         </div>
       </div>
     </section>
@@ -1388,9 +1557,10 @@ Connecting Tomorrow.</p>
         <div class="center-copy">
           <h2><span class="zh">產品介紹</span><span class="en">Our Products</span></h2>
           <p class="script"><span class="zh">清爽。酸甜。就是 TzuSpark。</span><span class="en">Crisp. Zesty. Unmistakably TzuSpark.</span></p>
+          <p><span class="zh">二十款全天然氣泡汽水。每一罐 12 液盎司，用蔗糖調味，沒有人工色素。</span><span class="en">Twenty all-natural sparkling sodas. Every can is 12 fl oz, sweetened with cane sugar, and made without artificial colors.</span></p>
         </div>
         <div class="can-row">
-          <article class="can-card ginger">
+          <article class="can-card ginger" style="--blob:#C4894A">
             <div class="blob" aria-hidden="true"></div>
             <div class="can">
               <div class="lid" aria-hidden="true"><span></span></div>
@@ -1411,7 +1581,7 @@ Connecting Tomorrow.</p>
             </div>
             <h3><span class="zh">薑汁汽水</span><span class="en">Ginger Ale</span></h3>
           </article>
-          <article class="can-card cran">
+          <article class="can-card cran" style="--blob:#8E3040">
             <div class="blob" aria-hidden="true"></div>
             <div class="can">
               <div class="lid" aria-hidden="true"><span></span></div>
@@ -1431,7 +1601,7 @@ Connecting Tomorrow.</p>
             </div>
             <h3><span class="zh">蔓越莓薑汁汽水</span><span class="en">Cranberry Ginger Ale</span></h3>
           </article>
-          <article class="can-card lime">
+          <article class="can-card lime" style="--blob:#7EAF32">
             <div class="blob" aria-hidden="true"></div>
             <div class="can">
               <div class="lid" aria-hidden="true"><span></span></div>
@@ -1451,7 +1621,7 @@ Connecting Tomorrow.</p>
             </div>
             <h3><span class="zh">萊姆</span><span class="en">Lime</span></h3>
           </article>
-          <article class="can-card cherry">
+          <article class="can-card cherry" style="--blob:#7A3568">
             <div class="blob" aria-hidden="true"></div>
             <div class="can">
               <div class="lid" aria-hidden="true"><span></span></div>
@@ -1471,8 +1641,300 @@ Connecting Tomorrow.</p>
             </div>
             <h3><span class="zh">黑櫻桃</span><span class="en">Black Cherry</span></h3>
           </article>
+          <article class="can-card orange" style="--blob:#E07A20">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <span class="drop d1" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Orange</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="11" fill="#F28A2E"/><circle cx="20" cy="23" r="8" fill="#FFC27A"/><path d="M20 12.2v15.6M12.2 23h15.6" stroke="#E07A20" stroke-width="1.1"/><path d="M20 12c1.6-4 6.4-4.6 8.2-1.6" fill="none" stroke="#5F9A16" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="26.5" cy="11" rx="4" ry="1.8" fill="#8FBE3A" transform="rotate(-24 26.5 11)"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">柳橙</span><span class="en">Orange</span></h3>
+          </article>
+          <article class="can-card grapefruit" style="--blob:#D45A52">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <span class="drop d2" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Grapefruit</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="12" fill="#F07A6A"/><circle cx="20" cy="21" r="9" fill="#FFD0C8"/><path d="M20 12v18M11 21h18M13.5 14.5l13 13M13.5 27.5l13-13" stroke="#E25A4C" stroke-width="1.1"/><circle cx="20" cy="21" r="2" fill="#F4E36A"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">葡萄柚</span><span class="en">Grapefruit</span></h3>
+          </article>
+          <article class="can-card lemon" style="--blob:#E6C84A">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <span class="drop d1" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Lemon</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="22" rx="12" ry="9" fill="#F6E15A" stroke="#E6C42A"/><path d="M20 13v18M12 22h16" stroke="#E6C42A" stroke-width="1.1"/><path d="M22 13c2-4 6-4 7.5-1.5" fill="none" stroke="#5F9A16" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="28" cy="12" rx="3.4" ry="1.6" fill="#8FBE3A" transform="rotate(-20 28 12)"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">檸檬</span><span class="en">Lemon</span></h3>
+          </article>
+          <article class="can-card grape" style="--blob:#5C2C78">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Grape</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="18" r="5" fill="#7B3FA0"/><circle cx="24" cy="18" r="5" fill="#8E52B4"/><circle cx="20" cy="24" r="5.2" fill="#6A348C"/><circle cx="14" cy="26" r="4.4" fill="#542878"/><circle cx="26" cy="26" r="4.4" fill="#9A62C0"/><path d="M20 13c1-4 5-5 7-2" fill="none" stroke="#6FA31A" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">葡萄</span><span class="en">Grape</span></h3>
+          </article>
+          <article class="can-card peach" style="--blob:#E8896A">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <span class="drop d3" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Peach</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="23" r="9" fill="#F6A27A"/><circle cx="24" cy="23" r="9" fill="#FFC2A4"/><path d="M20 14v16" stroke="#E8896A" stroke-width="1.2"/><path d="M20 14c1-5 6-6 8-3" fill="none" stroke="#5F9A16" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="27" cy="12" rx="3.6" ry="1.7" fill="#8FBE3A" transform="rotate(-18 27 12)"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">水蜜桃</span><span class="en">Peach</span></h3>
+          </article>
+          <article class="can-card mango" style="--blob:#D9A020">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Mango</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 24c2-10 10-14 18-8 2 8-2 16-10 18-6 1-10-2-8-10z" fill="#F0B429"/><path d="M18 20c2 4 6 6 10 4" fill="none" stroke="#E07A20" stroke-width="1.2"/><path d="M24 14c2-4 6-4 8-1" fill="none" stroke="#5F9A16" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">芒果</span><span class="en">Mango</span></h3>
+          </article>
+          <article class="can-card pineapple" style="--blob:#C9A820">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Pineapple</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="24" rx="8" ry="10" fill="#E6C229"/><path d="M14 18l12 12M14 24l12 6M14 30l8 4M26 18L14 30M26 24 16 32" stroke="#C9A010" stroke-width="1"/><path d="M16 16c0-6 4-8 4-8s4 2 4 8" fill="#6FA31A"/><path d="M14 15c-3-4-2-8 0-8 2 2 1 6 0 8zM26 15c3-4 2-8 0-8-2 2-1 6 0 8z" fill="#8FBE3A"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">鳳梨</span><span class="en">Pineapple</span></h3>
+          </article>
+          <article class="can-card passion" style="--blob:#C44E04">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Passion Fruit</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="11" fill="#E85D04"/><circle cx="20" cy="22" r="7" fill="#F6C14A"/><circle cx="17" cy="20" r="1.2" fill="#6B2A36"/><circle cx="22" cy="19" r="1.2" fill="#6B2A36"/><circle cx="20" cy="24" r="1.2" fill="#6B2A36"/><circle cx="24" cy="23" r="1.1" fill="#6B2A36"/><path d="M20 11c2-4 6-4 8-1" fill="none" stroke="#5F9A16" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">百香果</span><span class="en">Passion Fruit</span></h3>
+          </article>
+          <article class="can-card watermelon" style="--blob:#C44858">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Watermelon</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24a14 14 0 0 0 24 0z" fill="#E85A6B"/><path d="M10 24a12 12 0 0 0 20 0z" fill="#F4A3AE"/><path d="M12 24a10 10 0 0 0 16 0z" fill="#F6C6CE"/><path d="M8 24h24" stroke="#3E8F45" stroke-width="3"/><circle cx="16" cy="29" r="1" fill="#6B2A36"/><circle cx="22" cy="30" r="1" fill="#6B2A36"/><circle cx="26" cy="27" r=".8" fill="#6B2A36"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">西瓜</span><span class="en">Watermelon</span></h3>
+          </article>
+          <article class="can-card strawberry" style="--blob:#C42E4C">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Strawberry</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 12c6 0 12 6 12 13a10 10 0 0 1-24 0c0-7 6-13 12-13z" fill="#E23B5A"/><path d="M14 14c2-4 6-5 6-5s4 1 6 5c-4 1-8 1-12 0z" fill="#6FA31A"/><circle cx="16" cy="22" r="1" fill="#FFD0D8"/><circle cx="22" cy="20" r="1" fill="#FFD0D8"/><circle cx="20" cy="26" r="1" fill="#FFD0D8"/><circle cx="25" cy="25" r=".9" fill="#FFD0D8"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">草莓</span><span class="en">Strawberry</span></h3>
+          </article>
+          <article class="can-card blueberry" style="--blob:#3A5494">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Blueberry</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="22" r="7" fill="#4C6CB3"/><circle cx="25" cy="21" r="6.5" fill="#6E8ED0"/><circle cx="20" cy="28" r="5.5" fill="#314E8C"/><path d="M15 15c1-3 4-4 5-2M25 14c1-3 4-3 5-1" fill="none" stroke="#6FA31A" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="13" cy="20" rx="1.6" ry="1" fill="#fff" opacity=".45"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">藍莓</span><span class="en">Blueberry</span></h3>
+          </article>
+          <article class="can-card apple" style="--blob:#6E9A28">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Green Apple</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="23" r="9" fill="#8FBE3A"/><circle cx="24" cy="23" r="9" fill="#B6D86A"/><path d="M20 14v12" stroke="#6E9A28" stroke-width="1.1"/><path d="M20 15c1-5 5-6 7-3" fill="none" stroke="#5F7A16" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="26" cy="12.5" rx="3.2" ry="1.5" fill="#6FA31A" transform="rotate(-16 26 12.5)"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">青蘋果</span><span class="en">Green Apple</span></h3>
+          </article>
+          <article class="can-card honeydew" style="--blob:#A8C050">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Honeydew</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 22a12 12 0 0 0 24 0z" fill="#C5D96A"/><path d="M11 22a9 9 0 0 0 18 0z" fill="#E4F0A4"/><path d="M8 22h24" stroke="#8FA83A" stroke-width="2.4"/><ellipse cx="16" cy="27" rx="1.2" ry=".7" fill="#8FA83A"/><ellipse cx="22" cy="28" rx="1.2" ry=".7" fill="#8FA83A"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">蜜瓜</span><span class="en">Honeydew</span></h3>
+          </article>
+          <article class="can-card osmanthus" style="--blob:#D4B050">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Osmanthus</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="18" r="4" fill="#E7C46A"/><circle cx="26" cy="18" r="4" fill="#F0D48A"/><circle cx="20" cy="26" r="4.2" fill="#D4A84A"/><circle cx="20" cy="16" r="3.4" fill="#FFF1C4"/><circle cx="14" cy="18" r="1.1" fill="#C47A28"/><circle cx="26" cy="18" r="1.1" fill="#C47A28"/><circle cx="20" cy="26" r="1.1" fill="#C47A28"/><path d="M20 12c1-3 4-4 5-2" fill="none" stroke="#6FA31A" stroke-width="1.3" stroke-linecap="round"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">桂花</span><span class="en">Osmanthus</span></h3>
+          </article>
+          <article class="can-card coconut" style="--blob:#D4C0A0">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Coconut</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="12" fill="#C4A574"/><circle cx="20" cy="22" r="8" fill="#F6E7D2"/><circle cx="16" cy="20" r="1.3" fill="#6B4A2A"/><circle cx="23" cy="20" r="1.3" fill="#6B4A2A"/><path d="M17 25c2 2 5 2 7 0" fill="none" stroke="#6B4A2A" stroke-width="1.2" stroke-linecap="round"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">椰子</span><span class="en">Coconut</span></h3>
+          </article>
+          <article class="can-card mint" style="--blob:#5BB89A">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="can">
+              <div class="lid" aria-hidden="true"><span></span></div>
+              <div class="sleeve">
+                <span class="bubbles" aria-hidden="true"></span>
+                <p class="can-name">TzuSpark</p>
+                <p class="can-kind">Premium<br>Lemon Mint</p>
+                <div class="mascot-wrap">
+                  <img class="mascot" src="icons/logo-mark.png" alt="">
+                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="15" cy="24" rx="8" ry="6" fill="#F6E15A" stroke="#E6C42A"/><path d="M24 22c6-2 10-8 8-12-6 1-10 6-8 12z" fill="#7DCFB6"/><path d="M26 16c2 3 2 6 0 8" fill="none" stroke="#3E9A80" stroke-width="1.1"/><path d="M15 18c1-4 5-5 6-2" fill="none" stroke="#5F9A16" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </div>
+                <p class="can-base">All Natural<br>Sparkling Soda</p>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3><span class="zh">薄荷檸檬</span><span class="en">Lemon Mint</span></h3>
+          </article>
         </div>
-      </div>
+        </div>
     </section>
 
     <section class="shop" id="order">
@@ -1512,7 +1974,7 @@ Connecting Tomorrow.</p>
               <h2><span class="zh">瀏覽商品</span><span class="en">Browse products</span></h2>
               <p class="shop-stock" id="shop-count"></p>
             </div>
-            <p class="shop-lead"><span class="zh">四款全天然氣泡汽水。登入後可以加入購物車並下單。</span><span class="en">Four all-natural sparkling sodas. Sign in to add them to the cart and place an order.</span></p>
+            <p class="shop-lead"><span class="zh">二十款全天然氣泡汽水。登入後可以加入購物車並下單。</span><span class="en">Twenty all-natural sparkling sodas. Sign in to add them to the cart and place an order.</span></p>
             <div class="shop-grid" id="shop-grid"></div>
           </div>
         </div>
@@ -1526,19 +1988,35 @@ Connecting Tomorrow.</p>
       <div class="wrap">
         <div class="center-copy">
           <h2><span class="zh">產品資訊</span><span class="en">Product Details</span></h2>
-          <p><span class="zh">四款全天然氣泡汽水。每一罐都明亮、清爽，而且沒有人工色素。</span><span class="en">Four all-natural sparkling sodas. Each can is bright, crisp, and made without artificial colors.</span></p>
+          <p><span class="zh">二十款全天然氣泡汽水。每一罐都明亮、清爽，而且沒有人工色素。</span><span class="en">Twenty all-natural sparkling sodas. Each can is bright, crisp, and made without artificial colors.</span></p>
         </div>
         <ul class="specs">
           <li><strong><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></strong><span><span class="zh">每一罐</span><span class="en">Every can</span></span></li>
-          <li><strong><span class="zh">4 種口味</span><span class="en">4 flavors</span></strong><span><span class="zh">同一條氣泡產品線</span><span class="en">One sparkling line</span></span></li>
+          <li><strong><span class="zh">20 種口味</span><span class="en">20 flavors</span></strong><span><span class="zh">同一條氣泡產品線</span><span class="en">One sparkling line</span></span></li>
           <li><strong><span class="zh">蔗糖</span><span class="en">Cane sugar</span></strong><span><span class="zh">甜味來源</span><span class="en">The sweetener</span></span></li>
           <li><strong><span class="zh">無人工色素</span><span class="en">No artificial colors</span></strong><span><span class="zh">只留風味</span><span class="en">Just the flavor</span></span></li>
         </ul>
         <div class="flavor-list">
-          <article class="flavor"><span class="swatch" style="background:#F5C431"></span><div><h3><span class="zh">頂級薑汁汽水</span><span class="en">Premium Ginger Ale</span></h3><p><span class="zh">溫暖薑味帶一點柑橘，收尾乾淨。</span><span class="en">Warm ginger and a snap of citrus, finished clean.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
-          <article class="flavor"><span class="swatch" style="background:#E23B4A"></span><div><h3><span class="zh">頂級蔓越莓薑汁汽水</span><span class="en">Premium Cranberry Ginger Ale</span></h3><p><span class="zh">酸甜蔓越莓，托著同樣的薑味氣泡。</span><span class="en">Tart cranberry lifted by the same ginger sparkle.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
-          <article class="flavor"><span class="swatch" style="background:#A6D63A"></span><div><h3><span class="zh">頂級萊姆</span><span class="en">Premium Lime</span></h3><p><span class="zh">萊姆清新，收尾多汁又爽口。</span><span class="en">Zesty lime with a juicy, crisp finish.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
-          <article class="flavor"><span class="swatch" style="background:#C44B8A"></span><div><h3><span class="zh">頂級黑櫻桃</span><span class="en">Premium Black Cherry</span></h3><p><span class="zh">熟成黑櫻桃，順口又清爽。</span><span class="en">Ripe dark cherry, smooth and refreshing.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+<article class="flavor"><span class="swatch" style="background:#F5C431"></span><div><h3><span class="zh">薑汁汽水</span><span class="en">Ginger Ale</span></h3><p><span class="zh">溫暖薑味帶一點柑橘，收尾乾淨。</span><span class="en">Warm ginger and a snap of citrus, finished clean.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#E23B4A"></span><div><h3><span class="zh">蔓越莓薑汁汽水</span><span class="en">Cranberry Ginger Ale</span></h3><p><span class="zh">酸甜蔓越莓，托著同樣的薑味氣泡。</span><span class="en">Tart cranberry lifted by the same ginger sparkle.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#A6D63A"></span><div><h3><span class="zh">萊姆</span><span class="en">Lime</span></h3><p><span class="zh">萊姆清新，收尾多汁又爽口。</span><span class="en">Zesty lime with a juicy, crisp finish.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#C44B8A"></span><div><h3><span class="zh">黑櫻桃</span><span class="en">Black Cherry</span></h3><p><span class="zh">熟成黑櫻桃，順口又清爽。</span><span class="en">Ripe dark cherry, smooth and refreshing.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#F28A2E"></span><div><h3><span class="zh">柳橙</span><span class="en">Orange</span></h3><p><span class="zh">甜橙，收尾乾淨。</span><span class="en">Sweet orange with a clean finish.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#F07A6A"></span><div><h3><span class="zh">葡萄柚</span><span class="en">Grapefruit</span></h3><p><span class="zh">微苦葡萄柚，氣泡清爽。</span><span class="en">A little bitter grapefruit, crisp and sparkling.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#F6E15A"></span><div><h3><span class="zh">檸檬</span><span class="en">Lemon</span></h3><p><span class="zh">明亮檸檬，酸度乾淨。</span><span class="en">Bright lemon with a clean tartness.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#7B3FA0"></span><div><h3><span class="zh">葡萄</span><span class="en">Grape</span></h3><p><span class="zh">熟成葡萄，順口。</span><span class="en">Ripe grape, smooth to drink.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#F6A27A"></span><div><h3><span class="zh">水蜜桃</span><span class="en">Peach</span></h3><p><span class="zh">成熟水蜜桃，尾韻柔和。</span><span class="en">Ripe peach with a soft finish.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#F0B429"></span><div><h3><span class="zh">芒果</span><span class="en">Mango</span></h3><p><span class="zh">熟芒果，香氣飽滿。</span><span class="en">Ripe mango with a full aroma.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#E6C229"></span><div><h3><span class="zh">鳳梨</span><span class="en">Pineapple</span></h3><p><span class="zh">鳳梨明亮，收尾乾。</span><span class="en">Bright pineapple with a dry finish.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#E85D04"></span><div><h3><span class="zh">百香果</span><span class="en">Passion Fruit</span></h3><p><span class="zh">熱帶酸香，氣泡明顯。</span><span class="en">Tropical and tart, with a lively fizz.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#E85A6B"></span><div><h3><span class="zh">西瓜</span><span class="en">Watermelon</span></h3><p><span class="zh">清甜西瓜，很涼。</span><span class="en">Cool, lightly sweet watermelon.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#E23B5A"></span><div><h3><span class="zh">草莓</span><span class="en">Strawberry</span></h3><p><span class="zh">新鮮草莓，酸甜。</span><span class="en">Fresh strawberry, sweet and tart.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#4C6CB3"></span><div><h3><span class="zh">藍莓</span><span class="en">Blueberry</span></h3><p><span class="zh">藍莓果香，收尾乾淨。</span><span class="en">Blueberry fruit with a clean finish.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#8FBE3A"></span><div><h3><span class="zh">青蘋果</span><span class="en">Green Apple</span></h3><p><span class="zh">青蘋果脆口。</span><span class="en">Crisp green apple.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#C5D96A"></span><div><h3><span class="zh">蜜瓜</span><span class="en">Honeydew</span></h3><p><span class="zh">蜜瓜清甜。</span><span class="en">Light, sweet honeydew.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#E7C46A"></span><div><h3><span class="zh">桂花</span><span class="en">Osmanthus</span></h3><p><span class="zh">桂花香，尾韻溫和。</span><span class="en">Osmanthus blossom with a gentle finish.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#E8D5B5"></span><div><h3><span class="zh">椰子</span><span class="en">Coconut</span></h3><p><span class="zh">椰子清香，不厚重。</span><span class="en">Light coconut, not heavy.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
+          <article class="flavor"><span class="swatch" style="background:#7DCFB6"></span><div><h3><span class="zh">薄荷檸檬</span><span class="en">Lemon Mint</span></h3><p><span class="zh">檸檬配一點薄荷。</span><span class="en">Lemon with a little mint.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
         </div>
         <p class="ingredients"><span class="zh">每一罐裡有：氣泡水、蔗糖、天然香料與檸檬酸。顏色來自風味本身。</span><span class="en">Inside every can: carbonated water, cane sugar, natural flavors, and citric acid. The color comes from the flavor itself.</span></p>
       </div>
@@ -1590,8 +2068,8 @@ Connecting Tomorrow.</p>
       <div class="wrap split">
         <div>
           <h2><span class="zh">關於我們</span><span class="en">About Us</span></h2>
-          <p data-content="about_p1">TzuSpark started as a personal idea: a soda with a real snap of flavor and no artificial color. The line grew from that spark into four sparkling cans, and into a small production path for partners who want a can of their own.</p>
-          <p data-content="about_p2">The kangaroo on every can is there for one reason. Keep the joy in view.</p>
+          <p><span class="zh">TzuSpark 從一個個人想法開始：一款有真正風味、沒有人工色素的氣泡汽水。這條產品線從那一點火花，長成二十款氣泡汽水，也長成一條可以幫夥伴做出自己罐子的小型生產路徑。</span><span class="en">TzuSpark started as a personal idea: a soda with a real snap of flavor and no artificial color. The line grew from that spark into twenty sparkling flavors, and into a small production path for partners who want a can of their own.</span></p>
+          <p><span class="zh">每一罐上的袋鼠只有一個原因：把快樂留在眼前。</span><span class="en">The kangaroo on every can is there for one reason. Keep the joy in view.</span></p>
           <p class="quote"><span class="zh">清爽。酸甜。就是 TzuSpark。</span><span class="en">Crisp. Zesty. Unmistakably TzuSpark.</span></p>
         </div>
         <div class="mascot-stage" aria-hidden="true">
@@ -1640,7 +2118,7 @@ Connecting Tomorrow.</p>
       <div class="wrap split">
         <div class="intro">
           <h2><span class="zh">聯絡我們</span><span class="en">Contact Us</span></h2>
-          <p data-content="contact_intro">Tell us about a flavor, a partnership, or a question. We read every note.</p>
+          <p><span class="zh">跟我們說一個口味、一個合作，或一個問題。每一則我們都會看。</span><span class="en">Tell us about a flavor, a partnership, or a question. We read every note.</span></p>
           <p><span class="zh">用這張表單聯絡 TzuSpark。留下姓名、電子郵件和一段短訊息，並選好主題。</span><span class="en">Use the form to reach TzuSpark. Add your name, email, and a short message, and choose the topic that fits.</span></p>
         </div>
         <div>
@@ -1673,11 +2151,11 @@ Connecting Tomorrow.</p>
         <div class="faq-list">
           <details class="faq-item" open>
             <summary><span class="zh">TzuSpark 是什麼？</span><span class="en">What is TzuSpark?</span> <span class="mark" aria-hidden="true"></span></summary>
-            <p><span class="zh">TzuSpark 是個人創立的全天然氣泡汽水。四種口味是薑汁、蔓越莓薑汁、萊姆與黑櫻桃。</span><span class="en">TzuSpark is a personally created line of all-natural sparkling sodas. The four flavors are Ginger Ale, Cranberry Ginger Ale, Lime, and Black Cherry.</span></p>
+            <p><span class="zh">TzuSpark 是個人創立的全天然氣泡汽水。這一條產品線有二十種口味，從薑汁、水果到桂花。完整名單在產品頁。</span><span class="en">TzuSpark is a personally created line of all-natural sparkling sodas. The line has twenty flavors, from ginger and fruit to osmanthus. The full list is on the product page.</span></p>
           </details>
           <details class="faq-item">
             <summary><span class="zh">口味有什麼不同？</span><span class="en">How do the flavors differ?</span> <span class="mark" aria-hidden="true"></span></summary>
-            <p><span class="zh">薑汁溫暖、帶柑橘。蔓越莓薑汁偏酸。萊姆清新乾淨。黑櫻桃熟成順口。每一款都有氣泡。</span><span class="en">Ginger Ale is warm and citrusy. Cranberry Ginger Ale is tart. Lime is zesty and clean. Black Cherry is ripe and smooth. Every one of them is sparkling.</span></p>
+            <p><span class="zh">二十種口味涵蓋薑汁、柑橘、莓果、熱帶水果與桂花。完整的風味說明在產品資訊。</span><span class="en">Twenty flavors cover ginger, citrus, berries, tropical fruit, and osmanthus. The tasting notes are on the product details page.</span></p>
           </details>
           <details class="faq-item">
             <summary><span class="zh">有代工或自有品牌嗎？</span><span class="en">Do you offer OEM or private label?</span> <span class="mark" aria-hidden="true"></span></summary>
@@ -1686,6 +2164,14 @@ Connecting Tomorrow.</p>
           <details class="faq-item">
             <summary><span class="zh">罐子裡有什麼？</span><span class="en">What is in a can?</span> <span class="mark" aria-hidden="true"></span></summary>
             <p><span class="zh">氣泡水、蔗糖、天然香料與檸檬酸。TzuSpark 不使用人工色素。</span><span class="en">Carbonated water, cane sugar, natural flavors, and citric acid. TzuSpark does not use artificial colors.</span></p>
+          </details>
+          <details class="faq-item">
+            <summary><span class="zh">消費者怎麼買？</span><span class="en">How do shoppers buy?</span> <span class="mark" aria-hidden="true"></span></summary>
+            <p><span class="zh">登入後到產品訂購，把汽水加入購物車。可以選面交免運，或宅配並加上台幣 80 元運費。每筆另有平台手續費台幣 10 元。下單後到「我的訂單」查詢。</span><span class="en">Sign in, open the shop, and add a soda to the cart. Pickup is free. Delivery adds TWD 80. Every order also has a platform fee of TWD 10. After checkout, follow it in My orders.</span></p>
+          </details>
+          <details class="faq-item">
+            <summary><span class="zh">企業怎麼開始合作？</span><span class="en">How does a business start?</span> <span class="mark" aria-hidden="true"></span></summary>
+            <p><span class="zh">從代工服務看配方合作、自有品牌罐裝和小批量。用聯絡表單留下公司與想做的口味，我們會再回覆。</span><span class="en">See OEM services for recipe collaboration, private-label cans, and small runs. Use the contact form to share your company and the flavor you have in mind. We will reply.</span></p>
           </details>
           <details class="faq-item">
             <summary><span class="zh">要怎麼聯絡 TzuSpark？</span><span class="en">How do I reach TzuSpark?</span> <span class="mark" aria-hidden="true"></span></summary>
@@ -1707,6 +2193,8 @@ Connecting Tomorrow.</p>
         <a href="#home"><span class="zh">首頁</span><span class="en">Home</span></a>
         <a href="#about"><span class="zh">公司介紹</span><span class="en">Company</span></a>
         <a href="#products"><span class="zh">產品</span><span class="en">Products</span></a>
+        <a href="#b2c"><span class="zh">消費者</span><span class="en">Shoppers</span></a>
+        <a href="#b2b"><span class="zh">企業合作</span><span class="en">Business</span></a>
         <a href="#esg">ESG</a>
         <a href="#news"><span class="zh">新聞</span><span class="en">News</span></a>
         <a href="#faq"><span class="zh">問與答</span><span class="en">Q&amp;A</span></a>
@@ -1724,6 +2212,10 @@ Connecting Tomorrow.</p>
         </a>
       </div>
     </div>
+    <div class="wrap footer-install">
+      <button type="button" id="install-app" class="install-app"><span class="zh">安裝 App</span><span class="en">Install app</span></button>
+      <p id="install-hint" class="install-hint" hidden></p>
+    </div>
   </footer>
 
   <script>
@@ -1733,7 +2225,6 @@ Connecting Tomorrow.</p>
     const langToggle = document.querySelector("[data-locale-toggle]");
     const collapseBtn = document.querySelector("[data-collapse-menu]");
     const mainNav = document.querySelector("[data-main-nav]");
-
     function setLocale(next) {
       const isEn = next !== "zh";
       document.documentElement.lang = isEn ? "en" : "zh-Hant";
@@ -1744,7 +2235,7 @@ Connecting Tomorrow.</p>
         langToggle.setAttribute("aria-label", isEn ? "切換為中文" : "Switch to English");
       }
       if (searchInput) searchInput.placeholder = isEn ? "Search" : "搜尋";
-      document.title = isEn ? "TzuSpark — Innovating Today. Connecting Tomorrow." : "TzuSpark — 今天創新。明天連結。";
+      document.title = isEn ? "TzuSpark — All-natural sparkling soda" : "TzuSpark — 全天然氣泡汽水";
       syncTopics(isEn);
       document.dispatchEvent(new CustomEvent("tzuspark-locale"));
     }
@@ -1757,6 +2248,7 @@ Connecting Tomorrow.</p>
         ["產品資訊", "Product Details"],
         ["代工服務", "OEM Services"],
         ["製造流程", "Manufacturing Process"],
+        ["企業合作", "Business partnership"],
         ["其他", "Something else"]
       ];
       select.replaceChildren();
@@ -1788,9 +2280,11 @@ Connecting Tomorrow.</p>
       localStorage.setItem("tzuspark-menu-collapsed", collapsed ? "1" : "0");
     }
     applyMenuCollapsed(localStorage.getItem("tzuspark-menu-collapsed") === "1");
-    collapseBtn.addEventListener("click", () => {
-      applyMenuCollapsed(!document.body.classList.contains("menu-collapsed"));
-    });
+    if (collapseBtn) {
+      collapseBtn.addEventListener("click", () => {
+        applyMenuCollapsed(!document.body.classList.contains("menu-collapsed"));
+      });
+    }
 
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     nav.querySelectorAll(".drop").forEach((drop) => {
@@ -1816,18 +2310,21 @@ Connecting Tomorrow.</p>
     });
     const searchForm = document.getElementById("search-form");
     const searchInput = document.getElementById("q");
-    setLocale(localStorage.getItem("tzuspark-locale") || "en");
+    setLocale(localStorage.getItem("tzuspark-locale") || "zh");
     const searchResults = document.getElementById("search-results");
     const entries = [
-      ["首頁", "Home", "#home", "今天創新，明天連結", "Innovating today, connecting tomorrow"],
+      ["首頁", "Home", "#home", "全天然氣泡汽水，二十種口味", "All-natural sparkling soda, twenty flavors"],
       ["公司介紹", "Company", "#about", "TzuSpark 的故事", "The personal story behind TzuSpark"],
       ["關於我們", "About Us", "#about", "TzuSpark 的故事", "The personal story behind TzuSpark"],
       ["製造流程", "Manufacturing Process", "#process", "採集、調配、起泡、充填、分享", "Gather, blend, sparkle, fill, share"],
       ["代工服務", "OEM Services", "#oem", "自有品牌、配方、小批量", "Private label, recipes, small runs"],
-      ["產品", "Products", "#products", "薑汁、蔓越莓薑汁、萊姆、黑櫻桃", "Ginger Ale, Cranberry, Lime, Black Cherry"],
-      ["產品介紹", "Our Products", "#products", "薑汁、蔓越莓薑汁、萊姆、黑櫻桃", "Ginger Ale, Cranberry, Lime, Black Cherry"],
+      ["產品", "Products", "#products", "二十款全天然氣泡汽水", "Twenty all-natural sparkling sodas"],
+      ["產品介紹", "Our Products", "#products", "二十款全天然氣泡汽水", "Twenty all-natural sparkling sodas"],
       ["產品資訊", "Product Details", "#details", "成分、罐裝規格、風味", "Ingredients, can size, tasting notes"],
       ["產品訂購", "Order", "#order", "瀏覽、購物車、下單", "Browse, cart, and checkout"],
+      ["合作方式", "Partnerships", "#b2c", "消費者與企業合作", "Shoppers and business partners"],
+      ["消費者 B2C", "Shoppers B2C", "#b2c", "登入後加入購物車並下單", "Sign in, add to the cart, and order"],
+      ["企業合作 B2B", "Business B2B", "#b2b", "配方、自有品牌、小批量", "Recipes, private label, small runs"],
       ["ESG", "ESG", "#esg", "環境、社會、治理", "Environment, social, and governance"],
       ["環境", "Environment", "#esg-environment", "天然原料，無人工色素", "Natural ingredients, no artificial colors"],
       ["社會", "Social", "#esg-social", "小批量與每一則留言", "Small runs and every note"],
@@ -1867,6 +2364,8 @@ Connecting Tomorrow.</p>
       products: ["產品", "Products", "產品介紹", "Our Products"],
       details: ["產品", "Products", "產品資訊", "Product Details"],
       order: ["產品", "Products", "產品訂購", "Order"],
+      b2c: ["合作方式", "Partnerships", "消費者 B2C", "Shoppers B2C"],
+      b2b: ["合作方式", "Partnerships", "企業合作 B2B", "Business B2B"],
       esg: ["ESG", "ESG", "ESG", "ESG"],
       "esg-environment": ["ESG", "ESG", "環境", "Environment"],
       "esg-social": ["ESG", "ESG", "社會", "Social"],
@@ -1936,6 +2435,10 @@ Connecting Tomorrow.</p>
       if (href !== "#home" && !pages[href.slice(1)]) return;
       event.preventDefault();
       goHash(href);
+      if (link.dataset.topic) {
+        const select = document.getElementById("topic-select");
+        if (select) select.value = link.dataset.topic;
+      }
     });
     window.addEventListener("hashchange", () => openPage(location.hash || "#home"));
     window.addEventListener("popstate", () => openPage(location.hash || "#home"));
