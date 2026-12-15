@@ -6,7 +6,7 @@ create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   email text not null default '',
   display_name text not null default '',
-  role text not null default 'visitor' check (role in ('visitor', 'pending', 'rejected', 'admin', 'super_admin')),
+  role text not null default 'visitor' check (role in ('visitor', 'pending', 'rejected', 'admin', 'super_admin', 'company', 'consumer')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -123,9 +123,13 @@ set search_path = ''
 as $$
 declare
   assigned text;
+  requested text;
 begin
+  requested := coalesce(new.raw_user_meta_data ->> 'account_kind', '');
   if not exists (select 1 from public.profiles where role = 'super_admin') then
     assigned := 'super_admin';
+  elsif requested in ('company', 'consumer') then
+    assigned := requested;
   else
     assigned := 'pending';
   end if;
@@ -262,13 +266,13 @@ drop policy if exists "super admin updates profiles" on public.profiles;
 create policy "super admin updates profiles" on public.profiles
   for update to authenticated
   using ((select private.tz_role()) = 'super_admin')
-  with check ((select private.tz_role()) = 'super_admin' and role in ('visitor', 'pending', 'rejected', 'admin', 'super_admin'));
+  with check ((select private.tz_role()) = 'super_admin' and role in ('visitor', 'pending', 'rejected', 'admin', 'super_admin', 'company', 'consumer'));
 
 drop policy if exists "admin updates other accounts" on public.profiles;
 create policy "admin updates other accounts" on public.profiles
   for update to authenticated
   using ((select private.tz_role()) = 'admin' and role <> 'super_admin')
-  with check ((select private.tz_role()) = 'admin' and role in ('visitor', 'pending', 'rejected', 'admin'));
+  with check ((select private.tz_role()) = 'admin' and role in ('visitor', 'pending', 'rejected', 'admin', 'company', 'consumer'));
 
 drop policy if exists "members insert own messages" on public.messages;
 create policy "members insert own messages" on public.messages

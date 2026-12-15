@@ -15,7 +15,7 @@ drop policy if exists "admin updates other accounts" on public.profiles;
 create policy "admin updates other accounts" on public.profiles
   for update to authenticated
   using ((select private.tz_role()) = 'admin' and role <> 'super_admin')
-  with check ((select private.tz_role()) = 'admin' and role in ('visitor', 'pending', 'rejected', 'admin'));
+  with check ((select private.tz_role()) = 'admin' and role in ('visitor', 'pending', 'rejected', 'admin', 'company', 'consumer'));
 
 drop policy if exists "super admin reads messages" on public.messages;
 create policy "super admin reads messages" on public.messages

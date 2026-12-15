@@ -301,6 +301,9 @@
     const { data } = await client.from("profiles").select("id,email,display_name,role").eq("id", session.user.id).maybeSingle();
     return { id: session.user.id, email: (data && data.email) || session.user.email || "", name: (data && data.display_name) || "", role: (data && data.role) || "visitor" };
   }
+  function canOrder(role) {
+    return role === "company" || role === "consumer" || role === "admin" || role === "super_admin";
+  }
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -408,7 +411,7 @@
     }
     async function add(item) {
       person = await who();
-      if (!person || person.role === "pending" || person.role === "rejected") {
+      if (!person || !canOrder(person.role)) {
         location.href = "account.html";
         return;
       }
@@ -713,6 +716,10 @@
       payBox.append(wrap, foot, actions);
     }
     function checkout(items, method) {
+      if (!person || !canOrder(person.role)) {
+        location.href = "account.html";
+        return;
+      }
       const data = state();
       for (const line of items) {
         const product = data.products.find((row) => row.id === line.product.id);
@@ -801,9 +808,9 @@
     async function refresh() {
       person = await who();
       syncCategoryLabels();
-      note.textContent = person
+      note.textContent = person && canOrder(person.role)
         ? t("已登入，可以把商品加入購物車並下單。", "You are signed in. Add items to the cart and place an order.")
-        : t("訪客可以瀏覽。登入後才能下單。", "Visitors can browse. Sign in to place an order.");
+        : t("訪客可以瀏覽。請用公司或一般消費者身分登入後再下單。", "Visitors can browse. Sign in as a company or a customer to order.");
       renderCartCount();
       renderGrid();
       if (view === "cart") renderCart();
@@ -1047,7 +1054,18 @@
     render();
   }
 
-  window.TzuShop = { mountBuyer, mountSeller, state };
+  function mountOrders(root, userId) {
+    if (!root) return;
+    root.replaceChildren();
+    const rows = state().orders.filter((order) => order.buyerId === userId);
+    if (!rows.length) {
+      root.append(el("p", "shop-empty", t("還沒有訂購的商品。到產品訂購下單後，進度會顯示在這裡。", "No orders yet. Place one from the shop, and the progress shows up here.")));
+      return;
+    }
+    rows.forEach((order) => root.append(orderCard(order)));
+  }
+
+  window.TzuShop = { mountBuyer, mountSeller, state, mountOrders };
   const buyer = document.getElementById("order");
   if (buyer) mountBuyer(buyer);
   const seller = document.getElementById("panel-shop");

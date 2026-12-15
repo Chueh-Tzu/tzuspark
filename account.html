@@ -32,9 +32,22 @@
     .password-field input { padding-right: 46px; }
     .eye { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); width: 34px; height: 34px; border: 0; background: transparent; color: var(--wine); cursor: pointer; }
     .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .back-row { display: flex; justify-content: center; margin: 12px 0 0; }
     .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 112px; border-radius: 999px; padding: 10px 18px; border: 1px solid transparent; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; background: #fff; color: var(--wine); }
     .btn-fill { background: var(--plum); color: #fff; }
     .btn-line { border-color: var(--wine); }
+    .auth-card { border-left-color: #c6a15a; }
+    .auth-card h2, .auth-card label { color: #1e3a5f; }
+    .identity { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px; margin: 0 0 22px; background: #f4efe6; border-radius: 999px; }
+    .identity-tab { border: 0; border-radius: 999px; padding: 12px 8px; background: transparent; color: #1e3a5f; font: inherit; font-weight: 700; cursor: pointer; }
+    .identity-tab.is-on { background: #1e3a5f; color: #fff; }
+    .auth-card .btn-gold { background: #c6a15a; color: #fff; border-color: #c6a15a; }
+    .auth-card .btn-line { border-color: #1e3a5f; color: #1e3a5f; }
+    .eye svg { width: 22px; height: 22px; display: block; }
+    .eye.is-open { color: #1e3a5f; }
+    .quote-card { border-top: 1px solid var(--line); padding: 14px 0; }
+    .quote-card h3 { margin: 0 0 6px; color: var(--wine); }
+    .quote-card p { margin: 4px 0; }
     .alert { border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; background: #fff4e8; }
     .alert.ok { background: #e7f6df; color: #1f6b32; border: 1px solid #7dca6a; text-align: center; }
     .submit-row { display: flex; justify-content: center; margin: 18px 0 0; }
@@ -104,6 +117,38 @@
     .ship-actions .btn-line { border-radius: 999px; }
     html[data-locale="en"] .zh { display: none; }
     html[data-locale="zh"] .en { display: none; }
+    .shop-empty { color: var(--muted); margin: 8px 0 0; }
+    .shop-order { display: block; padding: 22px 22px 8px; margin: 14px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+    .track-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 6px 12px 22px; }
+    .track-step { position: relative; text-align: center; }
+    .track-step::before { content: ""; position: absolute; top: 15px; right: 50%; left: -50%; height: 3px; background: #f0d5d8; }
+    .track-step:first-child::before { display: none; }
+    .track-step.is-done::before, .track-step.is-current::before { background: var(--wine); }
+    .track-dot { position: relative; z-index: 1; width: 32px; height: 32px; margin: 0 auto 8px; border: 2px solid #e7cfd3; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #fff; }
+    .track-dot svg { width: 16px; height: 16px; }
+    .track-step.is-done .track-dot, .track-step.is-current .track-dot { background: var(--wine); border-color: var(--wine); }
+    .track-label { display: block; color: #8a808c; font-size: 14px; font-weight: 700; }
+    .track-step.is-done .track-label, .track-step.is-current .track-label { color: var(--wine); }
+    .track-product { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 4px 0 8px; }
+    .track-name { display: block; color: #2c241c; font-size: 18px; }
+    .track-detail { border: 1.5px solid #e7cfd3; background: #fff; color: #5c4a62; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+    .track-timeline { margin: 8px 0 12px; }
+    .track-event { display: grid; grid-template-columns: 78px 22px minmax(0, 1fr); gap: 10px; min-height: 54px; }
+    .track-when { color: #8a808c; font-size: 12px; line-height: 1.35; text-align: right; }
+    .track-rail { position: relative; }
+    .track-rail::before { content: ""; position: absolute; top: 14px; bottom: -8px; left: 50%; width: 2px; background: #ead7db; transform: translateX(-50%); }
+    .track-event:last-child .track-rail::before { display: none; }
+    .track-node { position: relative; z-index: 1; width: 12px; height: 12px; margin: 4px auto 0; border-radius: 50%; background: #e7cfd3; }
+    .track-event.is-done .track-node { background: var(--gold); }
+    .track-event.is-current .track-node { background: var(--wine); box-shadow: 0 0 0 4px #f8e7ea; }
+    .track-event.is-current strong { color: var(--wine); }
+    .track-event.is-wait, .track-event.is-wait strong { color: #b9a8ac; }
+    .track-extra { margin: 0 0 14px 110px; color: #5c5360; }
+    .track-extra p { margin: 4px 0; }
+    .track-total { color: #1e3a5f; font-weight: 700; }
+    .shop-line-photo { width: 72px; height: 72px; border-radius: 14px; display: grid; place-items: center; background: #fff6f2; }
+    .shop-line-photo img { width: 50px; height: 50px; object-fit: contain; border-radius: 50%; background: rgba(255,255,255,.82); }
+    .shop-stock { margin: 2px 0; color: var(--muted); font-size: 14px; }
     @media (max-width: 800px) {
       .stats, .charts, .two, .bar, .account-row { grid-template-columns: 1fr; }
       .office-layout { display: block; width: min(1040px, calc(100% - 32px)); }
@@ -114,8 +159,8 @@
 <body>
   <header class="hero">
     <div class="wrap">
-      <p class="crumbs"><a href="index.html">TzuSpark</a> / <span id="crumb-now"><span class="zh">後台登入</span><span class="en">Admin login</span></span></p>
-      <h1 id="hero-title"><span class="zh">後台登入</span><span class="en">Admin login</span></h1>
+      <p class="crumbs"><a href="index.html">TzuSpark</a> / <span id="crumb-now"><span class="zh">登入</span><span class="en">Sign in</span></span></p>
+      <h1 id="hero-title"><span class="zh">登入</span><span class="en">Sign in</span></h1>
       <div class="hero-tools" id="hero-tools" hidden>
         <a class="btn" id="view-home" href="index.html"><span class="zh">瀏覽首頁</span><span class="en">View homepage</span></a>
         <button type="button" class="btn btn-fill" id="sign-out"><span class="zh">登出</span><span class="en">Sign out</span></button>
@@ -124,8 +169,12 @@
   </header>
   <main>
     <section class="wrap auth-wrap" id="gate">
-      <div class="card">
+      <div class="card auth-card">
         <div id="auth-alert" class="alert" hidden></div>
+        <div class="identity" id="identity" role="tablist" aria-label="身分">
+          <button type="button" class="identity-tab is-on" data-kind="company" role="tab" aria-selected="true"><span class="zh">公司</span><span class="en">Company</span></button>
+          <button type="button" class="identity-tab" data-kind="consumer" role="tab" aria-selected="false"><span class="zh">一般消費者</span><span class="en">Customer</span></button>
+        </div>
         <div id="view-login">
           <h2><span class="zh">登入</span><span class="en">Sign in</span></h2>
           <form id="form-in">
@@ -134,7 +183,7 @@
             <label for="login-password"><span class="zh">密碼</span><span class="en">Password</span></label>
             <div class="password-field">
               <input id="login-password" name="password" type="password" minlength="6" autocomplete="current-password" required>
-              <button class="eye" type="button" data-eye="login-password" aria-label="Show password">◉</button>
+              <button class="eye" type="button" data-eye="login-password" aria-label="顯示密碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
             </div>
           </form>
         </div>
@@ -142,21 +191,20 @@
           <h2><span class="zh">註冊</span><span class="en">Register</span></h2>
           <div class="alert" id="register-alert" hidden></div>
           <form id="form-up">
-            <label for="reg-name"><span class="zh">顯示名稱</span><span class="en">Display name</span></label>
+            <label for="reg-name" id="reg-name-label"><span class="zh">公司名稱</span><span class="en">Company name</span></label>
             <input id="reg-name" name="name" required>
             <label for="reg-email"><span class="zh">電子郵件</span><span class="en">Email</span></label>
             <input id="reg-email" name="email" type="email" autocomplete="email" required>
             <label for="reg-password"><span class="zh">密碼（至少 6 碼）</span><span class="en">Password (min 6)</span></label>
             <div class="password-field">
               <input id="reg-password" name="password" type="password" minlength="6" autocomplete="new-password" required>
-              <button class="eye" type="button" data-eye="reg-password" aria-label="Show password">◉</button>
+              <button class="eye" type="button" data-eye="reg-password" aria-label="顯示密碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
             </div>
             <label for="reg-password2"><span class="zh">確認密碼</span><span class="en">Confirm password</span></label>
             <div class="password-field">
               <input id="reg-password2" name="password2" type="password" minlength="6" required>
-              <button class="eye" type="button" data-eye="reg-password2" aria-label="Show password">◉</button>
+              <button class="eye" type="button" data-eye="reg-password2" aria-label="顯示密碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
             </div>
-            <p class="submit-row"><button class="btn btn-fill" type="submit"><span class="zh">送出</span><span class="en">Submit</span></button></p>
           </form>
         </div>
         <div id="view-forgot" hidden>
@@ -166,7 +214,6 @@
           <form id="form-forgot">
             <label for="forgot-email"><span class="zh">電子郵件</span><span class="en">Email</span></label>
             <input id="forgot-email" name="email" type="email" required>
-            <p class="submit-row"><button class="btn btn-fill" type="submit"><span class="zh">送出</span><span class="en">Submit</span></button></p>
           </form>
         </div>
         <div id="view-reset" hidden>
@@ -176,14 +223,15 @@
             <input id="reset-password" name="password" type="password" minlength="6" required>
             <label for="reset-password2"><span class="zh">確認新密碼</span><span class="en">Confirm new password</span></label>
             <input id="reset-password2" name="password2" type="password" minlength="6" required>
+            <p class="submit-row"><button class="btn btn-gold" type="submit"><span class="zh">更新密碼</span><span class="en">Update password</span></button></p>
           </form>
         </div>
-        <div class="actions">
-          <button class="btn btn-fill" type="button" id="tab-login"><span class="zh">登入</span><span class="en">Sign in</span></button>
+        <div class="actions" id="auth-actions">
+          <button class="btn btn-gold" type="button" id="tab-login"><span class="zh">登入</span><span class="en">Sign in</span></button>
           <button class="btn btn-line" type="button" id="tab-register"><span class="zh">註冊</span><span class="en">Register</span></button>
           <button class="btn btn-line" type="button" id="tab-forgot"><span class="zh">忘記密碼</span><span class="en">Forgot password</span></button>
-          <a class="btn btn-line" href="index.html"><span class="zh">回首頁</span><span class="en">Home</span></a>
         </div>
+        <p class="back-row"><a class="btn btn-line" href="index.html"><span class="zh">回上一頁</span><span class="en">Back</span></a></p>
       </div>
     </section>
 
@@ -317,6 +365,41 @@
         <section class="panel" data-shop-pane="orders" hidden>
           <h2><span class="zh">賣家訂單管理</span><span class="en">Seller orders</span></h2>
           <div id="shop-seller-orders"></div>
+        </section>
+      </div>
+
+      <div id="panel-company" hidden>
+        <p><a class="btn btn-fill" href="index.html#order"><span class="zh">前往產品訂購</span><span class="en">Order products</span></a></p>
+        <form class="card" id="form-company" style="margin-top:14px">
+          <h2><span class="zh">聯絡我們</span><span class="en">Contact us</span></h2>
+          <div class="two">
+            <label><span class="zh">公司名稱</span><span class="en">Company</span><input name="name" required></label>
+            <label><span class="zh">電子郵件</span><span class="en">Email</span><input name="email" type="email" required></label>
+          </div>
+          <label><span class="zh">主題</span><span class="en">Topic</span><input name="topic" required></label>
+          <label><span class="zh">訊息</span><span class="en">Message</span><textarea name="body" required></textarea></label>
+          <p><button class="btn btn-fill" type="submit"><span class="zh">送出訊息</span><span class="en">Send</span></button></p>
+        </form>
+        <form class="card" id="form-quote" style="margin-top:14px">
+          <h2><span class="zh">索取報價單</span><span class="en">Request a quote</span></h2>
+          <div class="two">
+            <label><span class="zh">公司名稱</span><span class="en">Company</span><input name="name" required></label>
+            <label><span class="zh">電子郵件</span><span class="en">Email</span><input name="email" type="email" required></label>
+          </div>
+          <label><span class="zh">需求主題</span><span class="en">Subject</span><input name="topic" required></label>
+          <label><span class="zh">需求說明</span><span class="en">Details</span><textarea name="body" required></textarea></label>
+          <p><button class="btn btn-fill" type="submit"><span class="zh">索取報價單</span><span class="en">Request quote</span></button></p>
+        </form>
+        <section class="panel" style="margin-top:14px"><h2><span class="zh">我的報價單</span><span class="en">My quotes</span></h2><div id="company-quotes"></div></section>
+        <section class="panel" style="margin-top:14px"><h2><span class="zh">聯絡紀錄</span><span class="en">Contact history</span></h2><div id="company-notes"></div></section>
+      </div>
+
+      <div id="panel-consumer" hidden>
+        <p><a class="btn btn-fill" href="index.html#order"><span class="zh">前往產品訂購</span><span class="en">Order products</span></a></p>
+        <section class="panel" style="margin-top:14px">
+          <h2><span class="zh">訂購的商品</span><span class="en">Orders</span></h2>
+          <p class="hint"><span class="zh">這裡只顯示你下單的商品和進度。</span><span class="en">Only the products you ordered, and their progress, appear here.</span></p>
+          <div id="consumer-orders"></div>
         </section>
       </div>
 
@@ -454,7 +537,29 @@
         const input = document.getElementById(button.getAttribute("data-eye"));
         const show = input.type === "password";
         input.type = show ? "text" : "password";
-        button.textContent = show ? "◌" : "◉";
+        button.classList.toggle("is-open", show);
+        button.setAttribute("aria-label", show ? (isZh() ? "隱藏密碼" : "Hide password") : (isZh() ? "顯示密碼" : "Show password"));
+      });
+    });
+    let entryKind = "company";
+    let pendingEntry = null;
+    function paintIdentity() {
+      document.querySelectorAll(".identity-tab").forEach((button) => {
+        const on = button.getAttribute("data-kind") === entryKind;
+        button.classList.toggle("is-on", on);
+        button.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const nameLabel = document.getElementById("reg-name-label");
+      if (nameLabel) {
+        nameLabel.innerHTML = entryKind === "company"
+          ? '<span class="zh">公司名稱</span><span class="en">Company name</span>'
+          : '<span class="zh">顯示名稱</span><span class="en">Display name</span>';
+      }
+    }
+    document.querySelectorAll(".identity-tab").forEach((button) => {
+      button.addEventListener("click", () => {
+        entryKind = button.getAttribute("data-kind") || "company";
+        paintIdentity();
       });
     });
 
@@ -463,8 +568,12 @@
     function showView(name) {
       Object.entries(views).forEach(([key, id]) => { document.getElementById(id).hidden = key !== name; });
       Object.entries(tabs).forEach(([key, id]) => {
-        document.getElementById(id).className = "btn " + (key === name ? "btn-fill" : "btn-line");
+        document.getElementById(id).className = "btn " + (key === name ? "btn-gold" : "btn-line");
       });
+      const identity = document.getElementById("identity");
+      const actions = document.getElementById("auth-actions");
+      if (identity) identity.hidden = name === "reset";
+      if (actions) actions.hidden = name === "reset";
     }
     document.getElementById("tab-login").addEventListener("click", () => {
       if (!document.getElementById("view-login").hidden) document.getElementById("form-in").requestSubmit();
@@ -516,8 +625,12 @@
       document.getElementById("form-in").addEventListener("submit", async (event) => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
+        pendingEntry = entryKind;
         const { error } = await client.auth.signInWithPassword({ email: String(data.get("email")), password: String(data.get("password")) });
-        showAlert(authAlert, error ? error.message : "", false);
+        if (error) {
+          pendingEntry = null;
+          showAlert(authAlert, error.message, false);
+        }
       });
       document.getElementById("form-up").addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -530,10 +643,14 @@
         const { data: created, error } = await client.auth.signUp({
           email: String(data.get("email")),
           password: String(data.get("password")),
-          options: { data: { display_name: String(data.get("name")) }, emailRedirectTo: "https://tzuspark.vercel.app/index.html" }
+          options: {
+            data: { display_name: String(data.get("name")), account_kind: entryKind },
+            emailRedirectTo: "https://tzuspark.vercel.app/account.html"
+          }
         });
         if (error) showAlert(registerAlert, error.message, false);
-        else if (!created.session) showAlert(registerAlert, t("申請已送出，請等待管理員審核。", "Your application has been sent. Please wait for an admin to review it."), true);
+        else if (!created.session) showAlert(registerAlert, t("註冊信已寄出。請到信箱完成驗證，再用同一個身分登入。", "Check your email to confirm the account, then sign in with the same identity."), true);
+        else pendingEntry = entryKind;
       });
       document.getElementById("form-forgot").addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -558,6 +675,8 @@
       function roleLabel(role) {
         if (role === "super_admin") return t("超級管理員", "Super admin");
         if (role === "admin") return t("管理員", "Admin");
+        if (role === "company") return t("公司", "Company");
+        if (role === "consumer") return t("一般消費者", "Customer");
         if (role === "pending") return t("待審核", "Pending");
         if (role === "rejected") return t("已拒絕", "Rejected");
         return t("一般訪客", "Visitor");
@@ -738,9 +857,19 @@
         pie(document.getElementById("db-pie"), sectionRows);
         bars(document.getElementById("db-bars"), sectionRows);
       }
-      function renderMessages(target, rows, canReply) {
+      function renderMessages(target, rows, canReply, emptyText) {
         target.replaceChildren();
-        if (!rows.length) { target.append(emptyNote()); return; }
+        if (!rows.length) {
+          if (emptyText) {
+            const note = document.createElement("p");
+            note.className = "muted";
+            note.textContent = emptyText;
+            target.append(note);
+            return;
+          }
+          target.append(emptyNote());
+          return;
+        }
         rows.forEach((row) => {
           const item = document.createElement("article");
           item.className = "item";
@@ -791,6 +920,8 @@
         document.getElementById("panel-changes").hidden = name !== "changes";
         document.getElementById("panel-data").hidden = name !== "data";
         document.getElementById("panel-shop").hidden = name !== "shop";
+        document.getElementById("panel-company").hidden = true;
+        document.getElementById("panel-consumer").hidden = true;
         const title = sectionTitles[name] || sectionTitles.news;
         setHero(title[0], title[1]);
         if (name === "data") drawData();
@@ -824,7 +955,7 @@
         const rows = data || [];
         const waiting = rows.filter((row) => row.role === "pending").length;
         count.textContent = t("共 " + rows.length + " 位，待審核 " + waiting + " 位", rows.length + " accounts, " + waiting + " pending");
-        const order = { pending: 0, rejected: 1, visitor: 2, admin: 3, super_admin: 4 };
+        const order = { pending: 0, rejected: 1, visitor: 2, company: 3, consumer: 4, admin: 5, super_admin: 6 };
         rows.sort((a, b) => (order[a.role] ?? 9) - (order[b.role] ?? 9));
         list.replaceChildren();
         if (!rows.length) { list.append(emptyNote()); return; }
@@ -846,6 +977,8 @@
           const buttons = [];
           const lockedSuper = profile.role === "admin" && person.role === "super_admin";
           if (person.id !== profile.id && !lockedSuper) {
+            if (person.role !== "company") buttons.push(["company", "設為公司", "Set as company", false]);
+            if (person.role !== "consumer") buttons.push(["consumer", "設為一般消費者", "Set as customer", false]);
             if (person.role !== "visitor") buttons.push(["visitor", "設為一般訪客", "Set as visitor", false]);
             if (profile.role === "super_admin" && person.role !== "super_admin") buttons.push(["super_admin", "設為超級管理員", "Make super admin", false]);
             if (person.role !== "rejected") buttons.push(["rejected", "拒絕", "Reject", false]);
@@ -936,6 +1069,8 @@
       function rolePair(role) {
         if (role === "super_admin") return ["超級管理員", "Super admin"];
         if (role === "admin") return ["管理員", "Admin"];
+        if (role === "company") return ["公司", "Company"];
+        if (role === "consumer") return ["一般消費者", "Customer"];
         if (role === "pending") return ["待審核", "Pending"];
         if (role === "rejected") return ["已拒絕", "Rejected"];
         return ["一般訪客", "Visitor"];
@@ -998,27 +1133,116 @@
           body.append(line);
         });
       }
+      function escapeHtml(value) {
+        return String(value || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+      }
+      function downloadQuote(row) {
+        const html = "<!DOCTYPE html><html lang=\"zh-Hant\"><meta charset=\"utf-8\"><title>TzuSpark 報價單</title><body style=\"font-family:sans-serif;padding:32px;color:#1e3a5f\"><h1>TzuSpark 報價單</h1><p><strong>" + escapeHtml(row.topic) + "</strong></p><p>" + escapeHtml(row.body) + "</p><h2>報價內容</h2><p>" + escapeHtml(row.reply) + "</p></body></html>";
+        const blob = new Blob([html], { type: "text/html" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "TzuSpark-quote.html";
+        link.click();
+        URL.revokeObjectURL(link.href);
+      }
+      function renderQuotes(rows) {
+        const target = document.getElementById("company-quotes");
+        target.replaceChildren();
+        if (!rows.length) {
+          const note = document.createElement("p");
+          note.className = "muted";
+          note.textContent = t("還沒有報價單。填寫上方表單即可索取。", "No quotes yet. Use the form above to request one.");
+          target.append(note);
+          return;
+        }
+        rows.forEach((row) => {
+          const card = document.createElement("article");
+          card.className = "quote-card";
+          const title = document.createElement("h3");
+          title.textContent = row.topic || t("報價單", "Quote");
+          const body = document.createElement("p");
+          body.textContent = row.body;
+          card.append(title, body);
+          const reply = document.createElement("p");
+          if (row.reply) {
+            reply.textContent = t("報價內容：", "Quote: ") + row.reply;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "btn btn-line";
+            const zh = document.createElement("span");
+            zh.className = "zh";
+            zh.textContent = "下載報價單";
+            const en = document.createElement("span");
+            en.className = "en";
+            en.textContent = "Download quote";
+            button.append(zh, en);
+            button.addEventListener("click", () => downloadQuote(row));
+            card.append(reply, button);
+          } else {
+            reply.textContent = t("報價單準備中。官方回覆後可以在這裡下載。", "The quote is being prepared. You can download it here after we reply.");
+            card.append(reply);
+          }
+          target.append(card);
+        });
+      }
+      async function loadCompany() {
+        const contact = document.getElementById("form-company");
+        const quote = document.getElementById("form-quote");
+        if (contact && !contact.elements.name.value) contact.elements.name.value = profile.display_name || "";
+        if (contact && !contact.elements.email.value) contact.elements.email.value = profile.email || "";
+        if (quote && !quote.elements.name.value) quote.elements.name.value = profile.display_name || "";
+        if (quote && !quote.elements.email.value) quote.elements.email.value = profile.email || "";
+        const mine = await client.from("messages").select("id,kind,topic,body,reply,created_at").eq("user_id", profile.id).order("created_at", { ascending: false });
+        const rows = mine.data || [];
+        renderQuotes(rows.filter((row) => row.kind === "quote"));
+        renderMessages(document.getElementById("company-notes"), rows.filter((row) => row.kind !== "quote"), false, t("還沒有聯絡紀錄。", "No messages yet."));
+      }
+      function profileRoleBlocked(role) {
+        if (role === "pending") return t("註冊已建立，但身分還沒寫成公司或一般消費者。請先在 Supabase 的 SQL Editor 執行 schema-accounts.sql，再重新註冊。", "The account exists, but it is not a company or customer yet. Run schema-accounts.sql in the Supabase SQL editor, then register again.");
+        return t("請用公司或一般消費者身分登入。既有帳號可由管理員改成這兩個身分。", "Sign in as a company or a customer. An admin can change an existing account to one of those identities.");
+      }
       async function loadOffice() {
         const session = (await client.auth.getSession()).data.session;
         document.getElementById("gate").hidden = Boolean(session);
         document.getElementById("office").hidden = !session;
         document.getElementById("hero-tools").hidden = !session;
-        if (!session) { setHero("後台登入", "Admin login"); return; }
+        if (!session) { setHero("登入", "Sign in"); return; }
         const { data, error } = await client.from("profiles").select("id,email,display_name,role").eq("id", session.user.id).single();
         if (error || !data) { showAlert(officeAlert, error ? error.message : t("帳號資料還沒準備好。", "Your profile is not ready yet."), false); return; }
         profile = data;
-        document.getElementById("role-badge").textContent = roleLabel(profile.role);
+        const wanted = pendingEntry;
+        pendingEntry = null;
         const staff = profile.role === "admin" || profile.role === "super_admin";
+        const member = profile.role === "company" || profile.role === "consumer";
+        if (wanted && member && profile.role !== wanted) {
+          profile = null;
+          await client.auth.signOut();
+          showAlert(authAlert, wanted === "company"
+            ? t("這個帳號是一般消費者。請改選「一般消費者」再登入。", "This account is a customer. Choose Customer, then sign in.")
+            : t("這個帳號是公司。請改選「公司」再登入。", "This account is a company. Choose Company, then sign in."), false);
+          return;
+        }
+        if (!staff && !member) {
+          profile = null;
+          await client.auth.signOut();
+          showAlert(authAlert, profileRoleBlocked(data.role), false);
+          return;
+        }
+        document.getElementById("role-badge").textContent = roleLabel(profile.role);
         const waiting = profile.role === "pending" || profile.role === "rejected";
         document.getElementById("side").hidden = !staff;
         document.getElementById("side-users").hidden = !staff;
-        document.getElementById("panel-visitor").hidden = profile.role !== "visitor";
+        document.getElementById("panel-visitor").hidden = true;
+        document.getElementById("panel-company").hidden = profile.role !== "company";
+        document.getElementById("panel-consumer").hidden = profile.role !== "consumer";
         document.getElementById("panel-pending").hidden = !waiting;
         document.getElementById("pending-copy").textContent = profile.role === "rejected"
           ? t("這個帳號已被拒絕，無法進入公告、審核或數據。", "This account was rejected and cannot open announcements, approval, or analytics.")
           : t("帳號正在待審核。超級管理員核准後才能進入公告管理、登入總覽、後台變更和資料庫。", "Your account is pending. A super admin must approve it before you can open announcements, the login overview, office changes, or the database.");
+        if (profile.role === "company") setHero("公司後台", "Company desk");
+        else if (profile.role === "consumer") setHero("我的訂單", "My orders");
+        else if (!staff) setHero(waiting ? "待審核" : "後台", waiting ? "Pending" : "Back office");
         if (!staff) {
-          setHero(waiting ? "待審核" : "後台", waiting ? "Pending" : "Back office");
           document.getElementById("form-news").hidden = true;
           document.getElementById("panel-data").hidden = true;
           document.getElementById("panel-users").hidden = true;
@@ -1027,12 +1251,18 @@
           document.getElementById("panel-super").hidden = true;
           document.getElementById("panel-shop").hidden = true;
         }
-        document.getElementById("role-note").textContent = profile.role === "admin"
-          ? t("左側可以瀏覽全部後台。不能修改網站 Logo、設計風格和排版，也不能變更超級管理員的身分。", "You can browse the whole back office. You cannot change the logo, visual style, layout, or a super admin's role.")
-          : (profile.role === "super_admin"
-            ? t("左側選擇要管理的項目。新註冊的帳號要由超級管理員手動核准。", "Choose a section on the left. New accounts stay pending until a super admin approves them.")
-            : (waiting ? "" : t("你可以傳訊息、提問、索取報價，並查看登入後的產品細節。", "You can send a message, ask a question, request a quote, and read the extra product details.")));
+        document.getElementById("role-note").textContent = profile.role === "company"
+          ? t("這裡可以聯絡我們、索取並下載報價單。下單請按「前往產品訂購」。", "Contact us and download quotes here. Use Order products to buy.")
+          : (profile.role === "consumer"
+            ? t("這裡只顯示你訂購的商品和進度。下單請按「前往產品訂購」。", "This page shows only your orders and their progress. Use Order products to buy.")
+            : (profile.role === "admin"
+              ? t("左側可以瀏覽全部後台。不能修改網站 Logo、設計風格和排版，也不能變更超級管理員的身分。", "You can browse the whole back office. You cannot change the logo, visual style, layout, or a super admin's role.")
+              : (profile.role === "super_admin"
+                ? t("左側選擇要管理的項目。公司與一般消費者註冊後會直接進入各自的後台。", "Choose a section on the left. Company and customer accounts go straight to their own desk.")
+                : "")));
         if (staff) showSection(section);
+        if (profile.role === "company") await loadCompany();
+        if (profile.role === "consumer" && window.TzuShop) window.TzuShop.mountOrders(document.getElementById("consumer-orders"), profile.id);
         if (profile.role === "visitor") {
           const products = await client.from("product_details").select("flavor,detail_zh,detail_en").order("flavor");
           const list = document.getElementById("product-list");
@@ -1075,6 +1305,25 @@
           renderMessages(document.getElementById("inbox"), inbox.data || [], true);
         }
       }
+      async function sendMemberMessage(event, kind) {
+        event.preventDefault();
+        if (!profile) return;
+        const data = new FormData(event.currentTarget);
+        const { error } = await client.from("messages").insert({
+          user_id: profile.id,
+          kind: kind,
+          name: String(data.get("name")),
+          email: String(data.get("email")),
+          topic: String(data.get("topic")),
+          body: String(data.get("body"))
+        });
+        showAlert(officeAlert, error ? error.message : (kind === "quote"
+          ? t("已送出報價需求。官方回覆後可在下方下載報價單。", "Quote request sent. Download it below after we reply.")
+          : t("訊息已送出。", "Message sent.")), !error);
+        if (!error) { event.currentTarget.reset(); loadOffice(); }
+      }
+      document.getElementById("form-company").addEventListener("submit", (event) => sendMemberMessage(event, "message"));
+      document.getElementById("form-quote").addEventListener("submit", (event) => sendMemberMessage(event, "quote"));
       document.getElementById("form-visitor").addEventListener("submit", async (event) => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);

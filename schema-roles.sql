@@ -1,6 +1,6 @@
 alter table public.profiles drop constraint if exists profiles_role_check;
 alter table public.profiles add constraint profiles_role_check
-  check (role in ('visitor', 'pending', 'rejected', 'admin', 'super_admin'));
+  check (role in ('visitor', 'pending', 'rejected', 'admin', 'super_admin', 'company', 'consumer'));
 
 create or replace function private.handle_new_user()
 returns trigger
@@ -10,9 +10,13 @@ set search_path = ''
 as $$
 declare
   assigned text;
+  requested text;
 begin
+  requested := coalesce(new.raw_user_meta_data ->> 'account_kind', '');
   if not exists (select 1 from public.profiles where role = 'super_admin') then
     assigned := 'super_admin';
+  elsif requested in ('company', 'consumer') then
+    assigned := requested;
   else
     assigned := 'pending';
   end if;
@@ -31,7 +35,7 @@ drop policy if exists "super admin updates profiles" on public.profiles;
 create policy "super admin updates profiles" on public.profiles
   for update to authenticated
   using ((select private.tz_role()) = 'super_admin')
-  with check ((select private.tz_role()) = 'super_admin' and role in ('visitor', 'pending', 'rejected', 'admin', 'super_admin'));
+  with check ((select private.tz_role()) = 'super_admin' and role in ('visitor', 'pending', 'rejected', 'admin', 'super_admin', 'company', 'consumer'));
 
 create table if not exists public.login_logs (
   id uuid primary key default gen_random_uuid(),
