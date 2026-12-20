@@ -2,6 +2,13 @@
   const KEY = "tzuspark-shop-v1";
   const CART = "tzuspark-cart-v1";
   const tones = ["ginger", "cran", "lime", "cherry", "orange", "grapefruit", "lemon", "grape", "peach", "mango", "pineapple", "passion", "watermelon", "strawberry", "blueberry", "apple", "honeydew", "osmanthus", "coconut", "mint"];
+  function canShot(tone) {
+    const img = document.createElement("img");
+    img.className = "can-shot";
+    img.alt = "";
+    img.src = "icons/cans/" + (tones.indexOf(tone) >= 0 ? tone : "ginger") + ".png?v=4";
+    return img;
+  }
 
   function read() {
     try { return JSON.parse(localStorage.getItem(KEY)) || { products: [], orders: [] }; }
@@ -226,11 +233,8 @@
     const product = state().products.find((row) => row.id === first.id);
     const tone = first.tone || (product && product.tone) || "ginger";
     const head = el("div", "track-product");
-    const photo = el("div", "shop-line-photo " + (["ginger", "cran", "lime", "cherry"].indexOf(tone) >= 0 ? tone : "ginger"));
-    const image = document.createElement("img");
-    image.src = "icons/logo-mark-circle.png";
-    image.alt = "";
-    photo.append(image);
+    const photo = el("div", "shop-line-photo");
+    photo.append(canShot(tone));
     const info = el("div");
     const title = first.nameZh ? nameOf(first) : t("商品", "Product");
     info.append(el("strong", "track-name", order.items.length > 1 ? title + t(" 等 " + order.items.length + " 項", " and " + (order.items.length - 1) + " more") : title));
@@ -392,8 +396,8 @@
       rows.forEach((item) => {
         const card = el("article", "shop-card");
         const tone = tones.indexOf(item.tone) >= 0 ? item.tone : "ginger";
-        const photo = el("div", "shop-photo " + tone);
-        photo.append(miniCan(item.nameEn));
+        const photo = el("div", "shop-photo");
+        photo.append(canShot(tone));
         const body = el("div", "shop-body");
         const meta = el("p", "shop-meta", item.sku + "  " + categoryLabel(item.category));
         const title = el("h3", "shop-title", nameOf(item));
@@ -450,16 +454,9 @@
       const total = items.reduce((sum, line) => sum + line.qty, 0);
       cartCount.textContent = total ? "(" + total + ")" : "";
     }
-    function miniCan(nameEn) {
-      const can = document.createElement("div");
-      can.className = "can";
-      can.innerHTML = '<div class="lid" aria-hidden="true"><span></span></div><div class="sleeve"><span class="bubbles" aria-hidden="true"></span><p class="can-name">TzuSpark</p><p class="can-kind"></p><div class="mascot-wrap"><img class="mascot" src="icons/logo-mark.png" alt=""></div><p class="can-base">All Natural<br>Sparkling Soda</p></div>';
-      can.querySelector(".can-kind").textContent = nameEn || "";
-      return can;
-    }
     function linePhoto(tone) {
-      const photo = el("div", "shop-line-photo " + (tones.indexOf(tone) >= 0 ? tone : "ginger"));
-      photo.append(miniCan(""));
+      const photo = el("div", "shop-line-photo");
+      photo.append(canShot(tone));
       return photo;
     }
     function cartLines() {

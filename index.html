@@ -11,8 +11,8 @@
   <meta name="apple-mobile-web-app-title" content="TzuSpark">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png?v=2">
+  <link rel="icon" href="icons/icon-192.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Cormorant+Garamond:wght@600;700&family=Fraunces:ital,opsz,wght@1,9..144,560;1,9..144,640&family=Noto+Sans+TC:wght@500;700&family=Nunito:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -669,8 +669,17 @@
       position: relative;
       display: grid;
       justify-items: center;
-      min-height: 400px;
-      padding-top: 18px;
+      min-height: 0;
+      padding-top: 8px;
+    }
+    .can-card .blob { display: none; }
+    .can-shot {
+      width: min(100%, 210px);
+      height: 270px;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      background: transparent;
     }
     .blob {
       position: absolute;
@@ -1166,6 +1175,9 @@
     .shop-line-photo .mascot-wrap { height: 28px; }
     .shop-line-photo .mascot { width: 42px; height: 26px; border-radius: 0; background: transparent; object-fit: cover; }
     .shop-photo img { width: 96px; height: 96px; object-fit: contain; border-radius: 50%; background: rgba(255,255,255,.82); }
+    .shop-photo img.can-shot { width: 100%; height: 100%; border-radius: 0; background: transparent; object-fit: contain; object-position: center top; }
+    .shop-line-photo img.can-shot { width: 56px; height: 72px; object-position: center; }
+    .shop-photo { height: 190px; }
     .shop-photo.ginger { background: linear-gradient(#f8e7a8, #e7b14a); }
     .shop-photo.cran { background: linear-gradient(#f7b7c2, #d94b5c); }
     .shop-photo.lime { background: linear-gradient(#e4f4b4, #8fbe3a); }
@@ -1228,6 +1240,25 @@
     .shop-photo.coconut, .shop-line-photo.coconut { background: linear-gradient(#fff6ea, #e8d5b5); }
     .shop-photo.mint, .shop-line-photo.mint { background: linear-gradient(#d9f6ec, #7dcfb6); }
     .shop-card .shop-photo, .shop-line-photo[class] { background: #fff6f2; }
+    .shop-card .shop-photo {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 700 / 800;
+      padding: 8px 6px 0;
+      box-sizing: border-box;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow: hidden;
+      background: transparent;
+    }
+    .shop-card .shop-photo img.can-shot {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center top;
+    }
     .shop-line-photo { width: 56px; height: auto; }
     .shop-line-name strong { display: block; color: #2c241c; font-size: 17px; }
     .shop-line-amount { margin: 0; color: #1e3a5f; font-size: 16px; font-weight: 700; text-align: right; white-space: nowrap; }
@@ -1275,7 +1306,12 @@
     .shop-text { border: 0; background: transparent; color: var(--wine); font-weight: 700; cursor: pointer; }
     .shop-empty { color: #6d6470; }
     @media (max-width: 980px) {
-      .shop-browse, .shop-grid { grid-template-columns: 1fr; }
+      .shop-browse { grid-template-columns: 1fr; }
+      .shop-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .shop-grid { grid-template-columns: 1fr; }
+      .shop-card .shop-photo { max-height: 420px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1307,7 +1343,7 @@
       <div class="wrap branding-inner">
         <div class="brand">
           <a class="brand-logo" href="#home" aria-label="TzuSpark">
-            <img src="icons/logo-mark-circle.png" alt="">
+            <img src="icons/logo-mark-circle.png?v=2" alt="">
           </a>
           <a class="brand-text" href="#home">
             <span class="brand-kicker"><span class="zh">全天然氣泡汽水</span><span class="en">All Natural Sparkling Soda</span></span>
@@ -1562,375 +1598,122 @@
         <div class="can-row">
           <article class="can-card ginger" style="--blob:#C4894A">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <span class="drop d1" aria-hidden="true"></span>
-                <span class="drop d2" aria-hidden="true"></span>
-                <span class="drop d3" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Ginger Ale</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="15" cy="24" rx="8" ry="5" fill="#E39A3C" stroke="#B86A22" transform="rotate(-24 15 24)"/><ellipse cx="25" cy="22" rx="9" ry="5.2" fill="#F0B15A" stroke="#C47A28" transform="rotate(16 25 22)"/><ellipse cx="20" cy="27" rx="6" ry="4.2" fill="#D4892E"/><path d="M23 16c1-5 4.2-7 6.4-5.6" fill="none" stroke="#5F9A16" stroke-width="1.7" stroke-linecap="round"/><path d="M26 12.2c2.2-.4 4.2 1 4.6 2.8" fill="none" stroke="#8FBE3A" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/ginger.png?v=4" alt="">
+            
             <h3><span class="zh">薑汁汽水</span><span class="en">Ginger Ale</span></h3>
           </article>
           <article class="can-card cran" style="--blob:#8E3040">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <span class="drop d1" aria-hidden="true"></span>
-                <span class="drop d2" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Cranberry Ginger Ale</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><path d="M18 16c2.2-6 8-7.2 11.2-4" fill="none" stroke="#6FA31A" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="27" cy="12" rx="4.2" ry="2" fill="#8FBE3A" transform="rotate(-24 27 12)"/><circle cx="15" cy="25" r="8" fill="#C81E3A"/><circle cx="26" cy="22" r="7.4" fill="#E23B4A"/><ellipse cx="12.6" cy="22.4" rx="2.2" ry="1.2" fill="#fff" opacity=".55"/><ellipse cx="23.8" cy="19.6" rx="2" ry="1.1" fill="#fff" opacity=".45"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/cran.png?v=4" alt="">
+            
             <h3><span class="zh">蔓越莓薑汁汽水</span><span class="en">Cranberry Ginger Ale</span></h3>
           </article>
           <article class="can-card lime" style="--blob:#7EAF32">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <span class="drop d1" aria-hidden="true"></span>
-                <span class="drop d3" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Lime</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#7EAF32"/><circle cx="20" cy="20" r="10.5" fill="#D6F26A"/><path d="M20 10.2v19.6M10.2 20h19.6M13 13l14 14M13 27 27 13" stroke="#5F9A16" stroke-width="1.3" stroke-linecap="round"/><circle cx="20" cy="20" r="2.1" fill="#F4E36A"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/lime.png?v=4" alt="">
+            
             <h3><span class="zh">萊姆</span><span class="en">Lime</span></h3>
           </article>
           <article class="can-card cherry" style="--blob:#7A3568">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <span class="drop d2" aria-hidden="true"></span>
-                <span class="drop d3" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Black Cherry</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 16c2-7.2 8.4-8.4 12.2-5.2" fill="none" stroke="#6FA31A" stroke-width="1.6" stroke-linecap="round"/><path d="M24 14.5c1.4-6 5-7.4 8.2-5" fill="none" stroke="#6FA31A" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="22" cy="9.5" rx="4.6" ry="2.1" fill="#8FBE3A" transform="rotate(-28 22 9.5)"/><circle cx="14" cy="26" r="8" fill="#8E1848"/><circle cx="26" cy="24" r="8" fill="#C43A74"/><ellipse cx="11.6" cy="23.4" rx="2.1" ry="1.2" fill="#fff" opacity=".45"/><ellipse cx="23.6" cy="21.4" rx="2" ry="1.1" fill="#fff" opacity=".4"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/cherry.png?v=4" alt="">
+            
             <h3><span class="zh">黑櫻桃</span><span class="en">Black Cherry</span></h3>
           </article>
           <article class="can-card orange" style="--blob:#E07A20">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <span class="drop d1" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Orange</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="11" fill="#F28A2E"/><circle cx="20" cy="23" r="8" fill="#FFC27A"/><path d="M20 12.2v15.6M12.2 23h15.6" stroke="#E07A20" stroke-width="1.1"/><path d="M20 12c1.6-4 6.4-4.6 8.2-1.6" fill="none" stroke="#5F9A16" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="26.5" cy="11" rx="4" ry="1.8" fill="#8FBE3A" transform="rotate(-24 26.5 11)"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/orange.png?v=4" alt="">
+            
             <h3><span class="zh">柳橙</span><span class="en">Orange</span></h3>
           </article>
           <article class="can-card grapefruit" style="--blob:#D45A52">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <span class="drop d2" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Grapefruit</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="12" fill="#F07A6A"/><circle cx="20" cy="21" r="9" fill="#FFD0C8"/><path d="M20 12v18M11 21h18M13.5 14.5l13 13M13.5 27.5l13-13" stroke="#E25A4C" stroke-width="1.1"/><circle cx="20" cy="21" r="2" fill="#F4E36A"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/grapefruit.png?v=4" alt="">
+            
             <h3><span class="zh">葡萄柚</span><span class="en">Grapefruit</span></h3>
           </article>
           <article class="can-card lemon" style="--blob:#E6C84A">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <span class="drop d1" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Lemon</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="22" rx="12" ry="9" fill="#F6E15A" stroke="#E6C42A"/><path d="M20 13v18M12 22h16" stroke="#E6C42A" stroke-width="1.1"/><path d="M22 13c2-4 6-4 7.5-1.5" fill="none" stroke="#5F9A16" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="28" cy="12" rx="3.4" ry="1.6" fill="#8FBE3A" transform="rotate(-20 28 12)"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/lemon.png?v=4" alt="">
+            
             <h3><span class="zh">檸檬</span><span class="en">Lemon</span></h3>
           </article>
           <article class="can-card grape" style="--blob:#5C2C78">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Grape</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="18" r="5" fill="#7B3FA0"/><circle cx="24" cy="18" r="5" fill="#8E52B4"/><circle cx="20" cy="24" r="5.2" fill="#6A348C"/><circle cx="14" cy="26" r="4.4" fill="#542878"/><circle cx="26" cy="26" r="4.4" fill="#9A62C0"/><path d="M20 13c1-4 5-5 7-2" fill="none" stroke="#6FA31A" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/grape.png?v=4" alt="">
+            
             <h3><span class="zh">葡萄</span><span class="en">Grape</span></h3>
           </article>
           <article class="can-card peach" style="--blob:#E8896A">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <span class="drop d3" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Peach</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="23" r="9" fill="#F6A27A"/><circle cx="24" cy="23" r="9" fill="#FFC2A4"/><path d="M20 14v16" stroke="#E8896A" stroke-width="1.2"/><path d="M20 14c1-5 6-6 8-3" fill="none" stroke="#5F9A16" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="27" cy="12" rx="3.6" ry="1.7" fill="#8FBE3A" transform="rotate(-18 27 12)"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/peach.png?v=4" alt="">
+            
             <h3><span class="zh">水蜜桃</span><span class="en">Peach</span></h3>
           </article>
           <article class="can-card mango" style="--blob:#D9A020">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Mango</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 24c2-10 10-14 18-8 2 8-2 16-10 18-6 1-10-2-8-10z" fill="#F0B429"/><path d="M18 20c2 4 6 6 10 4" fill="none" stroke="#E07A20" stroke-width="1.2"/><path d="M24 14c2-4 6-4 8-1" fill="none" stroke="#5F9A16" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/mango.png?v=4" alt="">
+            
             <h3><span class="zh">芒果</span><span class="en">Mango</span></h3>
           </article>
           <article class="can-card pineapple" style="--blob:#C9A820">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Pineapple</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="24" rx="8" ry="10" fill="#E6C229"/><path d="M14 18l12 12M14 24l12 6M14 30l8 4M26 18L14 30M26 24 16 32" stroke="#C9A010" stroke-width="1"/><path d="M16 16c0-6 4-8 4-8s4 2 4 8" fill="#6FA31A"/><path d="M14 15c-3-4-2-8 0-8 2 2 1 6 0 8zM26 15c3-4 2-8 0-8-2 2-1 6 0 8z" fill="#8FBE3A"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/pineapple.png?v=4" alt="">
+            
             <h3><span class="zh">鳳梨</span><span class="en">Pineapple</span></h3>
           </article>
           <article class="can-card passion" style="--blob:#C44E04">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Passion Fruit</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="11" fill="#E85D04"/><circle cx="20" cy="22" r="7" fill="#F6C14A"/><circle cx="17" cy="20" r="1.2" fill="#6B2A36"/><circle cx="22" cy="19" r="1.2" fill="#6B2A36"/><circle cx="20" cy="24" r="1.2" fill="#6B2A36"/><circle cx="24" cy="23" r="1.1" fill="#6B2A36"/><path d="M20 11c2-4 6-4 8-1" fill="none" stroke="#5F9A16" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/passion.png?v=4" alt="">
+            
             <h3><span class="zh">百香果</span><span class="en">Passion Fruit</span></h3>
           </article>
           <article class="can-card watermelon" style="--blob:#C44858">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Watermelon</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24a14 14 0 0 0 24 0z" fill="#E85A6B"/><path d="M10 24a12 12 0 0 0 20 0z" fill="#F4A3AE"/><path d="M12 24a10 10 0 0 0 16 0z" fill="#F6C6CE"/><path d="M8 24h24" stroke="#3E8F45" stroke-width="3"/><circle cx="16" cy="29" r="1" fill="#6B2A36"/><circle cx="22" cy="30" r="1" fill="#6B2A36"/><circle cx="26" cy="27" r=".8" fill="#6B2A36"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/watermelon.png?v=4" alt="">
+            
             <h3><span class="zh">西瓜</span><span class="en">Watermelon</span></h3>
           </article>
           <article class="can-card strawberry" style="--blob:#C42E4C">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Strawberry</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 12c6 0 12 6 12 13a10 10 0 0 1-24 0c0-7 6-13 12-13z" fill="#E23B5A"/><path d="M14 14c2-4 6-5 6-5s4 1 6 5c-4 1-8 1-12 0z" fill="#6FA31A"/><circle cx="16" cy="22" r="1" fill="#FFD0D8"/><circle cx="22" cy="20" r="1" fill="#FFD0D8"/><circle cx="20" cy="26" r="1" fill="#FFD0D8"/><circle cx="25" cy="25" r=".9" fill="#FFD0D8"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/strawberry.png?v=4" alt="">
+            
             <h3><span class="zh">草莓</span><span class="en">Strawberry</span></h3>
           </article>
           <article class="can-card blueberry" style="--blob:#3A5494">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Blueberry</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="22" r="7" fill="#4C6CB3"/><circle cx="25" cy="21" r="6.5" fill="#6E8ED0"/><circle cx="20" cy="28" r="5.5" fill="#314E8C"/><path d="M15 15c1-3 4-4 5-2M25 14c1-3 4-3 5-1" fill="none" stroke="#6FA31A" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="13" cy="20" rx="1.6" ry="1" fill="#fff" opacity=".45"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/blueberry.png?v=4" alt="">
+            
             <h3><span class="zh">藍莓</span><span class="en">Blueberry</span></h3>
           </article>
           <article class="can-card apple" style="--blob:#6E9A28">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Green Apple</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="23" r="9" fill="#8FBE3A"/><circle cx="24" cy="23" r="9" fill="#B6D86A"/><path d="M20 14v12" stroke="#6E9A28" stroke-width="1.1"/><path d="M20 15c1-5 5-6 7-3" fill="none" stroke="#5F7A16" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="26" cy="12.5" rx="3.2" ry="1.5" fill="#6FA31A" transform="rotate(-16 26 12.5)"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/apple.png?v=4" alt="">
+            
             <h3><span class="zh">青蘋果</span><span class="en">Green Apple</span></h3>
           </article>
           <article class="can-card honeydew" style="--blob:#A8C050">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Honeydew</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 22a12 12 0 0 0 24 0z" fill="#C5D96A"/><path d="M11 22a9 9 0 0 0 18 0z" fill="#E4F0A4"/><path d="M8 22h24" stroke="#8FA83A" stroke-width="2.4"/><ellipse cx="16" cy="27" rx="1.2" ry=".7" fill="#8FA83A"/><ellipse cx="22" cy="28" rx="1.2" ry=".7" fill="#8FA83A"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/honeydew.png?v=4" alt="">
+            
             <h3><span class="zh">蜜瓜</span><span class="en">Honeydew</span></h3>
           </article>
           <article class="can-card osmanthus" style="--blob:#D4B050">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Osmanthus</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="18" r="4" fill="#E7C46A"/><circle cx="26" cy="18" r="4" fill="#F0D48A"/><circle cx="20" cy="26" r="4.2" fill="#D4A84A"/><circle cx="20" cy="16" r="3.4" fill="#FFF1C4"/><circle cx="14" cy="18" r="1.1" fill="#C47A28"/><circle cx="26" cy="18" r="1.1" fill="#C47A28"/><circle cx="20" cy="26" r="1.1" fill="#C47A28"/><path d="M20 12c1-3 4-4 5-2" fill="none" stroke="#6FA31A" stroke-width="1.3" stroke-linecap="round"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/osmanthus.png?v=4" alt="">
+            
             <h3><span class="zh">桂花</span><span class="en">Osmanthus</span></h3>
           </article>
           <article class="can-card coconut" style="--blob:#D4C0A0">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Coconut</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="12" fill="#C4A574"/><circle cx="20" cy="22" r="8" fill="#F6E7D2"/><circle cx="16" cy="20" r="1.3" fill="#6B4A2A"/><circle cx="23" cy="20" r="1.3" fill="#6B4A2A"/><path d="M17 25c2 2 5 2 7 0" fill="none" stroke="#6B4A2A" stroke-width="1.2" stroke-linecap="round"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/coconut.png?v=4" alt="">
+            
             <h3><span class="zh">椰子</span><span class="en">Coconut</span></h3>
           </article>
           <article class="can-card mint" style="--blob:#5BB89A">
             <div class="blob" aria-hidden="true"></div>
-            <div class="can">
-              <div class="lid" aria-hidden="true"><span></span></div>
-              <div class="sleeve">
-                <span class="bubbles" aria-hidden="true"></span>
-                <p class="can-name">TzuSpark</p>
-                <p class="can-kind">Premium<br>Lemon Mint</p>
-                <div class="mascot-wrap">
-                  <img class="mascot" src="icons/logo-mark.png" alt="">
-                  <svg class="prop" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="15" cy="24" rx="8" ry="6" fill="#F6E15A" stroke="#E6C42A"/><path d="M24 22c6-2 10-8 8-12-6 1-10 6-8 12z" fill="#7DCFB6"/><path d="M26 16c2 3 2 6 0 8" fill="none" stroke="#3E9A80" stroke-width="1.1"/><path d="M15 18c1-4 5-5 6-2" fill="none" stroke="#5F9A16" stroke-width="1.4" stroke-linecap="round"/></svg>
-                </div>
-                <p class="can-base">All Natural<br>Sparkling Soda</p>
-                <span class="barcode" aria-hidden="true"></span>
-              </div>
-            </div>
+            <img class="can-shot" src="icons/cans/mint.png?v=4" alt="">
+            
             <h3><span class="zh">薄荷檸檬</span><span class="en">Lemon Mint</span></h3>
           </article>
         </div>
@@ -2074,7 +1857,7 @@
         </div>
         <div class="mascot-stage" aria-hidden="true">
           <div class="blob"></div>
-          <img class="big-roo" src="icons/logo-mark.png" alt="">
+          <img class="big-roo" src="icons/logo-mark.png?v=2" alt="">
         </div>
       </div>
     </section>
@@ -2185,7 +1968,7 @@
   <footer class="site-footer">
     <div class="wrap footer-bar">
       <a class="logo" href="#home">
-        <img class="logo-mark" src="icons/logo-mark-circle.png" alt="">
+        <img class="logo-mark" src="icons/logo-mark-circle.png?v=2" alt="">
         <span>TzuSpark</span>
       </a>
       <span class="footer-partner"><span class="zh">你可信賴的夥伴</span><span class="en">Your Trusted Partner</span></span>
@@ -2579,6 +2362,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
   <script src="./supabase-live.js"></script>
-  <script src="./shop.js"></script>
+  <script src="./shop.js?v=4"></script>
 </body>
 </html>
