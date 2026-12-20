@@ -900,6 +900,162 @@
     .offer svg { width: 36px; height: 36px; color: var(--plum); }
 
     .process { background: var(--cream); padding: 78px 0 84px; }
+    .process-overview { margin: 0 0 42px; text-align: center; }
+    .process-overview-title {
+      margin: 0 0 8px;
+      font-family: Nunito, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 1.3;
+      color: var(--wine);
+    }
+    .process-overview-sub {
+      margin: 0 0 22px;
+      color: #6d4450;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .process-overview-row {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .process-overview-row li {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px 14px 20px;
+      box-shadow: var(--shadow);
+    }
+    .process-overview-row b {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      color: #fff;
+      font-family: Calistoga, Georgia, serif;
+      font-size: 16px;
+      background: var(--plum);
+    }
+    .process-overview-row li:nth-child(1) b { background: var(--gold); color: var(--wine); }
+    .process-overview-row li:nth-child(2) b { background: #E23B4A; }
+    .process-overview-row li:nth-child(3) b { background: #6FA31A; }
+    .process-overview-row li:nth-child(4) b { background: var(--plum); }
+    .process-overview-row li:nth-child(5) b { background: #C44B8A; }
+    .process-overview-row h3 {
+      margin: 0;
+      font-family: Nunito, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--wine);
+      margin-bottom: 10px;
+    }
+    .process-overview-row p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #6d4450;
+    }
+    .process-lead {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      text-align: center;
+      color: #6d4450;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .process-list { display: grid; gap: 16px; }
+    .process-card {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) 240px;
+      gap: 8px 18px;
+      align-items: start;
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+    }
+    .process-photo {
+      grid-column: 3;
+      grid-row: 1 / span 3;
+      width: 240px;
+      height: 168px;
+      max-width: none;
+      margin: 0;
+      justify-self: end;
+      align-self: center;
+      aspect-ratio: auto;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 16px;
+      display: block;
+    }
+    .process-card .num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--plum);
+      color: #fff;
+      font-family: Calistoga, Georgia, serif;
+      font-size: 20px;
+      border: 4px solid #fff;
+    }
+    .process-card:nth-child(1) .num { background: var(--gold); color: var(--wine); }
+    .process-card:nth-child(2) .num { background: #E23B4A; }
+    .process-card:nth-child(3) .num { background: #6FA31A; }
+    .process-card:nth-child(4) .num { background: var(--plum); }
+    .process-card:nth-child(5) .num { background: #C44B8A; }
+    .process-card h3 {
+      margin: 8px 0 0;
+      font-family: Nunito, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--wine);
+    }
+    .process-card .process-sub {
+      margin: 4px 0 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.6;
+      color: var(--plum);
+    }
+    .process-copy { grid-column: 2; }
+    .process-copy p,
+    .process-copy li {
+      margin: 0;
+      color: #6d4450;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .process-copy p.process-body { margin-top: 12px; }
+    .process-copy h4 {
+      margin: 16px 0 8px;
+      font-family: Nunito, "Segoe UI", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.6;
+      color: var(--wine);
+    }
+    .process-copy ul { margin: 0; padding-left: 1.25em; }
+    .process-copy li + li { margin-top: 6px; }
+    @media (max-width: 800px) {
+      .process-card { grid-template-columns: 56px minmax(0, 1fr) 160px; }
+      .process-photo { width: 160px; height: 112px; }
+    }
+    @media (max-width: 640px) {
+      .process-card { grid-template-columns: 48px minmax(0, 1fr) 112px; padding: 16px; gap: 8px 10px; }
+      .process-photo { width: 112px; height: 80px; grid-column: 3; margin: 0; }
+      .process-copy { grid-column: 2; }
+      .process-card h3 { margin-top: 0; font-size: 18px; }
+    }
     .steps {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -939,10 +1095,102 @@
     .step h3 { margin: 0 0 6px; font-family: Nunito, sans-serif; font-weight: 800; color: var(--wine); font-size: 16px; }
     .step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
 
-    .about { background: var(--blush); padding: 78px 0; }
+    .about { background: var(--cream); padding: 56px 0 84px; }
     .split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 42px; align-items: center; }
     .about h2, .contact h2 { font-size: clamp(32px, 4vw, 48px); color: var(--wine); margin: 0 0 10px; }
-    .about p, .contact .intro p { color: #6d4450; line-height: 1.65; font-size: 17px; }
+    .contact .intro p { color: #6d4450; line-height: 1.65; font-size: 17px; }
+    .about-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .about-kicker {
+      margin: 0 0 10px;
+      font-family: Nunito, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 1.3;
+      color: var(--wine);
+    }
+    .about-spark {
+      margin: 0 0 16px;
+      font-family: Fraunces, Georgia, serif;
+      font-style: italic;
+      font-size: clamp(22px, 2.4vw, 28px);
+      line-height: 1.35;
+      color: var(--plum);
+    }
+    .about-lead {
+      margin: 0;
+      color: #6d4450;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    body:not(.view-page) #about .about-grid { display: none; }
+    .about-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 26px 28px 28px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--gold);
+    }
+    .about-card:nth-child(2) { border-top-color: #E23B4A; }
+    .about-card:nth-child(3) { border-top-color: #6FA31A; }
+    .about-card:nth-child(4) { border-top-color: var(--plum); }
+    .about-card h3 {
+      margin: 0 0 12px;
+      font-family: Nunito, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--wine);
+    }
+    .about-card p {
+      margin: 0 0 14px;
+      color: #6d4450;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .about-card p:last-child { margin-bottom: 0; }
+    .about-flavors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+    }
+    .about-flavors li {
+      background: var(--blush);
+      color: var(--wine);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .about-close {
+      max-width: 760px;
+      margin: 36px auto 0;
+      text-align: center;
+    }
+    .about-close .quote { margin: 0; font-size: clamp(24px, 3vw, 32px); }
+    .about-sparkline {
+      margin: 12px 0 0;
+      font-family: Fraunces, Georgia, serif;
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.4;
+      color: var(--plum);
+    }
     .quote {
       margin: 18px 0 0;
       font-family: Fraunces, Georgia, serif;
@@ -967,6 +1215,7 @@
       transform: translateX(-50%) rotate(-8deg);
     }
     .big-roo { width: min(100%, 340px); height: 190px; object-fit: contain; position: relative; z-index: 1; filter: drop-shadow(0 10px 8px rgba(120,50,60,.15)); }
+    .about .big-roo { width: min(100%, 280px); height: auto; }
 
     .contact { background: var(--cream); padding: 78px 0; }
     form { display: grid; gap: 12px; background: #fff; border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
@@ -1084,6 +1333,8 @@
     }
     @media (max-width: 800px) {
       .hero-grid, .split, .oem-grid, .can-row, .specs { grid-template-columns: 1fr 1fr; }
+      .about-hero { grid-template-columns: 1fr; }
+      .about .mascot-stage { min-height: 220px; }
       .hero-visual { height: 420px; margin: 8px auto 0; }
       .badge { width: 60px; height: 60px; }
       .badge svg { width: 26px; height: 26px; }
@@ -1094,7 +1345,8 @@
     }
     @media (max-width: 640px) {
       .wrap { width: min(1240px, calc(100% - 28px)); }
-      .hub-grid, .can-row, .specs, .oem-grid, .steps, .hero-grid, .split, .path-grid, .lane-steps { grid-template-columns: 1fr; }
+      .hub-grid, .can-row, .specs, .oem-grid, .steps, .hero-grid, .split, .path-grid, .lane-steps, .process-overview-row, .about-grid { grid-template-columns: 1fr; }
+      .about-card { padding: 20px 18px 22px; }
       .flavor-board { grid-template-columns: 1fr 1fr; }
       .can { width: 180px; }
       .step { display: grid; grid-template-columns: 56px 1fr; text-align: left; gap: 12px; align-items: start; }
@@ -1833,31 +2085,185 @@
 
     <section class="process" id="process">
       <div class="wrap">
-        <div class="center-copy">
-          <h2><span class="zh">製造流程</span><span class="en">Manufacturing Process</span></h2>
-          <p><span class="zh">從配方到封罐，每一批都走同一條仔細的路。</span><span class="en">From recipe to sealed can, every batch follows the same careful path.</span></p>
+        <h2><span class="zh">製造流程</span><span class="en">Manufacturing Process</span></h2>
+        <div class="process-overview">
+          <p class="process-overview-title"><span class="zh">TzuSpark 製造流程</span><span class="en">TzuSpark Manufacturing Process</span></p>
+          <p class="process-overview-sub"><span class="zh">從原料挑選到產品配送的五個階段</span><span class="en">Five stages from ingredient selection to delivery</span></p>
+          <ol class="process-overview-row">
+            <li>
+              <b>01</b>
+              <h3><span class="zh">採集</span><span class="en">Ingredient Selection</span></h3>
+              <p><span class="zh">挑選新鮮水果與優質植物原料，並進行品質檢查。</span><span class="en">Choose fresh fruit and quality plant ingredients, then check their quality.</span></p>
+            </li>
+            <li>
+              <b>02</b>
+              <h3><span class="zh">調配</span><span class="en">Flavor Blending</span></h3>
+              <p><span class="zh">依照不同口味調整配方，創造均衡且獨特的水果風味。</span><span class="en">Adjust the recipe for each flavor to create a balanced, distinctive fruit taste.</span></p>
+            </li>
+            <li>
+              <b>03</b>
+              <h3><span class="zh">起泡</span><span class="en">Carbonation</span></h3>
+              <p><span class="zh">注入二氧化碳，打造細緻且清爽的氣泡口感。</span><span class="en">Add carbon dioxide for a fine, refreshing sparkle.</span></p>
+            </li>
+            <li>
+              <b>04</b>
+              <h3><span class="zh">充填</span><span class="en">Can Filling &amp; Sealing</span></h3>
+              <p><span class="zh">將飲料定量充填至鋁罐，完成密封與品質檢查。</span><span class="en">Fill a measured amount into each aluminum can, then seal it and check the quality.</span></p>
+            </li>
+            <li>
+              <b>05</b>
+              <h3><span class="zh">分享</span><span class="en">Packaging &amp; Delivery</span></h3>
+              <p><span class="zh">完成產品包裝、分類及配送，將美味送到消費者手中。</span><span class="en">Pack, sort, and deliver the products so the flavor reaches customers.</span></p>
+            </li>
+          </ol>
         </div>
-        <div class="steps">
-          <article class="step"><b>1</b><div><h3><span class="zh">採集</span><span class="en">Gather</span></h3><p><span class="zh">為這一批選好薑、水果與植物原料。</span><span class="en">Choose the ginger, fruit, and botanicals for the batch.</span></p></div></article>
-          <article class="step"><b>2</b><div><h3><span class="zh">調配</span><span class="en">Blend</span></h3><p><span class="zh">把配方調到風味明亮、乾淨。</span><span class="en">Build the recipe until the flavor tastes bright and clear.</span></p></div></article>
-          <article class="step"><b>3</b><div><h3><span class="zh">起泡</span><span class="en">Sparkle</span></h3><p><span class="zh">打入碳酸，讓每一口都有均勻的氣泡。</span><span class="en">Carbonate for a crisp, even fizz in every sip.</span></p></div></article>
-          <article class="step"><b>4</b><div><h3><span class="zh">充填</span><span class="en">Fill</span></h3><p><span class="zh">封好每一罐，把氣泡留在裡面。</span><span class="en">Seal each can so the sparkle stays inside.</span></p></div></article>
-          <article class="step"><b>5</b><div><h3><span class="zh">分享</span><span class="en">Share</span></h3><p><span class="zh">包裝這一批，送它上路。</span><span class="en">Pack the batch and send it on its way.</span></p></div></article>
+        <p class="process-lead"><span class="zh">從新鮮原料的挑選，到最後完成包裝，每一個步驟都經過細心處理，讓每一罐 TzuSpark 都能呈現新鮮水果風味與清爽氣泡口感。</span><span class="en">From selecting fresh ingredients to the finished pack, every step is handled with care so each can of TzuSpark tastes of fresh fruit and a crisp sparkle.</span></p>
+        <div class="process-list">
+          <article class="process-card">
+            <img class="process-photo" src="images/process/01-selection.jpg" alt="新鮮檸檬、芒果、草莓、葡萄與生薑">
+            <b class="num">01</b>
+            <h3><span class="zh">採集</span><span class="en">Ingredient Selection</span></h3>
+            <div class="process-copy">
+              <p class="process-sub"><span class="zh">挑選新鮮優質原料</span><span class="en">Choose fresh, high-quality ingredients</span></p>
+              <p class="process-body"><span class="zh">製作飲料的第一步，是挑選適合的水果、植物及相關原料。我們依照不同口味的特色，選用相對應的水果，例如檸檬、芒果、草莓、葡萄及生薑等，確保原料具有良好的品質與風味。</span><span class="en">The first step is choosing the right fruit, plants, and related ingredients. For each flavor we use the matching fruit, such as lemon, mango, strawberry, grape, and ginger, so the ingredients have good quality and flavor.</span></p>
+              <h4><span class="zh">主要作業內容：</span><span class="en">Main work:</span></h4>
+              <ul>
+                <li><span class="zh">挑選適合各種口味的新鮮水果與植物原料。</span><span class="en">Choose fresh fruit and plant ingredients for each flavor.</span></li>
+                <li><span class="zh">檢查原料的新鮮程度、外觀及品質。</span><span class="en">Check freshness, appearance, and quality.</span></li>
+                <li><span class="zh">將不同口味的原料分類整理，避免混淆。</span><span class="en">Sort ingredients by flavor so they stay separate.</span></li>
+                <li><span class="zh">清潔並準備後續加工所需的原料。</span><span class="en">Clean and prepare the ingredients for the next step.</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="process-card">
+            <img class="process-photo" src="images/process/02-blending.jpg" alt="在不鏽鋼槽中調配水果風味">
+            <b class="num">02</b>
+            <h3><span class="zh">調配</span><span class="en">Flavor Blending</span></h3>
+            <div class="process-copy">
+              <p class="process-sub"><span class="zh">調整比例與水果風味</span><span class="en">Balance the proportions and the fruit flavor</span></p>
+              <p class="process-body"><span class="zh">將準備好的水果原料與飲料配方進行調配，依照不同口味調整原料比例，讓水果的香氣、甜度與酸度達到適當平衡，使每一種口味都能呈現自己的特色。</span><span class="en">The prepared fruit is blended with the drink recipe. The ratio is adjusted for each flavor so aroma, sweetness, and acidity sit in balance, and every flavor keeps its own character.</span></p>
+              <h4><span class="zh">主要作業內容：</span><span class="en">Main work:</span></h4>
+              <ul>
+                <li><span class="zh">依照不同產品口味準備相對應的配方。</span><span class="en">Prepare the recipe for each product flavor.</span></li>
+                <li><span class="zh">將水果風味原料與其他飲料基底混合。</span><span class="en">Mix the fruit flavor with the rest of the drink base.</span></li>
+                <li><span class="zh">調整甜度、酸度及整體風味比例。</span><span class="en">Adjust sweetness, acidity, and the overall balance.</span></li>
+                <li><span class="zh">確認混合後的飲料風味均勻、口感協調。</span><span class="en">Check that the blended drink tastes even and harmonious.</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="process-card">
+            <img class="process-photo" src="images/process/03-carbonation.jpg" alt="注入二氧化碳後升起的細緻氣泡">
+            <b class="num">03</b>
+            <h3><span class="zh">起泡</span><span class="en">Carbonation</span></h3>
+            <div class="process-copy">
+              <p class="process-sub"><span class="zh">注入二氧化碳，創造清爽氣泡</span><span class="en">Add carbon dioxide for a crisp sparkle</span></p>
+              <p class="process-body"><span class="zh">完成飲料調配後，進入氣泡製作階段。透過碳酸化程序，將二氧化碳溶入飲料中，形成細緻的氣泡，讓飲料喝起來更加清爽，提升整體飲用體驗。</span><span class="en">After blending, the drink is carbonated. Carbon dioxide is dissolved into the drink to form a fine sparkle, so it tastes crisper and more refreshing.</span></p>
+              <h4><span class="zh">主要作業內容：</span><span class="en">Main work:</span></h4>
+              <ul>
+                <li><span class="zh">將調配完成的飲料送入碳酸化設備。</span><span class="en">Send the blended drink into the carbonation equipment.</span></li>
+                <li><span class="zh">控制適當的碳酸化條件。</span><span class="en">Control the carbonation conditions.</span></li>
+                <li><span class="zh">讓二氧化碳均勻溶解於飲料中。</span><span class="en">Dissolve the carbon dioxide evenly through the drink.</span></li>
+                <li><span class="zh">檢查氣泡量及飲料的整體口感。</span><span class="en">Check the amount of sparkle and the overall taste.</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="process-card">
+            <img class="process-photo" src="images/process/04-filling.jpg" alt="鋁罐充填與封罐產線">
+            <b class="num">04</b>
+            <h3><span class="zh">充填</span><span class="en">Can Filling &amp; Sealing</span></h3>
+            <div class="process-copy">
+              <p class="process-sub"><span class="zh">將飲料充填至鋁罐並密封</span><span class="en">Fill the drink into aluminum cans and seal them</span></p>
+              <p class="process-body"><span class="zh">氣泡飲料完成後，便會進入罐裝程序。透過充填設備，將飲料定量注入鋁製飲料罐中，再進行封罐，減少外界空氣與污染物進入，幫助維持飲料的品質及氣泡。</span><span class="en">The sparkling drink then goes to canning. Filling equipment measures the drink into aluminum cans, then the cans are sealed so outside air and contaminants stay out, and the quality and sparkle hold.</span></p>
+              <h4><span class="zh">主要作業內容：</span><span class="en">Main work:</span></h4>
+              <ul>
+                <li><span class="zh">準備並檢查鋁製飲料罐。</span><span class="en">Prepare and inspect the aluminum cans.</span></li>
+                <li><span class="zh">使用充填設備將飲料注入罐中。</span><span class="en">Fill each can with the filling equipment.</span></li>
+                <li><span class="zh">控制每罐飲料的充填量。</span><span class="en">Control the fill volume of every can.</span></li>
+                <li><span class="zh">完成罐口密封，檢查封罐狀態。</span><span class="en">Seal the can and check the seal.</span></li>
+                <li><span class="zh">確認罐身外觀及包裝完整性。</span><span class="en">Check the can's appearance and that the pack is complete.</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="process-card">
+            <img class="process-photo" src="images/process/05-packing.jpg" alt="鋁罐裝箱準備配送">
+            <b class="num">05</b>
+            <h3><span class="zh">分享</span><span class="en">Packaging &amp; Delivery</span></h3>
+            <div class="process-copy">
+              <p class="process-sub"><span class="zh">完成包裝，將美味送到消費者手中</span><span class="en">Finish the pack and bring the drink to the customer</span></p>
+              <p class="process-body"><span class="zh">完成充填與封罐後，將產品進行外觀檢查、標示及包裝，依照不同口味整理分類，再進行裝箱與配送，讓消費者能夠方便地選擇喜歡的 TzuSpark 水果氣泡飲料。</span><span class="en">After filling and sealing, the products are inspected, labeled, and packed. They are sorted by flavor, boxed, and shipped so customers can easily choose the TzuSpark fruit sparkling drink they want.</span></p>
+              <h4><span class="zh">主要作業內容：</span><span class="en">Main work:</span></h4>
+              <ul>
+                <li><span class="zh">檢查罐身、標籤及包裝是否完整。</span><span class="en">Check that the can, label, and pack are complete.</span></li>
+                <li><span class="zh">依照不同水果口味進行分類。</span><span class="en">Sort the products by fruit flavor.</span></li>
+                <li><span class="zh">將產品整齊排列並裝箱。</span><span class="en">Line them up and box them.</span></li>
+                <li><span class="zh">完成出貨準備及物流配送。</span><span class="en">Prepare the shipment and the delivery.</span></li>
+                <li><span class="zh">將產品送往銷售通路，讓消費者享用。</span><span class="en">Send the products to sales channels for customers to enjoy.</span></li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="about" id="about">
-      <div class="wrap split">
-        <div>
-          <h2><span class="zh">關於我們</span><span class="en">About Us</span></h2>
-          <p><span class="zh">TzuSpark 從一個個人想法開始：一款有真正風味、沒有人工色素的氣泡汽水。這條產品線從那一點火花，長成二十款氣泡汽水，也長成一條可以幫夥伴做出自己罐子的小型生產路徑。</span><span class="en">TzuSpark started as a personal idea: a soda with a real snap of flavor and no artificial color. The line grew from that spark into twenty sparkling flavors, and into a small production path for partners who want a can of their own.</span></p>
-          <p><span class="zh">每一罐上的袋鼠只有一個原因：把快樂留在眼前。</span><span class="en">The kangaroo on every can is there for one reason. Keep the joy in view.</span></p>
-          <p class="quote"><span class="zh">清爽。酸甜。就是 TzuSpark。</span><span class="en">Crisp. Zesty. Unmistakably TzuSpark.</span></p>
+      <div class="wrap">
+        <h2><span class="zh">關於我們</span><span class="en">About Us</span></h2>
+        <div class="about-hero">
+          <div>
+            <p class="about-kicker"><span class="zh">認識 TzuSpark</span><span class="en">Meet TzuSpark</span></p>
+            <p class="about-spark"><span class="zh">每一口氣泡，都是生活中的小小驚喜。</span><span class="en">Every bubble is a little surprise in everyday life.</span></p>
+            <p class="about-lead"><span class="zh">TzuSpark 是一個以水果風味氣泡飲料為核心的品牌。我們相信，飲料不只是日常生活中的解渴選擇，更可以成為分享快樂、放鬆心情，以及享受生活的一種方式。因此，我們希望透過水果的自然風味與清爽的氣泡口感，為每一位消費者帶來簡單卻美好的飲用體驗。</span><span class="en">TzuSpark is a brand built around fruit-flavored sparkling drinks. We believe a drink is more than a way to quench thirst. It can be a way to share happiness, relax, and enjoy life. With the natural taste of fruit and a crisp sparkle, we want every sip to feel simple and lovely.</span></p>
+          </div>
+          <div class="mascot-stage" aria-hidden="true">
+            <div class="blob"></div>
+            <img class="big-roo" src="icons/logo-mark.png?v=2" alt="">
+          </div>
         </div>
-        <div class="mascot-stage" aria-hidden="true">
-          <div class="blob"></div>
-          <img class="big-roo" src="icons/logo-mark.png?v=2" alt="">
+        <div class="about-grid">
+          <article class="about-card">
+            <h3><span class="zh">品牌的起點</span><span class="en">Our Beginning</span></h3>
+            <p><span class="zh">TzuSpark 的誕生，來自一個簡單的想法：希望打造一款兼具水果風味、清爽口感與品牌特色的氣泡飲料。在琳瑯滿目的飲料市場中，我們希望創造一個與眾不同的品牌，讓消費者不只是記住飲料的味道，也能感受到品牌所傳遞的活力與熱情。</span><span class="en">TzuSpark began with a simple idea: a sparkling drink that brings fruit flavor, a refreshing taste, and a brand of its own together. In a crowded drinks market, we wanted a brand that stands apart, so people remember more than the taste. They also feel the energy and warmth behind it.</span></p>
+            <p><span class="zh">從品牌名稱、產品包裝到可愛的袋鼠吉祥物，每一個設計細節都代表著 TzuSpark 對生活的想像。我們希望讓品牌不只是產品的名稱，而是一個能夠陪伴消費者、分享生活樂趣的好朋友。</span><span class="en">From the brand name and the packaging to our cheerful kangaroo mascot, every detail shows how TzuSpark imagines everyday life. We want the brand to be more than a name on a product. We want it to feel like a good friend who stays with you and shares the fun of life.</span></p>
+          </article>
+          <article class="about-card">
+            <h3><span class="zh">我們的產品</span><span class="en">Our Products</span></h3>
+            <p><span class="zh">TzuSpark 致力於打造多樣化的水果氣泡飲料，讓不同喜好的消費者都能找到自己喜歡的風味。</span><span class="en">TzuSpark makes a range of fruit sparkling drinks, so people with different tastes can find a flavor they love.</span></p>
+            <ul class="about-flavors">
+              <li><span class="zh">薑汁汽水</span><span class="en">Ginger ale</span></li>
+              <li><span class="zh">蔓越莓薑汁汽水</span><span class="en">Cranberry ginger ale</span></li>
+              <li><span class="zh">萊姆</span><span class="en">Lime</span></li>
+              <li><span class="zh">黑櫻桃</span><span class="en">Black cherry</span></li>
+              <li><span class="zh">柳橙</span><span class="en">Orange</span></li>
+              <li><span class="zh">葡萄柚</span><span class="en">Grapefruit</span></li>
+              <li><span class="zh">檸檬</span><span class="en">Lemon</span></li>
+              <li><span class="zh">葡萄</span><span class="en">Grape</span></li>
+              <li><span class="zh">水蜜桃</span><span class="en">Peach</span></li>
+              <li><span class="zh">芒果</span><span class="en">Mango</span></li>
+              <li><span class="zh">鳳梨</span><span class="en">Pineapple</span></li>
+              <li><span class="zh">百香果</span><span class="en">Passion fruit</span></li>
+              <li><span class="zh">西瓜</span><span class="en">Watermelon</span></li>
+              <li><span class="zh">草莓</span><span class="en">Strawberry</span></li>
+              <li><span class="zh">藍莓</span><span class="en">Blueberry</span></li>
+              <li><span class="zh">青蘋果</span><span class="en">Green apple</span></li>
+            </ul>
+            <p><span class="zh">每一種口味都有專屬的顏色與視覺設計，搭配不同水果元素，讓消費者能夠透過包裝快速辨識產品特色。我們希望每一次選擇 TzuSpark，都能帶來不一樣的味覺體驗。</span><span class="en">Each flavor has its own color and look, paired with fruit details, so the pack itself tells you what is inside. Every time you choose TzuSpark, we hope the taste feels a little different.</span></p>
+          </article>
+          <article class="about-card">
+            <h3><span class="zh">我們的堅持</span><span class="en">What We Believe</span></h3>
+            <p><span class="zh">對 TzuSpark 而言，好的產品不只需要吸引人的外觀，更需要重視風味、品質與整體飲用體驗。</span><span class="en">For TzuSpark, a good product needs more than an eye-catching look. Flavor, quality, and the whole experience of drinking it matter just as much.</span></p>
+            <p><span class="zh">我們重視每一種口味的特色，希望讓水果香氣與氣泡口感達到良好的平衡。同時，也透過一致的品牌視覺、鮮明的產品配色及具有辨識度的吉祥物，建立專屬於 TzuSpark 的品牌形象。</span><span class="en">We care about what makes each flavor its own, and we want the fruit aroma and the sparkle to sit in balance. A consistent look, bright colors, and a mascot you can recognize all help build the TzuSpark identity.</span></p>
+            <p><span class="zh">我們希望消費者在看到產品時，能感受到活潑與愉快；在打開飲料時，能享受氣泡帶來的清爽；在品嚐的過程中，則能找到自己喜歡的水果風味。</span><span class="en">We hope that seeing a can feels lively and happy, opening it feels crisp and refreshing, and tasting it helps you find the fruit flavor you love.</span></p>
+          </article>
+          <article class="about-card">
+            <h3><span class="zh">品牌願景</span><span class="en">Our Vision</span></h3>
+            <p><span class="zh">未來，TzuSpark 希望持續發展更多元的水果氣泡飲料，探索不同的風味組合，並透過創新的產品設計與品牌經營，讓更多消費者認識我們。</span><span class="en">Looking ahead, TzuSpark wants to keep growing a wider range of fruit sparkling drinks, explore new flavor combinations, and let more people meet the brand through thoughtful products and how we run it.</span></p>
+            <p><span class="zh">我們期待 TzuSpark 不只是日常生活中的一罐飲料，更能成為朋友聚會、休閒時光及分享快樂時的好選擇。</span><span class="en">We hope a can of TzuSpark is more than an everyday drink. We hope it is a good choice when friends get together, when the day slows down, and when there is happiness to share.</span></p>
+            <p><span class="zh">無論是在忙碌的日常，還是悠閒的午後，我們都希望用一罐充滿氣泡與水果風味的飲料，為生活增添一點色彩。</span><span class="en">On a busy day or a quiet afternoon, we want one can of sparkle and fruit flavor to add a little color to life.</span></p>
+          </article>
+        </div>
+        <div class="about-close">
+          <p class="quote"><span class="zh">TzuSpark — 清爽、酸甜，讓每一刻都充滿快樂。</span><span class="en">TzuSpark — crisp and sweet-tart, so every moment feels full of joy.</span></p>
+          <p class="about-sparkline"><span class="zh">一點火花，滿滿的快樂。</span><span class="en">A Little Spark, A Lot of Happiness.</span></p>
         </div>
       </div>
     </section>
@@ -2097,9 +2503,9 @@
     const searchResults = document.getElementById("search-results");
     const entries = [
       ["首頁", "Home", "#home", "全天然氣泡汽水，二十種口味", "All-natural sparkling soda, twenty flavors"],
-      ["公司介紹", "Company", "#about", "TzuSpark 的故事", "The personal story behind TzuSpark"],
-      ["關於我們", "About Us", "#about", "TzuSpark 的故事", "The personal story behind TzuSpark"],
-      ["製造流程", "Manufacturing Process", "#process", "採集、調配、起泡、充填、分享", "Gather, blend, sparkle, fill, share"],
+      ["公司介紹", "Company", "#about", "認識 TzuSpark，水果風味與清爽氣泡", "Meet TzuSpark, fruit flavor and a crisp sparkle"],
+      ["關於我們", "About Us", "#about", "認識 TzuSpark，水果風味與清爽氣泡", "Meet TzuSpark, fruit flavor and a crisp sparkle"],
+      ["製造流程", "Manufacturing Process", "#process", "採集、調配、起泡、充填、分享", "Selection, blending, carbonation, filling, and delivery"],
       ["代工服務", "OEM Services", "#oem", "自有品牌、配方、小批量", "Private label, recipes, small runs"],
       ["產品", "Products", "#products", "二十款全天然氣泡汽水", "Twenty all-natural sparkling sodas"],
       ["產品介紹", "Our Products", "#products", "二十款全天然氣泡汽水", "Twenty all-natural sparkling sodas"],
