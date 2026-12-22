@@ -1,8 +1,8 @@
 drop policy if exists "super admin writes site content" on public.site_content;
 create policy "super admin writes site content" on public.site_content
   for all to authenticated
-  using ((select private.tz_role()) in ('admin', 'super_admin'))
-  with check ((select private.tz_role()) in ('admin', 'super_admin'));
+  using ((select private.tz_role()) = 'super_admin')
+  with check ((select private.tz_role()) = 'super_admin');
 
 drop policy if exists "super admin reads profiles" on public.profiles;
 create policy "super admin reads profiles" on public.profiles

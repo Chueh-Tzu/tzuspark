@@ -219,8 +219,8 @@ create policy "public reads site content" on public.site_content
 drop policy if exists "super admin writes site content" on public.site_content;
 create policy "super admin writes site content" on public.site_content
   for all to authenticated
-  using ((select private.tz_role()) in ('admin', 'super_admin'))
-  with check ((select private.tz_role()) in ('admin', 'super_admin'));
+  using ((select private.tz_role()) = 'super_admin')
+  with check ((select private.tz_role()) = 'super_admin');
 
 drop policy if exists "public reads published news" on public.news;
 create policy "public reads published news" on public.news

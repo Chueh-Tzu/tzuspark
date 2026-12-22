@@ -3119,6 +3119,26 @@
       const homeNext = document.querySelector(".home-next");
       if (homePrev) homePrev.setAttribute("aria-label", isEn ? "Previous photo" : "上一張");
       if (homeNext) homeNext.setAttribute("aria-label", isEn ? "Next photo" : "下一張");
+      const description = document.querySelector('meta[name="description"]');
+      if (description) description.content = isEn
+        ? "TzuSpark is a personally founded all-natural sparkling soda with twenty flavors and no artificial colors."
+        : "TzuSpark 是個人創立的全天然氣泡汽水，二十種口味，沒有人工色素。";
+      const searchFormEl = document.getElementById("search-form");
+      if (searchFormEl) searchFormEl.setAttribute("aria-label", isEn ? "Search" : "搜尋");
+      if (toggle) toggle.setAttribute("aria-label", isEn ? "Menu" : "選單");
+      if (nav) nav.setAttribute("aria-label", isEn ? "Primary" : "主選單");
+      const footerNav = document.querySelector(".footer-nav");
+      if (footerNav) footerNav.setAttribute("aria-label", isEn ? "Footer" : "頁尾選單");
+      const aboutLink = document.querySelector('.social a[href="#about"]');
+      const productLink = document.querySelector('.social a[href="#products"]');
+      if (aboutLink) aboutLink.setAttribute("aria-label", isEn ? "About TzuSpark" : "關於 TzuSpark");
+      if (productLink) productLink.setAttribute("aria-label", isEn ? "Our products" : "我們的產品");
+      const installHintEl = document.getElementById("install-hint");
+      if (installHintEl && !installHintEl.hidden) {
+        installHintEl.textContent = isEn
+          ? "Use the browser menu: Install or Add to Home Screen. Once installed, open it from the home screen and the address bar is gone."
+          : "用瀏覽器選單的「安裝」或「加入主畫面」。裝好後從主畫面開啟，就不會再看到網址列。";
+      }
       document.title = isEn ? "TzuSpark — All-natural sparkling soda" : "TzuSpark — 全天然氣泡汽水";
       syncTopics(isEn);
       document.dispatchEvent(new CustomEvent("tzuspark-locale"));
@@ -3146,6 +3166,9 @@
     }
     langToggle.addEventListener("click", () => {
       setLocale(document.documentElement.getAttribute("data-locale") === "en" ? "zh" : "en");
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === "tzuspark-locale" && event.newValue) setLocale(event.newValue);
     });
 
     function applyMenuCollapsed(collapsed) {
@@ -3333,6 +3356,14 @@
     window.addEventListener("hashchange", () => openPage(location.hash || "#home"));
     window.addEventListener("popstate", () => openPage(location.hash || "#home"));
     openPage(location.hash || "#home");
+    document.addEventListener("tzuspark-locale", () => {
+      const isEn = document.documentElement.getAttribute("data-locale") === "en";
+      const id = (location.hash || "#home").replace(/^#/, "") || "home";
+      const page = pages[id];
+      document.title = page
+        ? (isEn ? page[3] : page[2]) + " | TzuSpark"
+        : (isEn ? "TzuSpark — All-natural sparkling soda" : "TzuSpark — 全天然氣泡汽水");
+    });
 
     const sections = links.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
     function updateActive() {

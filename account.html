@@ -126,8 +126,8 @@
     .ship-card .csv-fields label { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink); font-weight: 700; }
     .ship-card .csv-fields input { width: 16px; height: 16px; padding: 0; border: 0; }
     .ship-actions .btn-line { border-radius: 999px; }
-    html[data-locale="en"] .zh { display: none; }
-    html[data-locale="zh"] .en { display: none; }
+    html[data-locale="en"] .zh { display: none !important; }
+    html[data-locale="zh"] .en { display: none !important; }
     .shop-empty { color: var(--muted); margin: 8px 0 0; }
     .shop-order { display: block; padding: 22px 22px 8px; margin: 14px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
     .track-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 6px 12px 22px; }
@@ -587,7 +587,7 @@
       </div>
 
       <div id="panel-super" hidden>
-        <form class="card" id="form-content" style="margin-top:14px">
+        <form class="card" id="form-content" hidden style="margin-top:14px">
           <h2><span class="zh">修改全站文字</span><span class="en">Edit site text</span></h2>
           <p class="hint"><span class="zh">用中文修改時會自動翻譯成英文。用英文修改時會自動翻譯成中文。</span><span class="en">Chinese edits are translated into English. English edits are translated into Chinese.</span></p>
           <div id="content-fields"></div>
@@ -609,11 +609,30 @@
       if (Number.isNaN(date.getTime())) return "—";
       return date.toLocaleString(isZh() ? "zh-TW" : "en-US");
     }
+    function paintAccountTitle() {
+      const office = document.getElementById("office");
+      const hero = document.getElementById("hero-title");
+      const signedIn = office && !office.hidden;
+      const zhNode = hero && hero.querySelector(".zh");
+      const enNode = hero && hero.querySelector(".en");
+      const zh = signedIn && zhNode ? zhNode.textContent : "後台登入";
+      const en = signedIn && enNode ? enNode.textContent : "Sign in";
+      document.title = (isZh() ? zh : en) + " | TzuSpark";
+    }
+    function paintEyeLabels() {
+      document.querySelectorAll("[data-eye]").forEach((button) => {
+        const input = document.getElementById(button.getAttribute("data-eye"));
+        const open = input && input.type === "text";
+        button.setAttribute("aria-label", open ? (isZh() ? "隱藏密碼" : "Hide password") : (isZh() ? "顯示密碼" : "Show password"));
+      });
+    }
     function setLocale(next) {
       const zh = next !== "en";
       document.documentElement.lang = zh ? "zh-Hant" : "en";
       document.documentElement.setAttribute("data-locale", zh ? "zh" : "en");
       localStorage.setItem("tzuspark-locale", zh ? "zh" : "en");
+      paintAccountTitle();
+      paintEyeLabels();
       document.dispatchEvent(new CustomEvent("tz-locale"));
     }
     setLocale(localStorage.getItem("tzuspark-locale") || "zh");
@@ -625,6 +644,16 @@
     document.getElementById("lang-toggle").addEventListener("click", () => {
       setLocale(isZh() ? "en" : "zh");
       paintLangToggle();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === "tzuspark-locale" && event.newValue) {
+        setLocale(event.newValue);
+        paintLangToggle();
+      }
+    });
+    document.addEventListener("tz-locale", () => {
+      paintAccountTitle();
+      paintEyeLabels();
     });
     function passwordProblem(value) {
       const password = String(value || "");
@@ -861,6 +890,32 @@
       function setHero(zh, en) {
         document.getElementById("hero-title").innerHTML = '<span class="zh">' + zh + '</span><span class="en">' + en + '</span>';
         document.getElementById("crumb-now").innerHTML = '<span class="zh">' + zh + '</span><span class="en">' + en + '</span>';
+        paintAccountTitle();
+      }
+      function paintOfficeLocale() {
+        if (!profile) {
+          paintAccountTitle();
+          return;
+        }
+        document.getElementById("role-badge").textContent = roleLabel(profile.role);
+        const waiting = profile.role === "pending" || profile.role === "rejected";
+        document.getElementById("pending-copy").textContent = profile.role === "rejected"
+          ? t("這個帳號已被拒絕，無法進入公告、審核或數據。", "This account was rejected and cannot open announcements, approval, or analytics.")
+          : t("帳號正在待審核。超級管理員核准後才能進入公告管理、登入總覽、後台變更和資料庫。", "Your account is pending. A super admin must approve it before you can open announcements, the login overview, office changes, or the database.");
+        document.getElementById("role-note").textContent = profile.role === "company"
+          ? t("這裡可以聯絡我們、索取並下載報價單。下單請按「前往產品訂購」。", "Contact us and download quotes here. Use Order products to buy.")
+          : (profile.role === "consumer"
+            ? t("這裡只顯示你訂購的商品和進度。下單請按「前往產品訂購」。", "This page shows only your orders and their progress. Use Order products to buy.")
+            : (profile.role === "admin"
+              ? t("左側可以管理公告、帳號、訂單、指標和資料庫。不能修改全站文字，不能審核管理員申請，也不能變更超級管理員的身分。", "You can manage news, accounts, orders, KPIs, and the database. You cannot edit site text, review administrator applications, or change a super admin.")
+              : (profile.role === "super_admin"
+                ? t("左側選擇要管理的項目。公司與一般消費者註冊後會直接進入各自的後台。", "Choose a section on the left. Company and customer accounts go straight to their own desk.")
+                : "")));
+        if (profile.role === "company") setHero("公司後台", "Company desk");
+        else if (profile.role === "consumer") setHero("我的訂單", "My orders");
+        else if (profile.role !== "admin" && profile.role !== "super_admin") setHero(waiting ? "待審核" : "後台", waiting ? "Pending" : "Back office");
+        else showSection(section);
+        paintAccountTitle();
       }
       function fieldLabel(zh, en) {
         const p = document.createElement("p");
@@ -1313,6 +1368,7 @@
         document.getElementById("news-admin").hidden = name !== "news";
         document.getElementById("panel-apps").hidden = name !== "apps";
         document.getElementById("panel-super").hidden = name !== "news" || !profile || (profile.role !== "admin" && profile.role !== "super_admin");
+        document.getElementById("form-content").hidden = name !== "news" || !profile || profile.role !== "super_admin";
         document.getElementById("panel-users").hidden = name !== "users";
         document.getElementById("panel-logins").hidden = name !== "logins";
         document.getElementById("panel-changes").hidden = name !== "changes";
@@ -1926,6 +1982,7 @@
           document.getElementById("panel-logins").hidden = true;
           document.getElementById("panel-changes").hidden = true;
           document.getElementById("panel-super").hidden = true;
+          document.getElementById("form-content").hidden = true;
           document.getElementById("panel-shop").hidden = true;
           document.getElementById("panel-apps").hidden = true;
           document.getElementById("news-admin").hidden = true;
@@ -1935,7 +1992,7 @@
           : (profile.role === "consumer"
             ? t("這裡只顯示你訂購的商品和進度。下單請按「前往產品訂購」。", "This page shows only your orders and their progress. Use Order products to buy.")
             : (profile.role === "admin"
-              ? t("左側可以管理公告、帳號、訂單、指標和資料庫。不能審核管理員申請，也不能變更超級管理員的身分。", "You can manage news, accounts, orders, KPIs, and the database. You cannot review administrator applications or change a super admin.")
+              ? t("左側可以管理公告、帳號、訂單、指標和資料庫。不能修改全站文字，不能審核管理員申請，也不能變更超級管理員的身分。", "You can manage news, accounts, orders, KPIs, and the database. You cannot edit site text, review administrator applications, or change a super admin.")
               : (profile.role === "super_admin"
                 ? t("左側選擇要管理的項目。公司與一般消費者註冊後會直接進入各自的後台。", "Choose a section on the left. Company and customer accounts go straight to their own desk.")
                 : "")));
@@ -1966,10 +2023,10 @@
         setOfficeLoading(false);
         const retryRow = document.getElementById("office-retry-row");
         if (retryRow) retryRow.hidden = true;
-        if (profile.role === "super_admin" || profile.role === "admin") {
+        const fields = document.getElementById("content-fields");
+        fields.replaceChildren();
+        if (profile.role === "super_admin") {
           const content = await client.from("site_content").select("key,value_zh,value_en").order("key");
-          const fields = document.getElementById("content-fields");
-          fields.replaceChildren();
           (content.data || []).forEach((row) => {
             const block = document.createElement("div");
             block.className = "item";
@@ -1987,6 +2044,8 @@
             block.append(title, fieldLabel("中文", "Chinese"), zh, fieldLabel("英文", "English"), en);
             fields.append(block);
           });
+        }
+        if (profile.role === "super_admin" || profile.role === "admin") {
           const inbox = await client.from("messages").select("id,kind,topic,body,reply,created_at").order("created_at", { ascending: false });
           renderMessages(document.getElementById("inbox"), inbox.data || [], true);
         }
@@ -2061,6 +2120,10 @@
       });
       document.getElementById("form-content").addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (!profile || profile.role !== "super_admin") {
+          showAlert(officeAlert, t("只有超級管理員可以修改全站文字。", "Only a super admin can edit site text."), false);
+          return;
+        }
         const data = new FormData(event.currentTarget);
         const keys = new Set([...data.keys()].map((key) => key.split(":")[0]));
         let failed = "";
@@ -2114,7 +2177,10 @@
         }, 0);
       });
       document.getElementById("office-retry").addEventListener("click", () => loadOffice());
-      document.addEventListener("tz-locale", () => { if (profile) loadOffice(); });
+      document.addEventListener("tz-locale", () => {
+        paintOfficeLocale();
+        if (profile) loadOffice();
+      });
       if (location.hash.indexOf("type=recovery") !== -1) showView("reset");
       loadOffice();
     }
