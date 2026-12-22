@@ -4,13 +4,15 @@ window.TZUSPARK_SUPABASE = {
 };
 
 window.tzCreateClient = function () {
+  if (window.tzSupabaseClient) return window.tzSupabaseClient;
   const cfg = window.TZUSPARK_SUPABASE || {};
   if (!cfg.url || !cfg.anonKey || !window.supabase) return null;
-  return window.supabase.createClient(cfg.url, cfg.anonKey, {
+  window.tzSupabaseClient = window.supabase.createClient(cfg.url, cfg.anonKey, {
     auth: {
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true
     }
   });
+  return window.tzSupabaseClient;
 };

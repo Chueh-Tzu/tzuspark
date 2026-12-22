@@ -33,6 +33,7 @@
     .eye { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); width: 34px; height: 34px; border: 0; background: transparent; color: var(--wine); cursor: pointer; }
     .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
     .back-row { display: flex; justify-content: center; margin: 12px 0 0; }
+    .lang-row { display: flex; justify-content: flex-end; margin: 12px 0 0; }
     .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 112px; border-radius: 999px; padding: 10px 18px; border: 1px solid transparent; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; background: #fff; color: var(--wine); }
     .btn-fill { background: var(--plum); color: #fff; }
     .btn-line { border-color: var(--wine); }
@@ -121,6 +122,9 @@
     .ship-card label { display: grid; gap: 6px; margin-top: 14px; color: var(--wine); font-weight: 700; }
     .ship-card input { border: 1px solid #e4e0ea; border-radius: 10px; padding: 10px 12px; font: inherit; color: #2c241c; }
     .ship-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .csv-fields { display: grid; gap: 8px; margin-top: 12px; }
+    .ship-card .csv-fields label { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink); font-weight: 700; }
+    .ship-card .csv-fields input { width: 16px; height: 16px; padding: 0; border: 0; }
     .ship-actions .btn-line { border-radius: 999px; }
     html[data-locale="en"] .zh { display: none; }
     html[data-locale="zh"] .en { display: none; }
@@ -172,7 +176,7 @@
         <a class="btn" id="view-home" href="index.html"><span class="zh">瀏覽首頁</span><span class="en">View homepage</span></a>
         <button type="button" class="btn btn-fill" id="sign-out"><span class="zh">登出</span><span class="en">Sign out</span></button>
       </div>
-      <p class="back-row"><button type="button" class="btn btn-line" id="lang-toggle">English</button></p>
+      <p class="lang-row"><button type="button" class="btn btn-line" id="lang-toggle">EN</button></p>
     </div>
   </header>
   <main>
@@ -289,6 +293,8 @@
         </nav>
       </aside>
       <div class="office-main">
+      <p class="hint" id="office-loading" hidden><span class="zh">正在載入後台…</span><span class="en">Loading the back office…</span></p>
+      <p id="office-retry-row" hidden><button type="button" class="btn btn-line" id="office-retry"><span class="zh">重新載入</span><span class="en">Reload</span></button></p>
       <p class="role" id="role-badge"></p>
       <p class="hint" id="role-note"></p>
       <div id="office-alert" class="alert" hidden></div>
@@ -398,22 +404,21 @@
             <label><span class="zh">搜尋</span><span class="en">Search</span><input id="stock-search" type="search"></label>
             <label><span class="zh">排序</span><span class="en">Sort</span>
               <select id="stock-sort">
-                <option value="name">名稱 / Name</option>
-                <option value="price">價格 / Price</option>
-                <option value="stock">可售 / Available</option>
-                <option value="sold">已購買 / Purchased</option>
+                <option value="name">名稱</option>
+                <option value="price">價格</option>
+                <option value="stock">可售</option>
+                <option value="sold">已購買</option>
               </select>
             </label>
             <label><span class="zh">狀態</span><span class="en">Status</span>
               <select id="stock-status">
-                <option value="">全部 / All</option>
-                <option value="active">上架 / Listed</option>
-                <option value="hidden">下架 / Hidden</option>
+                <option value="">全部</option>
+                <option value="active">上架</option>
+                <option value="hidden">下架</option>
               </select>
             </label>
             <button type="button" class="btn btn-line" id="stock-csv"><span class="zh">匯出 CSV</span><span class="en">Export CSV</span></button>
           </div>
-          <p class="hint" id="stock-columns"></p>
           <table>
             <thead>
               <tr>
@@ -592,7 +597,7 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
-  <script src="./shop.js?v=9"></script>
+  <script src="./shop.js?v=10"></script>
   <script>
     function isZh() { return document.documentElement.getAttribute("data-locale") !== "en"; }
     function t(zh, en) { return isZh() ? zh : en; }
@@ -611,7 +616,7 @@
     setLocale(localStorage.getItem("tzuspark-locale") || "zh");
     function paintLangToggle() {
       const button = document.getElementById("lang-toggle");
-      if (button) button.textContent = isZh() ? "English" : "中文";
+      if (button) button.textContent = isZh() ? "EN" : "中文";
     }
     paintLangToggle();
     document.getElementById("lang-toggle").addEventListener("click", () => {
@@ -624,6 +629,17 @@
         return t("密碼至少 8 碼，並同時包含英文字母和數字。", "Use at least 8 characters, with both a letter and a number.");
       }
       return "";
+    }
+    function authMessage(error) {
+      const message = String((error && error.message) || "");
+      if (/invalid login credentials/i.test(message)) return t("電子郵件或密碼不正確。", "Invalid login credentials");
+      if (/email not confirmed/i.test(message)) return t("請先到信箱完成驗證，再登入。", "Confirm your email before signing in.");
+      if (/already|registered|exists/i.test(message)) return t("這個電子郵件已經註冊過。", "This email is already registered.");
+      if (/password should be at least|password.*least/i.test(message)) return t("密碼至少 8 碼，並同時包含英文字母和數字。", "Use at least 8 characters, with both a letter and a number.");
+      if (/rate limit|too many/i.test(message)) return t("嘗試次數太多，請稍後再試。", "Too many attempts. Try again later.");
+      if (/user not found/i.test(message)) return t("找不到這個帳號。", "This account was not found.");
+      if (/network|fetch/i.test(message)) return t("連線失敗，請再試一次。", "The connection failed. Try again.");
+      return t("無法完成，請再試一次。", message || "Could not complete this request. Try again.");
     }
     function syncKindOptions() {
       const select = document.getElementById("kind-select");
@@ -743,7 +759,7 @@
         const { error } = await client.auth.signInWithPassword({ email: String(data.get("email")), password: String(data.get("password")) });
         if (error) {
           pendingEntry = null;
-          showAlert(authAlert, error.message, false);
+          showAlert(authAlert, authMessage(error), false);
         }
       });
       document.getElementById("form-up").addEventListener("submit", async (event) => {
@@ -768,8 +784,7 @@
           }
         });
         if (error) {
-          const duplicate = /already|registered|exists/i.test(error.message || "");
-          showAlert(registerAlert, duplicate ? t("這個電子郵件已經註冊過。", "This email is already registered.") : error.message, false);
+          showAlert(registerAlert, authMessage(error), false);
         }
         else if (created.user && Array.isArray(created.user.identities) && created.user.identities.length === 0) {
           showAlert(registerAlert, t("這個電子郵件已經註冊過。", "This email is already registered."), false);
@@ -782,7 +797,7 @@
         const data = new FormData(event.currentTarget);
         const forgotAlert = document.getElementById("forgot-alert");
         const { error } = await client.auth.resetPasswordForEmail(String(data.get("email")), { redirectTo: "https://tzuspark.vercel.app/account.html" });
-        showAlert(forgotAlert, error ? error.message : t("申請已送出，請至該信箱確認。", "Your request has been sent. Please check that inbox."), !error);
+        showAlert(forgotAlert, error ? authMessage(error) : t("申請已送出，請至該信箱確認。", "Your request has been sent. Please check that inbox."), !error);
       });
       document.getElementById("form-reset").addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -797,7 +812,7 @@
           return;
         }
         const { error } = await client.auth.updateUser({ password: String(data.get("password")) });
-        showAlert(authAlert, error ? error.message : t("密碼已更新，請登入。", "Password updated. Please sign in."), !error);
+        showAlert(authAlert, error ? authMessage(error) : t("密碼已更新，請登入。", "Password updated. Please sign in."), !error);
         if (!error) showView("login");
       });
       document.getElementById("sign-out").addEventListener("click", () => client.auth.signOut());
@@ -971,10 +986,13 @@
         });
         const sessions = Object.values(stay);
         const average = sessions.length ? Math.round(sessions.reduce((sum, value) => sum + value, 0) / sessions.length) : 0;
+        const stayMinutes = Math.floor(average / 60);
+        const staySeconds = average % 60;
+        const stayLabel = t(stayMinutes + " 分 " + staySeconds + " 秒", stayMinutes + " min " + staySeconds + " sec");
         const cards = [
           [t("瀏覽人數", "Visitors"), visitors.size, t("不同的訪客", "Distinct people")],
           [t("瀏覽次數", "Page views"), views, t("頁面被打開的次數", "Times a page was opened")],
-          [t("平均停留", "Time on site"), average + t(" 秒", " sec"), t("每人每次造訪大約停留", "Typical stay per visit")]
+          [t("平均停留", "Time on site"), stayLabel, t("每人每次造訪大約停留", "Typical stay per visit")]
         ];
         stats.replaceChildren();
         cards.forEach(([label, value, hint]) => {
@@ -1357,14 +1375,13 @@
           if (person.id !== profile.id && !lockedSuper) {
             if (person.role !== "company") buttons.push(["company", "設為公司", "Set as company", false]);
             if (person.role !== "consumer") buttons.push(["consumer", "設為一般消費者", "Set as customer", false]);
-            if (person.role !== "visitor") buttons.push(["visitor", "設為一般訪客", "Set as visitor", false]);
-            if (profile.role === "super_admin" && person.role !== "super_admin") buttons.push(["super_admin", "設為超級管理員", "Make super admin", false]);
             if (person.role !== "rejected") buttons.push(["rejected", "拒絕", "Reject", false]);
           }
           buttons.forEach(([role, zh, en, filled]) => {
             const button = actionButton(role, zh, en, filled);
             if (person.id === profile.id && role === person.role) button.disabled = true;
             button.addEventListener("click", async () => {
+              if (role === "super_admin" || role === "visitor") return;
               const { error: updateError } = await client.from("profiles").update({ role }).eq("id", person.id);
               if (updateError) { showAlert(officeAlert, updateError.message, false); return; }
               const before = rolePair(person.role);
@@ -1787,14 +1804,61 @@
         if (role === "pending") return t("註冊已建立，但身分還沒寫成公司或一般消費者。請先在 Supabase 的 SQL Editor 執行 schema-accounts.sql，再重新註冊。", "The account exists, but it is not a company or customer yet. Run schema-accounts.sql in the Supabase SQL editor, then register again.");
         return t("請用公司或一般消費者身分登入。既有帳號可由管理員改成這兩個身分。", "Sign in as a company or a customer. An admin can change an existing account to one of those identities.");
       }
+      let officeTicket = 0;
+      function setOfficeLoading(on) {
+        const loading = document.getElementById("office-loading");
+        const retry = document.getElementById("office-retry-row");
+        if (loading) loading.hidden = !on;
+        if (retry && on) retry.hidden = true;
+      }
+      function officeFailed(message) {
+        setOfficeLoading(false);
+        setHero("後台", "Back office");
+        showAlert(officeAlert, message, false);
+        const retry = document.getElementById("office-retry-row");
+        if (retry) retry.hidden = false;
+      }
+      function waitFor(promise, ms) {
+        return new Promise((resolve, reject) => {
+          const timer = window.setTimeout(() => reject(new Error("timeout")), ms);
+          promise.then((value) => { window.clearTimeout(timer); resolve(value); }, (error) => { window.clearTimeout(timer); reject(error); });
+        });
+      }
       async function loadOffice() {
-        const session = (await client.auth.getSession()).data.session;
+        const ticket = ++officeTicket;
+        let session = null;
+        try {
+          session = (await waitFor(client.auth.getSession(), 12000)).data.session;
+        } catch (error) {
+          if (ticket !== officeTicket) return;
+          document.getElementById("gate").hidden = true;
+          document.getElementById("office").hidden = false;
+          document.getElementById("hero-tools").hidden = false;
+          officeFailed(t("後台載入逾時，請再試一次。", "The back office timed out. Try again."));
+          return;
+        }
+        if (ticket !== officeTicket) return;
         document.getElementById("gate").hidden = Boolean(session);
         document.getElementById("office").hidden = !session;
         document.getElementById("hero-tools").hidden = !session;
-        if (!session) { setHero("登入", "Sign in"); return; }
-        const { data, error } = await client.from("profiles").select("id,email,display_name,role").eq("id", session.user.id).single();
-        if (error || !data) { showAlert(officeAlert, error ? error.message : t("帳號資料還沒準備好。", "Your profile is not ready yet."), false); return; }
+        if (!session) { setOfficeLoading(false); setHero("登入", "Sign in"); return; }
+        if (!profile) setOfficeLoading(true);
+        let data = null;
+        let error = null;
+        try {
+          const result = await waitFor(client.from("profiles").select("id,email,display_name,role").eq("id", session.user.id).single(), 12000);
+          data = result.data;
+          error = result.error;
+        } catch (caught) {
+          error = caught;
+        }
+        if (ticket !== officeTicket) return;
+        if (error || !data) {
+          officeFailed(error && error.message === "timeout"
+            ? t("後台載入逾時，請再試一次。", "The back office timed out. Try again.")
+            : (error && error.message ? error.message : t("帳號資料還沒準備好。", "Your profile is not ready yet.")));
+          return;
+        }
         profile = data;
         const wanted = pendingEntry;
         pendingEntry = null;
@@ -1802,6 +1866,7 @@
         const member = profile.role === "company" || profile.role === "consumer";
         if (wanted && member && profile.role !== wanted) {
           profile = null;
+          setOfficeLoading(false);
           await client.auth.signOut();
           showAlert(authAlert, wanted === "company"
             ? t("這個帳號是一般消費者。請改選「一般消費者」再登入。", "This account is a customer. Choose Customer, then sign in.")
@@ -1811,6 +1876,7 @@
         const waitingRole = data.role === "pending" || data.role === "rejected";
         if (!staff && !member && !waitingRole) {
           profile = null;
+          setOfficeLoading(false);
           await client.auth.signOut();
           showAlert(authAlert, profileRoleBlocked(data.role), false);
           return;
@@ -1876,6 +1942,9 @@
           const mine = await client.from("messages").select("kind,topic,body,reply,created_at").eq("user_id", profile.id).order("created_at", { ascending: false });
           renderMessages(document.getElementById("my-messages"), mine.data || [], false);
         }
+        setOfficeLoading(false);
+        const retryRow = document.getElementById("office-retry-row");
+        if (retryRow) retryRow.hidden = true;
         if (profile.role === "super_admin" || profile.role === "admin") {
           const content = await client.from("site_content").select("key,value_zh,value_en").order("key");
           const fields = document.getElementById("content-fields");
@@ -2015,11 +2084,15 @@
         }
         showAlert(officeAlert, failed || (logError ? logError.message : t("全站文字已同步。", "Site text synced.")), !failed && !logError);
       });
-      client.auth.onAuthStateChange(async (event, session) => {
+      client.auth.onAuthStateChange((event, session) => {
         if (event === "PASSWORD_RECOVERY") showView("reset");
-        if (event === "SIGNED_IN" && session) await recordLogin(session);
-        loadOffice();
+        if (event === "TOKEN_REFRESHED") return;
+        window.setTimeout(() => {
+          if (event === "SIGNED_IN" && session) recordLogin(session);
+          loadOffice();
+        }, 0);
       });
+      document.getElementById("office-retry").addEventListener("click", () => loadOffice());
       document.addEventListener("tz-locale", () => { if (profile) loadOffice(); });
       if (location.hash.indexOf("type=recovery") !== -1) showView("reset");
       loadOffice();

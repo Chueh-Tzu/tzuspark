@@ -1156,54 +1156,29 @@
     root.querySelectorAll("[data-shop-tab]").forEach((button) => {
       button.addEventListener("click", () => showShopTab(button.getAttribute("data-shop-tab")));
     });
-    const hiddenColumns = new Set();
-    function paintColumns() {
-      const box = root.querySelector("#stock-columns");
-      if (!box || box.dataset.ready) return;
-      box.dataset.ready = "1";
-      [["0", "項目", "Item"], ["1", "價格", "Price"], ["2", "庫存", "Inventory"], ["3", "已購買", "Purchased"], ["4", "可售", "Available"], ["5", "狀態", "Status"]].forEach(([index, cn, en]) => {
-        const label = document.createElement("label");
-        const input = document.createElement("input");
-        input.type = "checkbox";
-        input.checked = true;
-        input.addEventListener("change", () => {
-          if (input.checked) hiddenColumns.delete(index);
-          else hiddenColumns.add(index);
-          render();
+    function paintStockTools() {
+      const sort = root.querySelector("#stock-sort");
+      const status = root.querySelector("#stock-status");
+      if (sort) {
+        const current = sort.value || "name";
+        [["name", "名稱", "Name"], ["price", "價格", "Price"], ["stock", "可售", "Available"], ["sold", "已購買", "Purchased"]].forEach(([value, cn, en], index) => {
+          if (sort.options[index]) sort.options[index].textContent = t(cn, en);
         });
-        label.append(input, document.createTextNode(" " + t(cn, en)));
-        box.append(label);
-      });
+        sort.value = current;
+      }
+      if (status) {
+        const current = status.value;
+        [["", "全部", "All"], ["active", "上架", "Listed"], ["hidden", "下架", "Hidden"]].forEach(([value, cn, en], index) => {
+          if (status.options[index]) status.options[index].textContent = t(cn, en);
+        });
+        status.value = current;
+      }
     }
-    function applyColumns() {
-      root.querySelectorAll("[data-shop-pane='stock'] th, [data-shop-pane='stock'] td").forEach((cell) => {
-        const index = String(cell.cellIndex);
-        cell.hidden = hiddenColumns.has(index);
-      });
-    }
-    ["stock-search", "stock-sort", "stock-status"].forEach((id) => {
-      const field = root.querySelector("#" + id);
-      if (field) field.addEventListener("input", render);
-      if (field) field.addEventListener("change", render);
-    });
-    const stockCsv = root.querySelector("#stock-csv");
-    if (stockCsv) stockCsv.addEventListener("click", () => {
-      const rows = [["SKU", "Name", "Price", "Stock", "Sold", "Status"]].concat(state().products.map((item) => [item.sku, item.nameZh, item.price, item.stock, item.sold, item.status]));
-      downloadCsv("tzuspark-inventory.csv", rows);
-    });
-    const orderCsv = root.querySelector("#order-csv");
-    if (orderCsv) orderCsv.addEventListener("click", () => {
-      const rows = [["Order", "Buyer", "Status", "Amount", "Placed"]].concat(state().orders.map((order) => [order.id, order.buyerName || order.buyerEmail || "", order.status, orderTotal(order), order.createdAt || ""]));
-      downloadCsv("tzuspark-orders.csv", rows);
-    });
-    function render() {
-      paintColumns();
-      const data = state();
-      body.replaceChildren();
+    function visibleProducts() {
       const query = ((root.querySelector("#stock-search") || {}).value || "").trim().toLowerCase();
       const sortKey = ((root.querySelector("#stock-sort") || {}).value || "name");
       const statusKey = ((root.querySelector("#stock-status") || {}).value || "");
-      const visible = data.products.filter((item) => {
+      return state().products.filter((item) => {
         const hay = ((item.nameZh || "") + " " + (item.nameEn || "") + " " + (item.sku || "")).toLowerCase();
         return (!query || hay.indexOf(query) >= 0) && (!statusKey || item.status === statusKey);
       }).sort((a, b) => {
@@ -1212,7 +1187,73 @@
         if (sortKey === "sold") return Number(b.sold) - Number(a.sold);
         return nameOf(a).localeCompare(nameOf(b), zh() ? "zh-Hant" : "en");
       });
-      visible.forEach((item) => {
+    }
+    function openCsvDialog() {
+      const fields = [
+        ["name", "項目", "Item", (item) => nameOf(item)],
+        ["price", "價格", "Price", (item) => item.price],
+        ["stock", "庫存", "Inventory", (item) => item.stock + item.sold],
+        ["sold", "已購買", "Purchased", (item) => item.sold],
+        ["available", "可售", "Available", (item) => item.stock],
+        ["status", "狀態", "Status", (item) => statusLabel(item.status)]
+      ];
+      const overlay = el("div", "ship-dialog");
+      const card = el("div", "ship-card");
+      card.append(el("h3", "", t("選擇要下載的欄位", "Choose columns to download")));
+      card.append(el("p", "", t("勾選後再下載 CSV。", "Check the columns, then download the CSV.")));
+      const box = el("div", "csv-fields");
+      fields.forEach(([key, cn, en]) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.checked = true;
+        input.dataset.field = key;
+        label.append(input, document.createTextNode(t(cn, en)));
+        box.append(label);
+      });
+      const note = el("p", "hint", "");
+      const actions = el("div", "ship-actions");
+      const confirm = el("button", "btn btn-fill", t("下載", "Download"));
+      confirm.type = "button";
+      const cancel = el("button", "btn btn-line", t("取消", "Cancel"));
+      cancel.type = "button";
+      cancel.addEventListener("click", () => overlay.remove());
+      confirm.addEventListener("click", () => {
+        const picked = fields.filter(([key]) => {
+          const input = box.querySelector('[data-field="' + key + '"]');
+          return input && input.checked;
+        });
+        if (!picked.length) {
+          note.textContent = t("請至少勾選一個欄位。", "Select at least one column.");
+          return;
+        }
+        const rows = [picked.map((field) => t(field[1], field[2]))].concat(visibleProducts().map((item) => picked.map((field) => field[3](item))));
+        downloadCsv("tzuspark-inventory.csv", rows);
+        overlay.remove();
+      });
+      actions.append(confirm, cancel);
+      card.append(box, note, actions);
+      overlay.append(card);
+      overlay.addEventListener("click", (event) => { if (event.target === overlay) overlay.remove(); });
+      document.body.append(overlay);
+    }
+    ["stock-search", "stock-sort", "stock-status"].forEach((id) => {
+      const field = root.querySelector("#" + id);
+      if (field) field.addEventListener("input", render);
+      if (field) field.addEventListener("change", render);
+    });
+    const stockCsv = root.querySelector("#stock-csv");
+    if (stockCsv) stockCsv.addEventListener("click", openCsvDialog);
+    const orderCsv = root.querySelector("#order-csv");
+    if (orderCsv) orderCsv.addEventListener("click", () => {
+      const rows = [["Order", "Buyer", "Status", "Amount", "Placed"]].concat(state().orders.map((order) => [order.id, order.buyerName || order.buyerEmail || "", order.status, orderTotal(order), order.createdAt || ""]));
+      downloadCsv("tzuspark-orders.csv", rows);
+    });
+    function render() {
+      paintStockTools();
+      const data = state();
+      body.replaceChildren();
+      visibleProducts().forEach((item) => {
         const row = document.createElement("tr");
         [nameOf(item), money(item.price), String(item.stock + item.sold), String(item.sold), String(item.stock), statusLabel(item.status)].forEach((value) => {
           row.append(el("td", "", value));
@@ -1258,7 +1299,6 @@
         row.append(actions);
         body.append(row);
       });
-      applyColumns();
       orders.replaceChildren();
       if (deskNote) orders.append(el("p", "desk-note", deskNote));
       if (!data.orders.length) {
