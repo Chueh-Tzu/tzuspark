@@ -57,6 +57,13 @@
     .stat, .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
     .stat { border-top: 4px solid var(--wine); }
     .stat b { display: block; margin-top: 8px; color: var(--wine); font-size: 34px; line-height: 1; }
+    .stat small { display: block; margin-top: 8px; color: var(--muted); font-weight: 500; line-height: 1.45; }
+    .kpi-range { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 0 0 14px; }
+    .kpi-range label { display: grid; gap: 4px; font-weight: 700; }
+    .kpi-range input { min-height: 42px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; font: inherit; }
+    .kpi-alerts { display: grid; gap: 10px; margin-top: 14px; }
+    .kpi-alert { margin: 0; padding: 12px 14px; border-radius: 14px; background: #fff4e8; color: #6a3b12; font-weight: 700; }
+    .kpi-alert.is-clear { background: #e7f6df; color: #1f6b32; }
     .stat span, .muted { color: var(--muted); }
     .charts { grid-template-columns: 1.3fr .9fr; }
     .panel h2 { font-size: 26px; }
@@ -165,6 +172,7 @@
         <a class="btn" id="view-home" href="index.html"><span class="zh">瀏覽首頁</span><span class="en">View homepage</span></a>
         <button type="button" class="btn btn-fill" id="sign-out"><span class="zh">登出</span><span class="en">Sign out</span></button>
       </div>
+      <p class="back-row"><button type="button" class="btn btn-line" id="lang-toggle">English</button></p>
     </div>
   </header>
   <main>
@@ -195,14 +203,15 @@
             <input id="reg-name" name="name" required>
             <label for="reg-email"><span class="zh">電子郵件</span><span class="en">Email</span></label>
             <input id="reg-email" name="email" type="email" autocomplete="email" required>
-            <label for="reg-password"><span class="zh">密碼（至少 6 碼）</span><span class="en">Password (min 6)</span></label>
+            <label for="reg-password"><span class="zh">密碼</span><span class="en">Password</span></label>
+            <p class="hint" id="password-rules"><span class="zh">密碼至少 8 碼，並同時包含英文字母和數字。</span><span class="en">Use at least 8 characters, with both a letter and a number.</span></p>
             <div class="password-field">
-              <input id="reg-password" name="password" type="password" minlength="6" autocomplete="new-password" required>
+              <input id="reg-password" name="password" type="password" minlength="8" autocomplete="new-password" required>
               <button class="eye" type="button" data-eye="reg-password" aria-label="顯示密碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
             </div>
             <label for="reg-password2"><span class="zh">確認密碼</span><span class="en">Confirm password</span></label>
             <div class="password-field">
-              <input id="reg-password2" name="password2" type="password" minlength="6" required>
+              <input id="reg-password2" name="password2" type="password" minlength="8" required>
               <button class="eye" type="button" data-eye="reg-password2" aria-label="顯示密碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
             </div>
           </form>
@@ -220,9 +229,16 @@
           <h2><span class="zh">設定新密碼</span><span class="en">Set a new password</span></h2>
           <form id="form-reset">
             <label for="reset-password"><span class="zh">新密碼</span><span class="en">New password</span></label>
-            <input id="reset-password" name="password" type="password" minlength="6" required>
+            <p class="hint"><span class="zh">密碼至少 8 碼，並同時包含英文字母和數字。</span><span class="en">Use at least 8 characters, with both a letter and a number.</span></p>
+            <div class="password-field">
+              <input id="reset-password" name="password" type="password" minlength="8" required>
+              <button class="eye" type="button" data-eye="reset-password" aria-label="顯示密碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+            </div>
             <label for="reset-password2"><span class="zh">確認新密碼</span><span class="en">Confirm new password</span></label>
-            <input id="reset-password2" name="password2" type="password" minlength="6" required>
+            <div class="password-field">
+              <input id="reset-password2" name="password2" type="password" minlength="8" required>
+              <button class="eye" type="button" data-eye="reset-password2" aria-label="顯示密碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+            </div>
             <p class="submit-row"><button class="btn btn-gold" type="submit"><span class="zh">更新密碼</span><span class="en">Update password</span></button></p>
           </form>
         </div>
@@ -242,6 +258,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h11l3 3v11H5z"/><path d="M8 12h8M8 16h6"/></svg>
             <span><span class="zh">公告管理</span><span class="en">Announcements</span></span>
           </button>
+          <button type="button" class="side-link" data-section="apps" id="side-apps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M3.5 19c.6-2.4 2.4-3.5 4.5-3.5s3.9 1.1 4.5 3.5"/><path d="M16 8v6M13 11h6"/></svg>
+            <span><span class="zh">管理員申請</span><span class="en">Admin applications</span></span>
+          </button>
           <button type="button" class="side-link" data-section="users" id="side-users">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/><path d="M3.5 19c.6-2.4 2.4-3.5 4.5-3.5s3.9 1.1 4.5 3.5M14 15.6c1.4-.4 2.8-.2 4 .8.8.7 1.3 1.6 1.5 2.6"/></svg>
             <span><span class="zh">管理員審核</span><span class="en">Admin approval</span></span>
@@ -258,6 +278,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
             <span><span class="zh">產品訂購區</span><span class="en">Product orders</span></span>
           </button>
+          <button type="button" class="side-link" data-section="kpi" id="side-kpi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+            <span><span class="zh">經營指標</span><span class="en">KPIs</span></span>
+          </button>
           <button type="button" class="side-link" data-section="data">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
             <span><span class="zh">資料庫</span><span class="en">Database</span></span>
@@ -269,7 +293,28 @@
       <p class="hint" id="role-note"></p>
       <div id="office-alert" class="alert" hidden></div>
 
+      <div id="panel-kpi" hidden>
+        <p class="hint" id="kpi-source"></p>
+        <div class="kpi-range">
+          <label><span class="zh">開始日期</span><span class="en">Start date</span><input type="date" id="kpi-start"></label>
+          <label><span class="zh">結束日期</span><span class="en">End date</span><input type="date" id="kpi-end"></label>
+          <button type="button" class="btn btn-fill" id="kpi-refresh"><span class="zh">重新整理</span><span class="en">Refresh</span></button>
+          <button type="button" class="btn btn-line" id="kpi-csv"><span class="zh">下載 CSV</span><span class="en">Download CSV</span></button>
+        </div>
+        <div class="grid stats" id="kpi-stats"></div>
+        <div class="grid charts">
+          <article class="panel"><h2><span class="zh">每日成交金額</span><span class="en">Daily transaction value</span></h2><p class="muted" id="kpi-line-note"></p><div id="kpi-line"></div></article>
+          <article class="panel"><h2><span class="zh">訂單狀態占比</span><span class="en">Order status share</span></h2><p class="muted" id="kpi-pie-note"></p><div id="kpi-pie"></div></article>
+        </div>
+        <article class="panel" style="margin-top:14px"><h2><span class="zh">完成訂單的口味罐數</span><span class="en">Completed cans by flavor</span></h2><p class="muted" id="kpi-bar-note"></p><div id="kpi-bars"></div></article>
+        <article class="panel" style="margin-top:14px">
+          <h2><span class="zh">需要處理</span><span class="en">Needs attention</span></h2>
+          <div class="kpi-alerts" id="kpi-alerts"></div>
+        </article>
+      </div>
+
       <div id="panel-data" hidden>
+        <p><button type="button" class="btn btn-line" id="db-csv"><span class="zh">下載 CSV</span><span class="en">Download CSV</span></button></p>
         <div class="grid stats" id="db-stats"></div>
         <div class="grid charts">
           <article class="panel"><h2><span class="zh">瀏覽趨勢</span><span class="en">Browsing trend</span></h2><p class="muted" id="trend-note"></p><div id="db-line"></div></article>
@@ -339,6 +384,8 @@
           </div>
           <label><span class="zh">中文說明</span><span class="en">Chinese description</span><textarea name="descZh"></textarea></label>
           <label><span class="zh">英文說明</span><span class="en">English description</span><textarea name="descEn"></textarea></label>
+          <label><span class="zh">商品照片</span><span class="en">Product photo</span><input name="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <p class="hint"><span class="zh">照片會上傳到資料庫儲存空間，並把網址存進商品資料。</span><span class="en">The photo is uploaded to database storage, and its URL is saved on the product.</span></p>
           <p class="hint"><span class="zh">用中文填寫時會自動翻譯成英文。用英文填寫時會自動翻譯成中文。</span><span class="en">Chinese entries are translated into English. English entries are translated into Chinese.</span></p>
           <p>
             <button class="btn btn-fill" type="submit"><span class="zh">儲存商品</span><span class="en">Save product</span></button>
@@ -347,6 +394,26 @@
         </form>
         <section class="panel" data-shop-pane="stock" hidden style="overflow-x:auto">
           <h2><span class="zh">庫存</span><span class="en">Inventory</span></h2>
+          <div class="kpi-range" id="stock-tools">
+            <label><span class="zh">搜尋</span><span class="en">Search</span><input id="stock-search" type="search"></label>
+            <label><span class="zh">排序</span><span class="en">Sort</span>
+              <select id="stock-sort">
+                <option value="name">名稱 / Name</option>
+                <option value="price">價格 / Price</option>
+                <option value="stock">可售 / Available</option>
+                <option value="sold">已購買 / Purchased</option>
+              </select>
+            </label>
+            <label><span class="zh">狀態</span><span class="en">Status</span>
+              <select id="stock-status">
+                <option value="">全部 / All</option>
+                <option value="active">上架 / Listed</option>
+                <option value="hidden">下架 / Hidden</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-line" id="stock-csv"><span class="zh">匯出 CSV</span><span class="en">Export CSV</span></button>
+          </div>
+          <p class="hint" id="stock-columns"></p>
           <table>
             <thead>
               <tr>
@@ -364,12 +431,20 @@
         </section>
         <section class="panel" data-shop-pane="orders" hidden>
           <h2><span class="zh">賣家訂單管理</span><span class="en">Seller orders</span></h2>
+          <p><button type="button" class="btn btn-line" id="order-csv"><span class="zh">匯出訂單 CSV</span><span class="en">Export orders CSV</span></button></p>
           <div id="shop-seller-orders"></div>
         </section>
       </div>
 
       <div id="panel-company" hidden>
         <p><a class="btn btn-fill" href="index.html#order"><span class="zh">前往產品訂購</span><span class="en">Order products</span></a></p>
+        <form class="card" id="form-admin-company" style="margin-top:14px">
+          <h2><span class="zh">申請成為管理員</span><span class="en">Apply to be an administrator</span></h2>
+          <p class="hint"><span class="zh">送出後會變成待審核。超級管理員核准前，你不能使用管理功能。</span><span class="en">After you apply, the request stays pending. You cannot use admin functions until a super admin approves it.</span></p>
+          <label><span class="zh">申請原因</span><span class="en">Reason</span><textarea name="reason" required></textarea></label>
+          <p class="hint" id="admin-apply-company"></p>
+          <p><button class="btn btn-fill" type="submit"><span class="zh">送出申請</span><span class="en">Send application</span></button></p>
+        </form>
         <form class="card" id="form-company" style="margin-top:14px">
           <h2><span class="zh">聯絡我們</span><span class="en">Contact us</span></h2>
           <div class="two">
@@ -396,6 +471,17 @@
 
       <div id="panel-consumer" hidden>
         <p><a class="btn btn-fill" href="index.html#order"><span class="zh">前往產品訂購</span><span class="en">Order products</span></a></p>
+        <section class="panel" style="margin-top:14px">
+          <h2><span class="zh">訂單通知</span><span class="en">Order notices</span></h2>
+          <div id="consumer-notices"></div>
+        </section>
+        <form class="card" id="form-admin-consumer" style="margin-top:14px">
+          <h2><span class="zh">申請成為管理員</span><span class="en">Apply to be an administrator</span></h2>
+          <p class="hint"><span class="zh">送出後會變成待審核。超級管理員核准前，你不能使用管理功能。</span><span class="en">After you apply, the request stays pending. You cannot use admin functions until a super admin approves it.</span></p>
+          <label><span class="zh">申請原因</span><span class="en">Reason</span><textarea name="reason" required></textarea></label>
+          <p class="hint" id="admin-apply-consumer"></p>
+          <p><button class="btn btn-fill" type="submit"><span class="zh">送出申請</span><span class="en">Send application</span></button></p>
+        </form>
         <section class="panel" style="margin-top:14px">
           <h2><span class="zh">訂購的商品</span><span class="en">Orders</span></h2>
           <p class="hint"><span class="zh">這裡只顯示你下單的商品和進度。</span><span class="en">Only the products you ordered, and their progress, appear here.</span></p>
@@ -431,12 +517,22 @@
         <label><span class="zh">中文內容</span><span class="en">Chinese text</span><textarea name="body_zh"></textarea></label>
         <label><span class="zh">英文內容</span><span class="en">English text</span><textarea name="body_en"></textarea></label>
         <p class="hint"><span class="zh">用中文填寫時會自動翻譯成英文。用英文填寫時會自動翻譯成中文。</span><span class="en">Chinese entries are translated into English. English entries are translated into Chinese.</span></p>
+        <input type="hidden" name="id">
         <p><button class="btn btn-fill" type="submit"><span class="zh">發布到首頁</span><span class="en">Publish</span></button></p>
       </form>
+      <section class="panel" id="news-admin" hidden style="margin-top:14px">
+        <h2><span class="zh">已發布的最新資訊</span><span class="en">Published news</span></h2>
+        <div id="news-admin-list"></div>
+      </section>
 
       <div id="panel-pending" class="card" hidden>
         <h2><span class="zh">待審核</span><span class="en">Waiting for approval</span></h2>
         <p class="hint" id="pending-copy"></p>
+      </div>
+
+      <div id="panel-apps" hidden>
+        <p class="hint" id="apps-count"></p>
+        <div id="apps-list"></div>
       </div>
 
       <div id="panel-users" hidden>
@@ -473,6 +569,8 @@
                 <th><span class="zh">身分</span><span class="en">Role</span></th>
                 <th><span class="zh">變更</span><span class="en">Change</span></th>
                 <th><span class="zh">項目</span><span class="en">Item</span></th>
+                <th><span class="zh">變更前</span><span class="en">Before</span></th>
+                <th><span class="zh">變更後</span><span class="en">After</span></th>
               </tr>
             </thead>
             <tbody id="change-body"></tbody>
@@ -494,7 +592,7 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
-  <script src="./shop.js?v=4"></script>
+  <script src="./shop.js?v=9"></script>
   <script>
     function isZh() { return document.documentElement.getAttribute("data-locale") !== "en"; }
     function t(zh, en) { return isZh() ? zh : en; }
@@ -511,6 +609,22 @@
       document.dispatchEvent(new CustomEvent("tz-locale"));
     }
     setLocale(localStorage.getItem("tzuspark-locale") || "zh");
+    function paintLangToggle() {
+      const button = document.getElementById("lang-toggle");
+      if (button) button.textContent = isZh() ? "English" : "中文";
+    }
+    paintLangToggle();
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      setLocale(isZh() ? "en" : "zh");
+      paintLangToggle();
+    });
+    function passwordProblem(value) {
+      const password = String(value || "");
+      if (password.length < 8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+        return t("密碼至少 8 碼，並同時包含英文字母和數字。", "Use at least 8 characters, with both a letter and a number.");
+      }
+      return "";
+    }
     function syncKindOptions() {
       const select = document.getElementById("kind-select");
       if (!select) return;
@@ -640,6 +754,11 @@
           showAlert(registerAlert, t("兩次密碼不一致。", "The passwords do not match."), false);
           return;
         }
+        const weak = passwordProblem(data.get("password"));
+        if (weak) {
+          showAlert(registerAlert, weak, false);
+          return;
+        }
         const { data: created, error } = await client.auth.signUp({
           email: String(data.get("email")),
           password: String(data.get("password")),
@@ -648,7 +767,13 @@
             emailRedirectTo: "https://tzuspark.vercel.app/account.html"
           }
         });
-        if (error) showAlert(registerAlert, error.message, false);
+        if (error) {
+          const duplicate = /already|registered|exists/i.test(error.message || "");
+          showAlert(registerAlert, duplicate ? t("這個電子郵件已經註冊過。", "This email is already registered.") : error.message, false);
+        }
+        else if (created.user && Array.isArray(created.user.identities) && created.user.identities.length === 0) {
+          showAlert(registerAlert, t("這個電子郵件已經註冊過。", "This email is already registered."), false);
+        }
         else if (!created.session) showAlert(registerAlert, t("註冊信已寄出。請到信箱完成驗證，再用同一個身分登入。", "Check your email to confirm the account, then sign in with the same identity."), true);
         else pendingEntry = entryKind;
       });
@@ -664,6 +789,11 @@
         const data = new FormData(event.currentTarget);
         if (data.get("password") !== data.get("password2")) {
           showAlert(authAlert, t("兩次密碼不一致。", "The passwords do not match."), false);
+          return;
+        }
+        const weak = passwordProblem(data.get("password"));
+        if (weak) {
+          showAlert(authAlert, weak, false);
           return;
         }
         const { error } = await client.auth.updateUser({ password: String(data.get("password")) });
@@ -684,10 +814,12 @@
       let section = "news";
       const sectionTitles = {
         news: ["公告管理", "Announcements"],
+        apps: ["管理員申請", "Admin applications"],
         users: ["管理員審核", "Admin approval"],
         logins: ["登入總覽", "Login overview"],
         changes: ["後台變更", "Office changes"],
         data: ["資料庫", "Database"],
+        kpi: ["經營指標", "KPIs"],
         shop: ["產品訂購區", "Product orders"]
       };
       function setHero(zh, en) {
@@ -797,6 +929,17 @@
         });
         target.append(svg, legend);
       }
+      let dataCsvRows = [];
+      let kpiCsvRows = [];
+      function downloadCsv(filename, rows) {
+        const csv = rows.map((row) => row.map((cell) => '"' + String(cell == null ? "" : cell).replace(/"/g, '""') + '"').join(",")).join("\n");
+        const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(link.href);
+      }
       async function drawData() {
         const { data, error } = await client.from("site_events").select("visitor_id,session_id,event_type,path,label,duration_seconds,created_at").order("created_at", { ascending: false }).limit(2000);
         const stats = document.getElementById("db-stats");
@@ -856,6 +999,218 @@
         const sectionRows = sections.map((item) => ({ label: t(item[1], item[2]), count: sectionCounts[item[0]] }));
         pie(document.getElementById("db-pie"), sectionRows);
         bars(document.getElementById("db-bars"), sectionRows);
+        dataCsvRows = [
+          [t("項目", "Item"), t("數值", "Value")],
+          [t("瀏覽人數", "Visitors"), visitors.size],
+          [t("瀏覽次數", "Page views"), views],
+          [t("平均停留秒數", "Average stay seconds"), average],
+          [],
+          [t("日期", "Date"), t("瀏覽次數", "Page views"), t("不同訪客", "Distinct visitors")]
+        ].concat(dayKeys.map((key) => [key, dayViews[key], dayPeople[key].size]))
+          .concat([[], [t("區塊", "Section"), t("瀏覽次數", "Page views")]])
+          .concat(sectionRows.map((row) => [row.label, row.count]))
+          .concat([[], [t("時間", "Time"), t("類型", "Type"), t("頁面", "Path"), t("訪客", "Visitor"), t("停留秒數", "Stay seconds")]])
+          .concat(rows.map((row) => [row.created_at || "", row.event_type || "", row.path || "", row.visitor_id || "", row.duration_seconds == null ? "" : row.duration_seconds]));
+      }
+      function dayKey(value) {
+        const date = value instanceof Date ? value : new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        const pad = (part) => String(part).padStart(2, "0");
+        return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+      }
+      function orderAmount(order) {
+        const goods = (order.items || []).reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0), 0);
+        return goods + (Number(order.fee) || 0) + (Number(order.shipping) || 0);
+      }
+      function moneyText(value) {
+        return t("台幣 " + Number(value || 0).toLocaleString() + " 元", "TWD " + Number(value || 0).toLocaleString());
+      }
+      function statusText(value) {
+        return ({
+          placed: t("待確認付款", "Awaiting payment"),
+          paid: t("已確認付款", "Payment confirmed"),
+          ready: t("待出貨", "Ready to ship"),
+          shipped: t("已出貨", "Shipped"),
+          arrived: t("已到貨", "Arrived"),
+          completed: t("已完成", "Completed"),
+          cancelled: t("已取消", "Cancelled")
+        })[value] || value;
+      }
+      function kpiEmpty(target) {
+        target.replaceChildren();
+        const note = document.createElement("p");
+        note.className = "muted";
+        note.textContent = t("這個區間還沒有可畫的紀錄。", "There are no records to chart in this range.");
+        target.append(note);
+      }
+      function ensureKpiRange() {
+        const start = document.getElementById("kpi-start");
+        const end = document.getElementById("kpi-end");
+        if (!end.value) end.value = dayKey(new Date());
+        if (!start.value) {
+          const from = new Date();
+          from.setDate(from.getDate() - 29);
+          start.value = dayKey(from);
+        }
+        if (start.value && end.value && start.value > end.value) {
+          const swap = start.value;
+          start.value = end.value;
+          end.value = swap;
+        }
+      }
+      function eachDay(start, end) {
+        const days = [];
+        const cursor = new Date(start + "T00:00:00");
+        const last = new Date(end + "T00:00:00");
+        while (cursor <= last && days.length < 366) {
+          days.push(dayKey(cursor));
+          cursor.setDate(cursor.getDate() + 1);
+        }
+        return days;
+      }
+      async function drawKpis() {
+        if (!profile || (profile.role !== "admin" && profile.role !== "super_admin")) {
+          document.getElementById("panel-kpi").hidden = true;
+          return;
+        }
+        ensureKpiRange();
+        const start = document.getElementById("kpi-start").value;
+        const end = document.getElementById("kpi-end").value;
+        const source = document.getElementById("kpi-source");
+        if (window.TzuShop && window.TzuShop.pullShop) await window.TzuShop.pullShop();
+        const ordersQuery = await client.from("shop_orders").select("id,buyer_id,status,fee,shipping,items,created_at");
+        const productsQuery = await client.from("shop_products").select("id,name_zh,name_en,stock,status,category");
+        const profilesQuery = await client.from("profiles").select("id,role,created_at");
+        const messagesQuery = await client.from("messages").select("id,kind,reply,created_at");
+        if (profilesQuery.error) { showAlert(officeAlert, profilesQuery.error.message, false); return; }
+        const remoteReady = !ordersQuery.error && !productsQuery.error;
+        const local = window.TzuShop ? window.TzuShop.state() : { products: [], orders: [] };
+        const orders = remoteReady
+          ? (ordersQuery.data || []).map((row) => ({
+              id: row.id,
+              status: row.status,
+              fee: row.fee,
+              shipping: row.shipping,
+              items: Array.isArray(row.items) ? row.items : [],
+              createdAt: row.created_at
+            }))
+          : (local.orders || []);
+        const products = remoteReady
+          ? (productsQuery.data || []).map((row) => ({
+              id: row.id,
+              nameZh: row.name_zh,
+              nameEn: row.name_en,
+              stock: row.stock,
+              status: row.status
+            }))
+          : (local.products || []);
+        source.textContent = remoteReady
+          ? t("訂單、庫存與帳號都從資料庫讀取。成交金額是完成訂單的商品、平台費用與運費合計，不是平台收入。", "Orders, stock, and accounts are read from the database. Transaction value is the completed-order total of items, platform fee, and shipping. It is not platform revenue.")
+          : t("帳號來自資料庫。訂單與庫存還在這台瀏覽器，因為資料庫尚未建立商店資料表。請在 Supabase 執行 schema-kpi.sql 後再重新整理。", "Accounts come from the database. Orders and stock are still on this browser because the shop tables are not in the database yet. Run schema-kpi.sql in Supabase, then refresh.");
+        const inRange = (iso) => {
+          const key = dayKey(iso);
+          return key && key >= start && key <= end;
+        };
+        const ranged = orders.filter((order) => inRange(order.createdAt));
+        const completed = ranged.filter((order) => order.status === "completed");
+        const transaction = completed.reduce((sum, order) => sum + orderAmount(order), 0);
+        const average = completed.length ? Math.round(transaction / completed.length) : null;
+        const awaiting = ranged.filter((order) => order.status === "placed").length;
+        const platformFee = completed.reduce((sum, order) => sum + (Number(order.fee) || 0), 0);
+        const pending = (profilesQuery.data || []).filter((row) => row.role === "pending").length;
+        const buyers = (profilesQuery.data || []).filter((row) => (row.role === "company" || row.role === "consumer") && inRange(row.created_at)).length;
+        const cards = [
+          [t("已完成訂單", "Completed orders"), String(completed.length), t("公式：區間內狀態為已完成的訂單筆數。日期欄位是下單時間。單位：筆。", "Formula: completed orders placed in the selected dates. Date field: order time. Unit: orders.")],
+          [t("成交金額", "Transaction value"), moneyText(transaction), t("公式：已完成訂單的商品金額＋平台費用＋運費。單位：台幣。這不是平台收入。", "Formula: item total + platform fee + shipping for completed orders. Unit: TWD. This is not platform revenue.")],
+          [t("平均訂單金額", "Average order value"), average == null ? "—" : moneyText(average), t("公式：成交金額 ÷ 已完成訂單。沒有完成訂單時顯示 —。單位：台幣。", "Formula: transaction value ÷ completed orders. Shows — when there are no completed orders. Unit: TWD.")],
+          [t("待確認付款", "Awaiting payment"), String(awaiting), t("公式：區間內狀態為待確認付款的訂單筆數。單位：筆。", "Formula: orders in range still awaiting payment. Unit: orders.")],
+          [t("平台服務費", "Platform fee"), moneyText(platformFee), t("公式：已完成訂單的平台費用合計，每筆 10 元。單位：台幣。", "Formula: platform fees on completed orders, TWD 10 each. Unit: TWD.")],
+          [t("新註冊買家", "New buyers"), String(buyers), t("公式：區間內建立、身分為公司或一般消費者的帳號。日期欄位是帳號建立時間。單位：人。", "Formula: company or customer accounts created in range. Date field: account created time. Unit: people.")],
+          [t("待審核帳號", "Pending accounts"), String(pending), t("公式：目前身分仍為待審核的帳號。這是現況，不隨日期區間改變。單位：人。", "Formula: accounts whose role is still pending. This is the current count and does not follow the date range. Unit: people.")]
+        ];
+        const stats = document.getElementById("kpi-stats");
+        stats.replaceChildren();
+        cards.forEach(([label, value, hint]) => {
+          const card = document.createElement("article");
+          card.className = "stat";
+          const name = document.createElement("span");
+          name.textContent = label;
+          const number = document.createElement("b");
+          number.textContent = value;
+          const note = document.createElement("small");
+          note.textContent = hint;
+          card.append(name, number, note);
+          stats.append(card);
+        });
+        const days = eachDay(start, end);
+        const dailyValue = Object.fromEntries(days.map((key) => [key, 0]));
+        const dailyCount = Object.fromEntries(days.map((key) => [key, 0]));
+        completed.forEach((order) => {
+          const key = dayKey(order.createdAt);
+          if (dailyValue[key] == null) return;
+          dailyValue[key] += orderAmount(order);
+          dailyCount[key] += 1;
+        });
+        document.getElementById("kpi-line-note").textContent = t("酒紅是當天完成訂單的成交金額，金色是當天完成筆數。", "Wine is that day's completed transaction value. Gold is that day's completed orders.");
+        if (!days.length) kpiEmpty(document.getElementById("kpi-line"));
+        else lineChart(document.getElementById("kpi-line"), days, days.map((key) => dailyValue[key]), days.map((key) => dailyCount[key]));
+        const statusOrder = ["placed", "paid", "ready", "shipped", "arrived", "completed", "cancelled"];
+        const statusRows = statusOrder.map((status) => ({
+          label: statusText(status),
+          count: ranged.filter((order) => order.status === status).length
+        }));
+        document.getElementById("kpi-pie-note").textContent = t("區間內各訂單狀態占全部訂單的比例。", "Share of orders in range by status.");
+        if (!statusRows.some((row) => row.count)) kpiEmpty(document.getElementById("kpi-pie"));
+        else pie(document.getElementById("kpi-pie"), statusRows);
+        const flavor = {};
+        completed.forEach((order) => {
+          (order.items || []).forEach((item) => {
+            const label = isZh() ? (item.nameZh || item.nameEn || item.id) : (item.nameEn || item.nameZh || item.id);
+            flavor[label] = (flavor[label] || 0) + (Number(item.qty) || 0);
+          });
+        });
+        const flavorRows = Object.keys(flavor).map((label) => ({ label, count: flavor[label] })).sort((a, b) => b.count - a.count);
+        document.getElementById("kpi-bar-note").textContent = t("只計算已完成訂單裡賣出的罐數，用來比較口味。", "Cans sold in completed orders, used to compare flavors.");
+        if (!flavorRows.length) kpiEmpty(document.getElementById("kpi-bars"));
+        else bars(document.getElementById("kpi-bars"), flavorRows);
+        const low = products.filter((item) => item.status === "active" && Number(item.stock) <= 8);
+        const openQuotes = (messagesQuery.data || []).filter((row) => row.kind === "quote" && !String(row.reply || "").trim()).length;
+        const alerts = document.getElementById("kpi-alerts");
+        alerts.replaceChildren();
+        const notes = [];
+        if (awaiting) notes.push(t(awaiting + " 筆訂單還在等待確認付款。", awaiting + " orders are still awaiting payment."));
+        if (pending) notes.push(t(pending + " 個帳號還在等待審核。", pending + " accounts are waiting for approval."));
+        if (low.length) notes.push(t(low.length + " 項上架商品庫存不多於 8：" + low.map((item) => (isZh() ? item.nameZh : item.nameEn) + " " + item.stock).join(isZh() ? "、" : ", ") + "。", low.length + " listed products have 8 or fewer left: " + low.map((item) => (isZh() ? item.nameZh : item.nameEn) + " " + item.stock).join(", ") + "."));
+        if (openQuotes) notes.push(t(openQuotes + " 份報價單還沒有回覆。", openQuotes + " quote requests still have no reply."));
+        if (messagesQuery.error) notes.push(t("報價單暫時讀不到。", "Quote requests could not be read."));
+        if (!notes.length) {
+          const clear = document.createElement("p");
+          clear.className = "kpi-alert is-clear";
+          clear.textContent = t("目前沒有待確認付款、待審核帳號、低庫存或未回覆報價。", "No awaiting payments, pending accounts, low stock, or unanswered quotes.");
+          alerts.append(clear);
+        } else {
+          notes.forEach((text) => {
+            const item = document.createElement("p");
+            item.className = "kpi-alert";
+            item.textContent = text;
+            alerts.append(item);
+          });
+        }
+        kpiCsvRows = [
+          [t("開始日期", "Start date"), start],
+          [t("結束日期", "End date"), end],
+          [t("資料來源", "Source"), remoteReady ? t("資料庫", "Database") : t("這台瀏覽器", "This browser")],
+          [],
+          [t("指標", "KPI"), t("數值", "Value"), t("公式", "Formula")]
+        ].concat(cards.map((card) => [card[0], card[1], card[2]]))
+          .concat([[], [t("日期", "Date"), t("成交金額", "Transaction value"), t("完成訂單", "Completed orders")]])
+          .concat(days.map((key) => [key, dailyValue[key], dailyCount[key]]))
+          .concat([[], [t("訂單狀態", "Order status"), t("筆數", "Count")]])
+          .concat(statusRows.map((row) => [row.label, row.count]))
+          .concat([[], [t("口味", "Flavor"), t("完成罐數", "Completed cans")]])
+          .concat(flavorRows.map((row) => [row.label, row.count]))
+          .concat([[], [t("需要處理", "Needs attention")]])
+          .concat((notes.length ? notes : [t("目前沒有待處理項目。", "Nothing needs attention.")]).map((text) => [text]));
       }
       function renderMessages(target, rows, canReply, emptyText) {
         target.replaceChildren();
@@ -909,29 +1264,52 @@
         });
       }
       function showSection(name) {
+        if (name === "kpi" && (!profile || (profile.role !== "admin" && profile.role !== "super_admin"))) return;
+        if (name === "apps" && (!profile || profile.role !== "super_admin")) return;
         section = name;
         document.querySelectorAll(".side-link").forEach((button) => {
           button.classList.toggle("is-on", button.getAttribute("data-section") === name);
         });
         document.getElementById("form-news").hidden = name !== "news";
+        document.getElementById("news-admin").hidden = name !== "news";
+        document.getElementById("panel-apps").hidden = name !== "apps";
         document.getElementById("panel-super").hidden = name !== "news" || !profile || (profile.role !== "admin" && profile.role !== "super_admin");
         document.getElementById("panel-users").hidden = name !== "users";
         document.getElementById("panel-logins").hidden = name !== "logins";
         document.getElementById("panel-changes").hidden = name !== "changes";
         document.getElementById("panel-data").hidden = name !== "data";
+        document.getElementById("panel-kpi").hidden = name !== "kpi";
         document.getElementById("panel-shop").hidden = name !== "shop";
         document.getElementById("panel-company").hidden = true;
         document.getElementById("panel-consumer").hidden = true;
         const title = sectionTitles[name] || sectionTitles.news;
         setHero(title[0], title[1]);
         if (name === "data") drawData();
+        if (name === "kpi") drawKpis();
         if (name === "users") loadUsers();
+        if (name === "news") loadNewsAdmin();
+        if (name === "apps") loadApplications();
         if (name === "changes") loadChanges();
         if (name === "logins") loadLogins();
         if (name === "shop" && window.TzuShop) window.TzuShop.mountSeller(document.getElementById("panel-shop"));
       }
       document.querySelectorAll(".side-link").forEach((button) => {
         button.addEventListener("click", () => showSection(button.getAttribute("data-section")));
+      });
+      document.getElementById("kpi-start").addEventListener("change", () => { if (section === "kpi") drawKpis(); });
+      document.getElementById("kpi-end").addEventListener("change", () => { if (section === "kpi") drawKpis(); });
+      document.getElementById("kpi-refresh").addEventListener("click", () => { if (section === "kpi") drawKpis(); });
+      document.getElementById("kpi-csv").addEventListener("click", async () => {
+        if (section !== "kpi") return;
+        if (!kpiCsvRows.length) await drawKpis();
+        if (!kpiCsvRows.length) { showAlert(officeAlert, t("目前沒有可下載的經營指標。", "There is no KPI data to download."), false); return; }
+        downloadCsv("tzuspark-kpi.csv", kpiCsvRows);
+      });
+      document.getElementById("db-csv").addEventListener("click", async () => {
+        if (section !== "data") return;
+        if (!dataCsvRows.length) await drawData();
+        if (!dataCsvRows.length) { showAlert(officeAlert, t("目前沒有可下載的資料庫數據。", "There is no database data to download."), false); return; }
+        downloadCsv("tzuspark-database.csv", dataCsvRows);
       });
       function actionButton(role, zh, en, filled) {
         const button = document.createElement("button");
@@ -998,7 +1376,7 @@
               const detailEn = role === "rejected"
                 ? "Rejected the registration of \"" + who + "\". The previous role was \"" + before[1] + "\"."
                 : "Changed the role of \"" + who + "\" from \"" + before[1] + "\" to \"" + after[1] + "\".";
-              const logged = await recordChange("update", detailZh, detailEn);
+              const logged = await recordChange("update", detailZh, detailEn, before[0], before[1], after[0], after[1]);
               const done = role === "rejected" ? t("已拒絕這個帳號的註冊。", "This account's registration was rejected.") : t("已更新為", "Updated to ") + roleLabel(role);
               showAlert(officeAlert, logged ? logged.message : done, !logged);
               loadUsers();
@@ -1090,20 +1468,35 @@
         if (action === "delete") return t("刪除", "Delete");
         return t("修改", "Edit");
       }
-      async function recordChange(action, itemZh, itemEn) {
-        const { error } = await client.from("change_logs").insert({
+      async function recordChange(action, itemZh, itemEn, beforeZh, beforeEn, afterZh, afterEn) {
+        const row = {
           user_id: profile.id,
           email: profile.email || "",
           display_name: profile.display_name || "",
           role: profile.role || "",
           action,
           item_zh: itemZh,
-          item_en: itemEn
-        });
+          item_en: itemEn,
+          before_zh: beforeZh || "",
+          before_en: beforeEn || "",
+          after_zh: afterZh || "",
+          after_en: afterEn || ""
+        };
+        const { error } = await client.from("change_logs").insert(row);
+        if (error && /before_zh|after_zh|schema cache/i.test(error.message || "")) {
+          delete row.before_zh;
+          delete row.before_en;
+          delete row.after_zh;
+          delete row.after_en;
+          const retry = await client.from("change_logs").insert(row);
+          return retry.error;
+        }
         return error;
       }
       async function loadChanges() {
-        const { data, error } = await client.from("change_logs").select("email,display_name,role,action,item_zh,item_en,created_at").order("created_at", { ascending: false }).limit(80);
+        let query = await client.from("change_logs").select("email,display_name,role,action,item_zh,item_en,before_zh,before_en,after_zh,after_en,created_at").order("created_at", { ascending: false }).limit(80);
+        if (query.error) query = await client.from("change_logs").select("email,display_name,role,action,item_zh,item_en,created_at").order("created_at", { ascending: false }).limit(80);
+        const { data, error } = query;
         const body = document.getElementById("change-body");
         const count = document.getElementById("change-count");
         body.replaceChildren();
@@ -1113,7 +1506,7 @@
         if (!rows.length) {
           const line = document.createElement("tr");
           const cell = document.createElement("td");
-          cell.colSpan = 6;
+          cell.colSpan = 8;
           cell.textContent = t("尚無後台變更。", "No office changes yet.");
           line.append(cell);
           body.append(line);
@@ -1130,6 +1523,13 @@
           item.className = "change-item";
           item.textContent = isZh() ? row.item_zh : row.item_en;
           line.append(item);
+          const before = document.createElement("td");
+          before.className = "change-item";
+          before.textContent = (isZh() ? row.before_zh : row.before_en) || "—";
+          const after = document.createElement("td");
+          after.className = "change-item";
+          after.textContent = (isZh() ? row.after_zh : row.after_en) || "—";
+          line.append(before, after);
           body.append(line);
         });
       }
@@ -1197,6 +1597,192 @@
         renderQuotes(rows.filter((row) => row.kind === "quote"));
         renderMessages(document.getElementById("company-notes"), rows.filter((row) => row.kind !== "quote"), false, t("還沒有聯絡紀錄。", "No messages yet."));
       }
+      async function loadNewsAdmin() {
+        const list = document.getElementById("news-admin-list");
+        const { data, error } = await client.from("news").select("id,title_zh,title_en,body_zh,body_en,published,created_at").order("created_at", { ascending: false });
+        list.replaceChildren();
+        if (error) { showAlert(officeAlert, error.message, false); return; }
+        const rows = data || [];
+        if (!rows.length) {
+          const note = document.createElement("p");
+          note.className = "muted";
+          note.textContent = t("還沒有最新資訊。", "No news yet.");
+          list.append(note);
+          return;
+        }
+        rows.forEach((row) => {
+          const item = document.createElement("article");
+          item.className = "item";
+          const title = document.createElement("h3");
+          title.textContent = isZh() ? row.title_zh : row.title_en;
+          const body = document.createElement("p");
+          body.textContent = isZh() ? row.body_zh : row.body_en;
+          const actions = document.createElement("div");
+          actions.className = "shop-actions";
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.className = "btn btn-line";
+          edit.textContent = t("編輯", "Edit");
+          edit.addEventListener("click", () => {
+            const form = document.getElementById("form-news");
+            form.elements.id.value = row.id;
+            form.elements.title_zh.value = row.title_zh;
+            form.elements.title_en.value = row.title_en;
+            form.elements.body_zh.value = row.body_zh;
+            form.elements.body_en.value = row.body_en;
+            form.scrollIntoView({ block: "start" });
+          });
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "btn btn-line";
+          remove.textContent = t("刪除", "Delete");
+          remove.addEventListener("click", async () => {
+            if (!window.confirm(t("確定刪除這則最新資訊？", "Delete this news item?"))) return;
+            const { error: deleteError } = await client.from("news").delete().eq("id", row.id);
+            if (deleteError) { showAlert(officeAlert, deleteError.message, false); return; }
+            const logged = await recordChange("delete",
+              "刪除最新資訊「" + row.title_zh + "」。",
+              "Deleted news \"" + row.title_en + "\".",
+              row.title_zh, row.title_en, "", "");
+            showAlert(officeAlert, logged ? logged.message : t("最新資訊已刪除。", "News deleted."), !logged);
+            loadNewsAdmin();
+          });
+          actions.append(edit, remove);
+          item.append(title, body, actions);
+          list.append(item);
+        });
+      }
+      async function showApplyState(noteId) {
+        const note = document.getElementById(noteId);
+        if (!note || !profile) return;
+        const { data, error } = await client.from("admin_applications").select("status,created_at").eq("user_id", profile.id).order("created_at", { ascending: false }).limit(1);
+        if (error) {
+          note.textContent = t("申請資料表還沒建立。請先在 Supabase 執行 schema-checklist.sql。", "The application table is not ready. Run schema-checklist.sql in Supabase first.");
+          return;
+        }
+        const latest = (data || [])[0];
+        if (!latest) { note.textContent = t("目前沒有申請。", "No application yet."); return; }
+        if (latest.status === "pending") note.textContent = t("你的管理員申請正在待審核。", "Your administrator application is pending.");
+        else if (latest.status === "approved") note.textContent = t("申請已核准。請重新登入以使用管理員功能。", "The application was approved. Sign in again to use administrator functions.");
+        else note.textContent = t("這次申請未通過。你可以再送出一次。", "This application was not approved. You can apply again.");
+      }
+      async function sendAdminApplication(event, noteId) {
+        event.preventDefault();
+        if (!profile) return;
+        const reason = String(new FormData(event.currentTarget).get("reason") || "").trim();
+        if (!reason) return;
+        const existing = await client.from("admin_applications").select("id,status").eq("user_id", profile.id).eq("status", "pending").limit(1);
+        if (existing.error) { showAlert(officeAlert, existing.error.message, false); return; }
+        if ((existing.data || []).length) {
+          showAlert(officeAlert, t("你已經有一筆待審核的管理員申請。", "You already have a pending administrator application."), false);
+          return;
+        }
+        const { error } = await client.from("admin_applications").insert({
+          user_id: profile.id,
+          email: profile.email || "",
+          display_name: profile.display_name || "",
+          reason: reason,
+          status: "pending"
+        });
+        showAlert(officeAlert, error ? error.message : t("申請已送出，狀態為待審核。", "Application sent. It is now pending."), !error);
+        if (!error) { event.currentTarget.reset(); showApplyState(noteId); }
+      }
+      async function loadApplications() {
+        const list = document.getElementById("apps-list");
+        const count = document.getElementById("apps-count");
+        const { data, error } = await client.from("admin_applications").select("id,user_id,email,display_name,reason,status,created_at").order("created_at", { ascending: false });
+        list.replaceChildren();
+        if (error) {
+          showAlert(officeAlert, /admin_applications|schema cache/i.test(error.message || "")
+            ? t("請先在 Supabase 執行 schema-checklist.sql，管理員申請才會出現。", "Run schema-checklist.sql in Supabase before administrator applications can appear.")
+            : error.message, false);
+          return;
+        }
+        const rows = data || [];
+        const waiting = rows.filter((row) => row.status === "pending").length;
+        count.textContent = t("共 " + rows.length + " 筆，待審核 " + waiting + " 筆", rows.length + " applications, " + waiting + " pending");
+        if (!rows.length) {
+          const note = document.createElement("p");
+          note.className = "muted";
+          note.textContent = t("還沒有管理員申請。", "No administrator applications yet.");
+          list.append(note);
+          return;
+        }
+        rows.forEach((row) => {
+          const card = document.createElement("article");
+          card.className = "account-row";
+          const info = document.createElement("div");
+          const pill = document.createElement("span");
+          pill.className = "role";
+          pill.textContent = row.status === "pending" ? t("待審核", "Pending") : row.status === "approved" ? t("已核准", "Approved") : t("已拒絕", "Rejected");
+          const title = document.createElement("h3");
+          title.textContent = row.display_name || row.email;
+          const mail = document.createElement("p");
+          mail.className = "muted";
+          mail.textContent = row.email + " · " + when(row.created_at);
+          const reason = document.createElement("p");
+          reason.textContent = row.reason;
+          info.append(pill, title, mail, reason);
+          const actions = document.createElement("div");
+          actions.className = "account-actions";
+          if (row.status === "pending") {
+            [["approved", "核准", "Approve"], ["rejected", "拒絕", "Reject"]].forEach(([status, zh, en]) => {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.className = "btn " + (status === "approved" ? "btn-fill" : "btn-line");
+              button.textContent = t(zh, en);
+              button.addEventListener("click", async () => {
+                const { error: reviewError } = await client.from("admin_applications").update({
+                  status: status,
+                  reviewed_at: new Date().toISOString(),
+                  reviewed_by: profile.id
+                }).eq("id", row.id);
+                if (reviewError) { showAlert(officeAlert, reviewError.message, false); return; }
+                if (status === "approved") {
+                  const { error: roleError } = await client.from("profiles").update({ role: "admin" }).eq("id", row.user_id);
+                  if (roleError) { showAlert(officeAlert, roleError.message, false); return; }
+                }
+                const logged = await recordChange("update",
+                  (status === "approved" ? "核准" : "拒絕") + "管理員申請「" + (row.display_name || row.email) + "」。",
+                  (status === "approved" ? "Approved" : "Rejected") + " the administrator application from \"" + (row.display_name || row.email) + "\".",
+                  "待審核", "Pending",
+                  status === "approved" ? "已核准，身分改為管理員" : "已拒絕",
+                  status === "approved" ? "Approved, role changed to admin" : "Rejected");
+                showAlert(officeAlert, logged ? logged.message : t("申請已更新。", "Application updated."), !logged);
+                loadApplications();
+              });
+              actions.append(button);
+            });
+          }
+          card.append(info, actions);
+          list.append(card);
+        });
+      }
+      async function loadNotices() {
+        const box = document.getElementById("consumer-notices");
+        if (!box || !profile) return;
+        const { data, error } = await client.from("shop_notices").select("body_zh,body_en,created_at").eq("user_id", profile.id).order("created_at", { ascending: false }).limit(12);
+        box.replaceChildren();
+        if (error) {
+          const note = document.createElement("p");
+          note.className = "muted";
+          note.textContent = t("訂單通知會在資料表建立後出現。", "Order notices appear after the notice table is created.");
+          box.append(note);
+          return;
+        }
+        if (!(data || []).length) {
+          const note = document.createElement("p");
+          note.className = "muted";
+          note.textContent = t("目前沒有新的訂單通知。", "No order notices yet.");
+          box.append(note);
+          return;
+        }
+        data.forEach((row) => {
+          const item = document.createElement("p");
+          item.textContent = (isZh() ? row.body_zh : row.body_en) + " · " + when(row.created_at);
+          box.append(item);
+        });
+      }
       function profileRoleBlocked(role) {
         if (role === "pending") return t("註冊已建立，但身分還沒寫成公司或一般消費者。請先在 Supabase 的 SQL Editor 執行 schema-accounts.sql，再重新註冊。", "The account exists, but it is not a company or customer yet. Run schema-accounts.sql in the Supabase SQL editor, then register again.");
         return t("請用公司或一般消費者身分登入。既有帳號可由管理員改成這兩個身分。", "Sign in as a company or a customer. An admin can change an existing account to one of those identities.");
@@ -1222,7 +1808,8 @@
             : t("這個帳號是公司。請改選「公司」再登入。", "This account is a company. Choose Company, then sign in."), false);
           return;
         }
-        if (!staff && !member) {
+        const waitingRole = data.role === "pending" || data.role === "rejected";
+        if (!staff && !member && !waitingRole) {
           profile = null;
           await client.auth.signOut();
           showAlert(authAlert, profileRoleBlocked(data.role), false);
@@ -1232,6 +1819,8 @@
         const waiting = profile.role === "pending" || profile.role === "rejected";
         document.getElementById("side").hidden = !staff;
         document.getElementById("side-users").hidden = !staff;
+        document.getElementById("side-kpi").hidden = !staff;
+        document.getElementById("side-apps").hidden = profile.role !== "super_admin";
         document.getElementById("panel-visitor").hidden = true;
         document.getElementById("panel-company").hidden = profile.role !== "company";
         document.getElementById("panel-consumer").hidden = profile.role !== "consumer";
@@ -1245,24 +1834,31 @@
         if (!staff) {
           document.getElementById("form-news").hidden = true;
           document.getElementById("panel-data").hidden = true;
+          document.getElementById("panel-kpi").hidden = true;
           document.getElementById("panel-users").hidden = true;
           document.getElementById("panel-logins").hidden = true;
           document.getElementById("panel-changes").hidden = true;
           document.getElementById("panel-super").hidden = true;
           document.getElementById("panel-shop").hidden = true;
+          document.getElementById("panel-apps").hidden = true;
+          document.getElementById("news-admin").hidden = true;
         }
         document.getElementById("role-note").textContent = profile.role === "company"
           ? t("這裡可以聯絡我們、索取並下載報價單。下單請按「前往產品訂購」。", "Contact us and download quotes here. Use Order products to buy.")
           : (profile.role === "consumer"
             ? t("這裡只顯示你訂購的商品和進度。下單請按「前往產品訂購」。", "This page shows only your orders and their progress. Use Order products to buy.")
             : (profile.role === "admin"
-              ? t("左側可以瀏覽全部後台。不能修改網站 Logo、設計風格和排版，也不能變更超級管理員的身分。", "You can browse the whole back office. You cannot change the logo, visual style, layout, or a super admin's role.")
+              ? t("左側可以管理公告、帳號、訂單、指標和資料庫。不能審核管理員申請，也不能變更超級管理員的身分。", "You can manage news, accounts, orders, KPIs, and the database. You cannot review administrator applications or change a super admin.")
               : (profile.role === "super_admin"
                 ? t("左側選擇要管理的項目。公司與一般消費者註冊後會直接進入各自的後台。", "Choose a section on the left. Company and customer accounts go straight to their own desk.")
                 : "")));
         if (staff) showSection(section);
-        if (profile.role === "company") await loadCompany();
-        if (profile.role === "consumer" && window.TzuShop) window.TzuShop.mountOrders(document.getElementById("consumer-orders"), profile.id);
+        if (profile.role === "company") { await loadCompany(); showApplyState("admin-apply-company"); }
+        if (profile.role === "consumer" && window.TzuShop) {
+          window.TzuShop.mountOrders(document.getElementById("consumer-orders"), profile.id);
+          loadNotices();
+          showApplyState("admin-apply-consumer");
+        }
         if (profile.role === "visitor") {
           const products = await client.from("product_details").select("flavor,detail_zh,detail_en").order("flavor");
           const list = document.getElementById("product-list");
@@ -1323,6 +1919,8 @@
         if (!error) { event.currentTarget.reset(); loadOffice(); }
       }
       document.getElementById("form-company").addEventListener("submit", (event) => sendMemberMessage(event, "message"));
+      document.getElementById("form-admin-company").addEventListener("submit", (event) => sendAdminApplication(event, "admin-apply-company"));
+      document.getElementById("form-admin-consumer").addEventListener("submit", (event) => sendAdminApplication(event, "admin-apply-consumer"));
       document.getElementById("form-quote").addEventListener("submit", (event) => sendMemberMessage(event, "quote"));
       document.getElementById("form-visitor").addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -1353,15 +1951,23 @@
           showAlert(officeAlert, t("請填寫標題和內容。翻譯完成後會同時有中文和英文。", "Enter a title and the text. Translation adds both Chinese and English."), false);
           return;
         }
-        const { error } = await client.from("news").insert({
-          title_zh: titleZh, title_en: titleEn, body_zh: bodyZh, body_en: bodyEn, published: true, created_by: profile.id
-        });
+        const newsId = form.elements.id.value;
+        const payload = { title_zh: titleZh, title_en: titleEn, body_zh: bodyZh, body_en: bodyEn, published: true };
+        const { error } = newsId
+          ? await client.from("news").update(payload).eq("id", newsId)
+          : await client.from("news").insert(Object.assign({ created_by: profile.id }, payload));
         if (error) { showAlert(officeAlert, error.message, false); return; }
-        const logged = await recordChange("insert",
-          "新增最新資訊。中文標題「" + titleZh + "」。英文標題「" + titleEn + "」。中文內容「" + bodyZh + "」。英文內容「" + bodyEn + "」。",
-          "Added a news item. Chinese title \"" + titleZh + "\". English title \"" + titleEn + "\". Chinese text \"" + bodyZh + "\". English text \"" + bodyEn + "\".");
+        const logged = await recordChange(newsId ? "update" : "insert",
+          (newsId ? "修改" : "新增") + "最新資訊。中文標題「" + titleZh + "」。英文標題「" + titleEn + "」。",
+          (newsId ? "Updated" : "Added") + " a news item. Chinese title \"" + titleZh + "\". English title \"" + titleEn + "\".",
+          newsId ? "原本的最新資訊" : "",
+          newsId ? "Previous news item" : "",
+          titleZh,
+          titleEn);
         showAlert(officeAlert, logged ? logged.message : t("最新資訊已發布，首頁會即時更新。", "News published. The homepage updates live."), !logged);
         event.currentTarget.reset();
+        form.elements.id.value = "";
+        loadNewsAdmin();
       });
       document.getElementById("form-content").addEventListener("submit", async (event) => {
         event.preventDefault();

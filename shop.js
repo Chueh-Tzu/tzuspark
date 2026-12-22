@@ -9,13 +9,231 @@
     img.src = "icons/cans/" + (tones.indexOf(tone) >= 0 ? tone : "ginger") + ".png?v=4";
     return img;
   }
+  function productShot(item) {
+    if (item && item.imageUrl) {
+      const img = document.createElement("img");
+      img.className = "can-shot";
+      img.alt = "";
+      img.src = item.imageUrl;
+      return img;
+    }
+    return canShot(item && item.tone);
+  }
+  function downloadCsv(filename, rows) {
+    const csv = rows.map((row) => row.map((cell) => '"' + String(cell == null ? "" : cell).replace(/"/g, '""') + '"').join(",")).join("\n");
+    const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
+  async function logShop(action, zh, en, beforeZh, beforeEn, afterZh, afterEn) {
+    const client = window.tzCreateClient ? window.tzCreateClient() : null;
+    const person = await who();
+    if (!client || !person || (person.role !== "admin" && person.role !== "super_admin")) return;
+    const row = {
+      user_id: person.id,
+      email: person.email || "",
+      display_name: person.name || "",
+      role: person.role || "",
+      action: action,
+      item_zh: zh,
+      item_en: en,
+      before_zh: beforeZh || "",
+      before_en: beforeEn || "",
+      after_zh: afterZh || "",
+      after_en: afterEn || ""
+    };
+    const { error } = await client.from("change_logs").insert(row);
+    if (error && /before_zh|after_zh|schema cache/i.test(error.message || "")) {
+      delete row.before_zh;
+      delete row.before_en;
+      delete row.after_zh;
+      delete row.after_en;
+      await client.from("change_logs").insert(row);
+    }
+  }
+  async function noticeBuyer(order, status) {
+    const client = window.tzCreateClient ? window.tzCreateClient() : null;
+    if (!client || !order || !order.buyerId) return;
+    const labels = {
+      paid: ["已確認付款", "Payment confirmed"],
+      ready: ["待出貨", "Ready to ship"],
+      shipped: ["已出貨", "Shipped"],
+      arrived: ["已到貨", "Arrived"],
+      completed: ["已完成", "Completed"]
+    };
+    const pair = labels[status] || [status, status];
+    await client.from("shop_notices").insert({
+      user_id: order.buyerId,
+      order_id: order.id,
+      body_zh: "訂單 " + order.id + " 已更新為「" + pair[0] + "」。",
+      body_en: "Order " + order.id + " is now \"" + pair[1] + "\"."
+    });
+  }
 
   function read() {
     try { return JSON.parse(localStorage.getItem(KEY)) || { products: [], orders: [] }; }
     catch (err) { return { products: [], orders: [] }; }
   }
+  let syncTimer = 0;
+  let pulling = false;
   function write(data) {
     localStorage.setItem(KEY, JSON.stringify(data));
+    window.dispatchEvent(new Event("tzuspark-shop"));
+    if (!pulling) queueSync();
+  }
+  function productRow(item) {
+    return {
+      id: item.id,
+      sku: item.sku || "",
+      name_zh: item.nameZh || "",
+      name_en: item.nameEn || "",
+      category: item.category === "gift" ? "gift" : "soda",
+      price: Math.max(0, Number(item.price) || 0),
+      stock: Math.max(0, Number(item.stock) || 0),
+      sold: Math.max(0, Number(item.sold) || 0),
+      desc_zh: item.descZh || "",
+      desc_en: item.descEn || "",
+      tone: item.tone || "ginger",
+      status: item.status === "hidden" ? "hidden" : "active",
+      seller: item.seller || "TzuSpark",
+      image_url: item.imageUrl || "",
+      updated_at: new Date().toISOString()
+    };
+  }
+  function productFromRow(row) {
+    return {
+      id: row.id,
+      sku: row.sku || "",
+      nameZh: row.name_zh || "",
+      nameEn: row.name_en || "",
+      category: row.category || "soda",
+      price: Number(row.price) || 0,
+      stock: Number(row.stock) || 0,
+      sold: Number(row.sold) || 0,
+      descZh: row.desc_zh || "",
+      descEn: row.desc_en || "",
+      tone: row.tone || "ginger",
+      status: row.status === "hidden" ? "hidden" : "active",
+      seller: row.seller || "TzuSpark",
+      imageUrl: row.image_url || ""
+    };
+  }
+  function orderRow(order) {
+    return {
+      id: order.id,
+      buyer_id: order.buyerId,
+      buyer_name: order.buyerName || "",
+      buyer_email: order.buyerEmail || "",
+      status: order.status || "placed",
+      fee: Number(order.fee) || 0,
+      shipping: Number(order.shipping) || 0,
+      ship_method: order.shipMethod === "delivery" ? "delivery" : "pickup",
+      receiver: order.receiver || null,
+      items: order.items || [],
+      history: order.history || [],
+      ship_date: order.shipDate || null,
+      arrival_date: order.arrivalDate || null,
+      created_at: order.createdAt || new Date().toISOString(),
+      updated_at: new Date().toISOString()
+    };
+  }
+  function orderFromRow(row) {
+    return {
+      id: row.id,
+      buyerId: row.buyer_id,
+      buyerName: row.buyer_name || "",
+      buyerEmail: row.buyer_email || "",
+      status: row.status || "placed",
+      fee: Number(row.fee) || 0,
+      shipping: Number(row.shipping) || 0,
+      shipMethod: row.ship_method || "pickup",
+      receiver: row.receiver || null,
+      items: Array.isArray(row.items) ? row.items : [],
+      history: Array.isArray(row.history) ? row.history : [],
+      shipDate: row.ship_date || "",
+      arrivalDate: row.arrival_date || "",
+      createdAt: row.created_at
+    };
+  }
+  function orderStamp(order) {
+    const history = Array.isArray(order.history) ? order.history : [];
+    const last = history.length ? history[history.length - 1].at : order.createdAt;
+    const time = new Date(last || order.createdAt || 0).getTime();
+    return Number.isNaN(time) ? 0 : time;
+  }
+  function queueSync() {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => { syncShop(); }, 250);
+  }
+  async function syncShop() {
+    const client = window.tzCreateClient ? window.tzCreateClient() : null;
+    if (!client) return;
+    const person = await who();
+    if (!person) return;
+    const data = read();
+    const staff = person.role === "admin" || person.role === "super_admin";
+    if (staff) {
+      if (Array.isArray(data.products) && data.products.length) {
+        const saved = await client.from("shop_products").upsert(data.products.map(productRow));
+        if (saved.error && /image_url/i.test(saved.error.message || "")) {
+          await client.from("shop_products").upsert(data.products.map((item) => {
+            const row = productRow(item);
+            delete row.image_url;
+            return row;
+          }));
+        }
+      }
+      const orders = (data.orders || []).filter((order) => order.id && order.buyerId);
+      if (orders.length) await client.from("shop_orders").upsert(orders.map(orderRow));
+      return;
+    }
+    const mine = (data.orders || []).filter((order) => order.buyerId === person.id);
+    for (const order of mine) {
+      await client.rpc("place_shop_order", { payload: order });
+    }
+  }
+  async function pullShop() {
+    const client = window.tzCreateClient ? window.tzCreateClient() : null;
+    if (!client) return;
+    const products = await client.from("shop_products").select("*");
+    if (products.error) return;
+    const person = await who();
+    const staff = person && (person.role === "admin" || person.role === "super_admin");
+    const local = read();
+    if (!Array.isArray(local.products)) local.products = [];
+    if (!Array.isArray(local.orders)) local.orders = [];
+    let changed = false;
+    if ((products.data || []).length) {
+      local.products = products.data.map(productFromRow);
+      changed = true;
+    } else if (staff && local.products.length) {
+      await client.from("shop_products").upsert(local.products.map(productRow));
+    }
+    if (person) {
+      const orders = await client.from("shop_orders").select("*").order("created_at", { ascending: false });
+      if (!orders.error) {
+        const remote = (orders.data || []).map(orderFromRow);
+        if (staff && !remote.length && local.orders.length) {
+          await client.from("shop_orders").upsert(local.orders.filter((order) => order.id && order.buyerId).map(orderRow));
+        } else if (remote.length) {
+          const merged = new Map();
+          local.orders.forEach((order) => merged.set(order.id, order));
+          remote.forEach((order) => {
+            const current = merged.get(order.id);
+            if (!current || orderStamp(order) >= orderStamp(current)) merged.set(order.id, order);
+          });
+          local.orders = Array.from(merged.values()).sort((a, b) => orderStamp(b) - orderStamp(a));
+          changed = true;
+        }
+      }
+    }
+    if (!changed) return;
+    pulling = true;
+    localStorage.setItem(KEY, JSON.stringify(local));
+    pulling = false;
     window.dispatchEvent(new Event("tzuspark-shop"));
   }
   function id() {
@@ -344,6 +562,7 @@
         button.classList.toggle("is-on", button.getAttribute("data-shop") === next);
       });
       root.querySelector("#shop-browse").hidden = next !== "browse";
+      document.body.classList.toggle("order-browse", next === "browse" && root.classList.contains("is-shown"));
       cartBox.hidden = next !== "cart";
       if (payBox) payBox.hidden = next !== "pay";
       ordersBox.hidden = next !== "orders";
@@ -370,6 +589,7 @@
       renderGrid();
     });
 
+    let pickedId = "";
     function renderGrid() {
       const data = state();
       const q = root.querySelector("#shop-search").value.trim().toLowerCase();
@@ -394,10 +614,13 @@
         return;
       }
       rows.forEach((item) => {
-        const card = el("article", "shop-card");
+        const card = el("article", "shop-card" + (item.id === pickedId ? " is-picked" : ""));
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-pressed", item.id === pickedId ? "true" : "false");
         const tone = tones.indexOf(item.tone) >= 0 ? item.tone : "ginger";
         const photo = el("div", "shop-photo");
-        photo.append(canShot(tone));
+        photo.append(productShot(item));
         const body = el("div", "shop-body");
         const meta = el("p", "shop-meta", item.sku + "  " + categoryLabel(item.category));
         const title = el("h3", "shop-title", nameOf(item));
@@ -407,7 +630,36 @@
         button.type = "button";
         button.append(bilingual("span", person ? "加入購物車" : "登入後下單", person ? "Add to cart" : "Sign in to order"));
         button.disabled = item.stock < 1;
-        button.addEventListener("click", () => add(item));
+        function pick() {
+          pickedId = item.id;
+          grid.querySelectorAll(".shop-card").forEach((node) => {
+            const on = node === card;
+            node.classList.toggle("is-picked", on);
+            node.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          window.dispatchEvent(new CustomEvent("tzuspark-product", {
+            detail: { id: item.id, nameZh: item.nameZh, nameEn: item.nameEn, price: item.price }
+          }));
+          const fx = document.getElementById("fx");
+          if (fx) {
+            const box = fx.getBoundingClientRect();
+            if (box.bottom < 8 || box.top > window.innerHeight - 8) {
+              fx.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            }
+          }
+        }
+        card.addEventListener("click", pick);
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            pick();
+          }
+        });
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          pick();
+          add(item);
+        });
         body.append(meta, title, price, stock, button);
         card.append(photo, body);
         grid.append(card);
@@ -856,14 +1108,35 @@
         descEn: form.elements.descEn.value.trim(),
         tone: form.elements.tone.value,
         status: form.elements.status.value,
-        seller: "TzuSpark"
+        seller: "TzuSpark",
+        imageUrl: ""
       };
       const existing = data.products.find((row) => row.id === product.id);
       if (existing) {
         product.sold = existing.sold;
-        Object.assign(existing, product);
-      } else data.products.unshift(product);
+        product.imageUrl = existing.imageUrl || "";
+      }
+      const photo = form.elements.photo && form.elements.photo.files && form.elements.photo.files[0];
+      if (photo) {
+        const client = window.tzCreateClient ? window.tzCreateClient() : null;
+        if (!client) {
+          notify("還沒連上資料庫，照片沒有上傳。", "The database is not connected, so the photo was not uploaded.");
+        } else {
+          const ext = (photo.name.split(".").pop() || "jpg").toLowerCase();
+          const path = product.id + "-" + Date.now() + "." + ext;
+          const uploaded = await client.storage.from("shop-images").upload(path, photo, { upsert: true, contentType: photo.type });
+          if (uploaded.error) notify("照片上傳失敗。請先在 Supabase 執行 schema-checklist.sql。", "Photo upload failed. Run schema-checklist.sql in Supabase first.");
+          else product.imageUrl = client.storage.from("shop-images").getPublicUrl(path).data.publicUrl;
+        }
+      }
+      const before = existing ? (existing.nameZh + " / " + existing.price + " / " + existing.stock) : "";
+      if (existing) Object.assign(existing, product);
+      else data.products.unshift(product);
       save(data);
+      logShop(existing ? "update" : "insert",
+        (existing ? "修改" : "新增") + "商品「" + product.nameZh + "」。",
+        (existing ? "Updated" : "Added") + " product \"" + product.nameEn + "\".",
+        before, before, product.nameZh + " / " + product.price + " / " + product.stock, product.nameEn + " / " + product.price + " / " + product.stock);
       form.reset();
       form.elements.id.value = "";
       render();
@@ -883,10 +1156,63 @@
     root.querySelectorAll("[data-shop-tab]").forEach((button) => {
       button.addEventListener("click", () => showShopTab(button.getAttribute("data-shop-tab")));
     });
+    const hiddenColumns = new Set();
+    function paintColumns() {
+      const box = root.querySelector("#stock-columns");
+      if (!box || box.dataset.ready) return;
+      box.dataset.ready = "1";
+      [["0", "項目", "Item"], ["1", "價格", "Price"], ["2", "庫存", "Inventory"], ["3", "已購買", "Purchased"], ["4", "可售", "Available"], ["5", "狀態", "Status"]].forEach(([index, cn, en]) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.checked = true;
+        input.addEventListener("change", () => {
+          if (input.checked) hiddenColumns.delete(index);
+          else hiddenColumns.add(index);
+          render();
+        });
+        label.append(input, document.createTextNode(" " + t(cn, en)));
+        box.append(label);
+      });
+    }
+    function applyColumns() {
+      root.querySelectorAll("[data-shop-pane='stock'] th, [data-shop-pane='stock'] td").forEach((cell) => {
+        const index = String(cell.cellIndex);
+        cell.hidden = hiddenColumns.has(index);
+      });
+    }
+    ["stock-search", "stock-sort", "stock-status"].forEach((id) => {
+      const field = root.querySelector("#" + id);
+      if (field) field.addEventListener("input", render);
+      if (field) field.addEventListener("change", render);
+    });
+    const stockCsv = root.querySelector("#stock-csv");
+    if (stockCsv) stockCsv.addEventListener("click", () => {
+      const rows = [["SKU", "Name", "Price", "Stock", "Sold", "Status"]].concat(state().products.map((item) => [item.sku, item.nameZh, item.price, item.stock, item.sold, item.status]));
+      downloadCsv("tzuspark-inventory.csv", rows);
+    });
+    const orderCsv = root.querySelector("#order-csv");
+    if (orderCsv) orderCsv.addEventListener("click", () => {
+      const rows = [["Order", "Buyer", "Status", "Amount", "Placed"]].concat(state().orders.map((order) => [order.id, order.buyerName || order.buyerEmail || "", order.status, orderTotal(order), order.createdAt || ""]));
+      downloadCsv("tzuspark-orders.csv", rows);
+    });
     function render() {
+      paintColumns();
       const data = state();
       body.replaceChildren();
-      data.products.forEach((item) => {
+      const query = ((root.querySelector("#stock-search") || {}).value || "").trim().toLowerCase();
+      const sortKey = ((root.querySelector("#stock-sort") || {}).value || "name");
+      const statusKey = ((root.querySelector("#stock-status") || {}).value || "");
+      const visible = data.products.filter((item) => {
+        const hay = ((item.nameZh || "") + " " + (item.nameEn || "") + " " + (item.sku || "")).toLowerCase();
+        return (!query || hay.indexOf(query) >= 0) && (!statusKey || item.status === statusKey);
+      }).sort((a, b) => {
+        if (sortKey === "price") return Number(a.price) - Number(b.price);
+        if (sortKey === "stock") return Number(a.stock) - Number(b.stock);
+        if (sortKey === "sold") return Number(b.sold) - Number(a.sold);
+        return nameOf(a).localeCompare(nameOf(b), zh() ? "zh-Hant" : "en");
+      });
+      visible.forEach((item) => {
         const row = document.createElement("tr");
         [nameOf(item), money(item.price), String(item.stock + item.sold), String(item.sold), String(item.stock), statusLabel(item.status)].forEach((value) => {
           row.append(el("td", "", value));
@@ -911,14 +1237,28 @@
         const hide = el("button", "btn btn-line", item.status === "active" ? t("下架", "Hide") : t("上架", "List"));
         hide.type = "button";
         hide.addEventListener("click", () => {
+          const before = item.status;
           item.status = item.status === "active" ? "hidden" : "active";
           save(data);
+          logShop("update", "將商品「" + item.nameZh + "」從「" + before + "」改為「" + item.status + "」。", "Changed product \"" + item.nameEn + "\" from \"" + before + "\" to \"" + item.status + "\".", before, before, item.status, item.status);
           render();
         });
-        actions.append(edit, hide);
+        const remove = el("button", "btn btn-line", t("刪除", "Delete"));
+        remove.type = "button";
+        remove.addEventListener("click", async () => {
+          if (!window.confirm(t("確定刪除「" + item.nameZh + "」？", "Delete \"" + item.nameEn + "\"?"))) return;
+          data.products = data.products.filter((row) => row.id !== item.id);
+          save(data);
+          const client = window.tzCreateClient ? window.tzCreateClient() : null;
+          if (client) await client.from("shop_products").delete().eq("id", item.id);
+          logShop("delete", "刪除商品「" + item.nameZh + "」。", "Deleted product \"" + item.nameEn + "\".", item.nameZh, item.nameEn, "", "");
+          render();
+        });
+        actions.append(edit, hide, remove);
         row.append(actions);
         body.append(row);
       });
+      applyColumns();
       orders.replaceChildren();
       if (deskNote) orders.append(el("p", "desk-note", deskNote));
       if (!data.orders.length) {
@@ -985,6 +1325,8 @@
       live.status = status;
       if (extra) Object.assign(live, extra);
       save(data);
+      noticeBuyer(live, status);
+      logShop("update", "將訂單「" + live.id + "」更新為「" + status + "」。", "Updated order \"" + live.id + "\" to \"" + status + "\".", order.status, order.status, status, status);
       if (notice) notify(notice[0], notice[1]);
       render();
     }
@@ -1062,9 +1404,10 @@
     rows.forEach((order) => root.append(orderCard(order)));
   }
 
-  window.TzuShop = { mountBuyer, mountSeller, state, mountOrders };
+  window.TzuShop = { mountBuyer, mountSeller, state, mountOrders, syncShop, pullShop };
   const buyer = document.getElementById("order");
   if (buyer) mountBuyer(buyer);
   const seller = document.getElementById("panel-shop");
   if (seller) mountSeller(seller);
+  pullShop();
 })();
