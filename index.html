@@ -123,7 +123,7 @@
     body.menu-collapsed .chrome-sticky,
     body.menu-collapsed .menu-toggle { display: none !important; }
     body.menu-collapsed { --header: 0px; }
-    .branding-header { background: var(--cream); border-bottom: 1px solid var(--nav-line); }
+    .branding-header { position: relative; z-index: 45; background: var(--cream); border-bottom: 1px solid var(--nav-line); }
     .branding-inner {
       display: flex;
       align-items: center;
@@ -308,7 +308,8 @@
     #esg,
     #faq,
     #b2c,
-    #b2b { display: none; }
+    #b2b,
+    #shipping { display: none; }
     body.view-page #order.is-shown,
     body.view-page #details.is-shown,
     body.view-page #oem.is-shown,
@@ -316,7 +317,10 @@
     body.view-page #esg.is-shown,
     body.view-page #faq.is-shown,
     body.view-page #b2c.is-shown,
-    body.view-page #b2b.is-shown { display: block; }
+    body.view-page #b2b.is-shown,
+    body.view-page #shipping.is-shown { display: block; }
+    body.view-page main > #shipping.is-shown { padding-top: 0; }
+    #shipping .wrap { width: 100%; }
     body.view-page main > section.is-shown h2 { display: none; }
     body.view-page section.card-focus .offer { display: none !important; }
     body.view-page section.card-focus .offer.is-shown { display: block !important; }
@@ -355,24 +359,42 @@
       box-shadow: 0 6px 14px rgba(80, 20, 30, 0.18);
     }
     .logo span { font-size: 1.7rem; letter-spacing: -0.03em; line-height: 1; }
-    .hub-search { display: flex; justify-content: flex-end; margin: 0 0 18px; }
-    .site-search { position: relative; width: min(280px, 100%); }
+    .site-search { position: relative; width: min(220px, 100%); margin-left: auto; flex: none; }
+    .search-field {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid #e4c4cb;
+      border-radius: 12px;
+      background: #fff;
+      padding: 0 10px;
+      box-shadow: 0 8px 18px rgba(107, 42, 54, 0.06);
+    }
+    .search-icon {
+      display: grid;
+      place-items: center;
+      color: var(--wine);
+      flex: none;
+    }
+    .search-icon svg { width: 16px; height: 16px; }
     .site-search input {
       width: 100%;
       box-sizing: border-box;
-      border: 1px solid var(--nav-line);
-      border-radius: 12px;
-      padding: 11px 14px;
-      background: #fff;
+      border: 0;
+      border-radius: 0;
+      padding: 6px 0;
+      background: transparent;
       color: var(--ink);
+      font-size: 14px;
       font-family: "Source Sans 3", "Noto Sans TC", sans-serif;
     }
-    .site-search input:focus { outline: 3px solid var(--plum); outline-offset: 2px; }
+    .site-search input:focus { outline: none; }
+    .search-field:focus-within { outline: 3px solid var(--plum); outline-offset: 2px; }
     .search-results {
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 280px;
+      width: min(260px, 100%);
       margin: 0;
       padding: 8px;
       list-style: none;
@@ -518,25 +540,76 @@
     }
     @keyframes dash { to { stroke-dashoffset: -220; } }
 
-    .paths { background: var(--cream); padding: 6px 0 8px; }
-    .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .path-card {
-      background: #fff;
-      border-radius: 22px;
-      padding: 22px 22px 20px;
-      box-shadow: var(--shadow);
-      border-top: 6px solid var(--gold);
+    .paths { background: var(--cream); padding: 0; }
+    .home-carousel { position: relative; margin-top: 0; }
+    .home-viewport {
+      position: relative;
+      aspect-ratio: 12 / 5;
+      overflow: hidden;
+      overflow: clip;
+      border-radius: 0;
+      background: #f3e6df;
     }
-    .path-card.biz { border-top-color: var(--plum); }
-    .path-kicker {
+    .home-slide {
+      position: absolute;
+      inset: 0;
       margin: 0;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--plum);
-      font-size: 13px;
+      transform: translateX(100%);
+      transition: transform .55s ease;
     }
-    .path-card h2 { margin: 6px 0 8px; color: var(--wine); font-size: clamp(28px, 3vw, 36px); }
-    .path-card p { margin: 0 0 16px; color: #6d4450; line-height: 1.55; }
+    .home-slide.is-active { transform: translateX(0); z-index: 1; }
+    .home-slide.is-leaving-left { transform: translateX(-100%); z-index: 1; }
+    .home-slide.is-leaving-right { transform: translateX(100%); z-index: 1; }
+    .home-slide.is-enter-left,
+    .home-slide.is-enter-right { transition: none; }
+    .home-slide.is-enter-left { transform: translateX(-100%); }
+    .home-slide.is-enter-right { transform: translateX(100%); }
+    .home-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .home-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 252, 249, .94);
+      color: var(--wine);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+    .home-carousel:hover .home-arrow,
+    .home-carousel:focus-within .home-arrow {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .home-arrow svg { width: 22px; height: 22px; }
+    .home-prev { left: 14px; }
+    .home-next { right: 14px; }
+    @media (hover: none), (pointer: coarse) {
+      .home-arrow { opacity: 1; pointer-events: auto; }
+    }
+    @media (max-width: 640px) {
+      .home-viewport { border-radius: 0; aspect-ratio: 16 / 9; }
+      .home-arrow { width: 40px; height: 40px; opacity: 1; pointer-events: auto; }
+      .home-prev { left: 8px; }
+      .home-next { right: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .home-slide { transition: none; }
+      .home-arrow { transition: none; }
+    }
     .lane { background: var(--cream); padding: 12px 0 78px; }
     .lane.biz { background: #FBE6EA; }
     .lane-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -560,6 +633,70 @@
     .lane-step h3 { margin: 0 0 4px; color: var(--wine); font-size: 18px; }
     .lane-step p { margin: 0; color: #6d4450; line-height: 1.5; }
     .lane-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
+    .ship-carousel { position: relative; margin-top: 0; }
+    .ship-viewport {
+      position: relative;
+      aspect-ratio: 12 / 5;
+      overflow: hidden;
+      overflow: clip;
+      border-radius: 0;
+      background: #d5e3ea;
+    }
+    .ship-slide {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      transform: translateX(100%);
+      transition: transform .55s ease;
+    }
+    .ship-slide.is-active { transform: translateX(0); z-index: 1; }
+    .ship-slide.is-leaving-left { transform: translateX(-100%); z-index: 1; }
+    .ship-slide.is-leaving-right { transform: translateX(100%); z-index: 1; }
+    .ship-slide.is-enter-left,
+    .ship-slide.is-enter-right { transition: none; }
+    .ship-slide.is-enter-left { transform: translateX(-100%); }
+    .ship-slide.is-enter-right { transform: translateX(100%); }
+    .ship-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ship-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 252, 249, .94);
+      color: var(--wine);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+    }
+    .ship-arrow svg { width: 22px; height: 22px; }
+    .ship-prev { left: 14px; }
+    .ship-next { right: 14px; }
+    .port-credit {
+      margin: 10px 20px 0;
+      text-align: center;
+      color: #6d4450;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .port-credit a { color: var(--wine); }
+    @media (max-width: 640px) {
+      .ship-viewport { border-radius: 0; aspect-ratio: 16 / 9; }
+      .ship-arrow { width: 40px; height: 40px; }
+      .ship-prev { left: 8px; }
+      .ship-next { right: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ship-slide { transition: none; }
+    }
     .lane .steps { margin-top: 48px; }
     .hub { background: var(--cream); padding: 10px 0 78px; }
     .hub-head {
@@ -884,8 +1021,92 @@
       line-height: 1.55;
     }
 
-    .oem { background: #FBE6EA; padding: 78px 0; }
+    .oem { background: #fff; padding: 36px 0 78px; }
+    #oem .wrap { padding-inline: 28px; box-sizing: border-box; }
     .oem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .oem-lead { max-width: 920px; margin: 0 0 8px; }
+    .oem-lead p {
+      margin: 0 0 14px;
+      color: #3f2c33;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .oem-lead .oem-kicker {
+      margin: 0 0 16px;
+      color: var(--wine);
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .oem-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 260px) 1fr;
+      gap: 18px 48px;
+      padding: 32px 0;
+      border-top: 1px solid #eadfe2;
+    }
+    .oem-num {
+      display: block;
+      margin: 0 0 8px;
+      color: #c4a46a;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .oem-side h3 {
+      margin: 0;
+      color: var(--wine);
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .oem-main h4 {
+      margin: 0 0 12px;
+      color: var(--wine);
+      font-size: clamp(20px, 2.2vw, 24px);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .oem-main p {
+      margin: 0 0 12px;
+      color: #3f2c33;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .oem-main ul,
+    .oem-main ol {
+      margin: 0;
+      padding-left: 1.2em;
+      color: #3f2c33;
+      line-height: 1.85;
+    }
+    .oem-main li { margin: 0 0 4px; }
+    .oem-label { font-weight: 700; color: var(--wine); }
+    .oem-close {
+      padding: 36px 0 0;
+      border-top: 1px solid #eadfe2;
+    }
+    .oem-close h3 {
+      margin: 0 0 12px;
+      color: var(--wine);
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.35;
+    }
+    .oem-close p {
+      margin: 0 0 12px;
+      color: #3f2c33;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .oem-sign {
+      margin-top: 22px;
+      color: var(--wine);
+      font-weight: 700;
+    }
+    .oem-sign span { display: block; }
+    @media (max-width: 800px) {
+      .oem-row { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
+    }
     .offer {
       background: #fff;
       border-radius: 22px;
@@ -1326,6 +1547,9 @@
       .nav > a, .nav .drop-trigger { padding: 8px 2px; }
       .nav-actions { margin: 4px 0 12px; padding: 0 12px; }
       .nav .drop-menu { position: static; width: max-content; min-width: 168px; box-shadow: none; }
+      .branding-inner { flex-wrap: wrap; }
+      .site-search { order: 3; width: min(240px, 100%); margin: 0 0 0 auto; }
+      .search-results { width: 100%; }
       .hub-grid, .lane-steps { grid-template-columns: 1fr 1fr; }
       .flavor-board { grid-template-columns: repeat(3, 1fr); }
       .steps { grid-template-columns: 1fr 1fr; }
@@ -1344,8 +1568,9 @@
       .rule { display: none; }
     }
     @media (max-width: 640px) {
+      #oem .wrap { padding-inline: 16px; }
       .wrap { width: min(1240px, calc(100% - 28px)); }
-      .hub-grid, .can-row, .specs, .oem-grid, .steps, .hero-grid, .split, .path-grid, .lane-steps, .process-overview-row, .about-grid { grid-template-columns: 1fr; }
+      .hub-grid, .can-row, .specs, .oem-grid, .steps, .hero-grid, .split, .lane-steps, .process-overview-row, .about-grid { grid-template-columns: 1fr; }
       .about-card { padding: 20px 18px 22px; }
       .flavor-board { grid-template-columns: 1fr 1fr; }
       .can { width: 180px; }
@@ -1602,6 +1827,22 @@
             <span class="brand-name">TzuSpark</span>
           </a>
         </div>
+        <form class="site-search" id="search-form" role="search">
+          <label class="sr-only" for="q"><span class="zh">搜尋</span><span class="en">Search</span></label>
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.2 14.2 13.6 6.4l3.4 4.6L6.6 18.8z"/>
+                <path d="M13.8 6.1 17.6 3.4l2.8 3.8-3.8 2.7"/>
+                <path d="M8.4 16.4 6.2 21"/>
+                <path d="M11.6 14.4 13.4 21"/>
+                <circle cx="18.8" cy="5.1" r="1.15"/>
+              </svg>
+            </span>
+            <input id="q" type="search" placeholder="搜尋" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+          </div>
+          <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+        </form>
         <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-main-nav" data-menu-toggle>☰</button>
       </div>
     </div>
@@ -1631,6 +1872,7 @@
               <div class="drop-menu">
                 <a href="#b2c"><span class="zh">消費者 B2C</span><span class="en">Shoppers B2C</span></a>
                 <a href="#b2b"><span class="zh">企業合作 B2B</span><span class="en">Business B2B</span></a>
+                <a href="#shipping"><span class="zh">合作船運</span><span class="en">Shipping Partnership</span></a>
               </div>
             </div>
             <div class="drop">
@@ -1755,22 +1997,21 @@
       </svg>
     </section>
 
-    <section class="paths" id="paths" aria-labelledby="paths-title">
-      <div class="wrap">
-        <h2 class="sr-only" id="paths-title"><span class="zh">兩種合作方式</span><span class="en">Two ways in</span></h2>
-        <div class="path-grid">
-          <article class="path-card">
-            <p class="path-kicker">B2C</p>
-            <h2><span class="zh">消費者</span><span class="en">Shoppers</span></h2>
-            <p><span class="zh">二十款氣泡汽水。登入後可以加入購物車並下單。</span><span class="en">Twenty sparkling sodas. Sign in to add them to the cart and place an order.</span></p>
-            <a class="btn btn-gold" href="#b2c"><span class="zh">了解怎麼買</span><span class="en">How to buy</span></a>
-          </article>
-          <article class="path-card biz">
-            <p class="path-kicker">B2B</p>
-            <h2><span class="zh">企業合作</span><span class="en">Business</span></h2>
-            <p><span class="zh">配方合作、自有品牌罐裝，小批量也歡迎。</span><span class="en">Recipe collaboration, private-label cans, and small runs are welcome.</span></p>
-            <a class="btn btn-outline" href="#b2b"><span class="zh">了解合作方式</span><span class="en">How to partner</span></a>
-          </article>
+    <section class="paths" id="paths" aria-label="TzuSpark">
+      <div class="home-carousel" aria-roledescription="carousel" aria-label="TzuSpark">
+        <div class="home-viewport">
+          <figure class="home-slide is-active">
+            <img src="images/home/cans.jpg?v=1" alt="四款 TzuSpark 氣泡汽水罐與新鮮水果" data-alt-zh="四款 TzuSpark 氣泡汽水罐與新鮮水果" data-alt-en="Four TzuSpark sparkling soda cans with fresh fruit">
+          </figure>
+          <figure class="home-slide">
+            <img src="images/home/ship-globe.jpg?v=1" alt="貨櫃船航向地球，象徵把產品送往世界各地" data-alt-zh="貨櫃船航向地球，象徵把產品送往世界各地" data-alt-en="Container ship sailing toward a globe, carrying products worldwide">
+          </figure>
+          <button type="button" class="home-arrow home-prev" aria-label="上一張">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button type="button" class="home-arrow home-next" aria-label="下一張">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -1828,14 +2069,54 @@
       </div>
     </section>
 
-    <section class="hub" id="hub" aria-label="Search">
+    <section class="lane ship-lane" id="shipping">
       <div class="wrap">
-        <div class="hub-search">
-          <form class="site-search" id="search-form" role="search">
-            <label class="sr-only" for="q"><span class="zh">搜尋</span><span class="en">Search</span></label>
-            <input id="q" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
-            <ul class="search-results" id="search-results" role="listbox" hidden></ul>
-          </form>
+        <h2 class="ship-title"><span class="zh">合作船運</span><span class="en">Shipping Partnership</span></h2>
+        <div class="ship-carousel" aria-roledescription="carousel">
+          <div class="ship-viewport">
+            <figure class="ship-slide is-active">
+              <img src="images/shipping/container-ship.jpg?v=1" alt="貨櫃船航行在港口外海" data-alt-zh="貨櫃船航行在港口外海" data-alt-en="Container ship sailing near a port">
+              <div class="ship-credit-src" hidden>
+                <span class="zh">照片：貨櫃船</span>
+                <span class="en">Photo: container ship</span>
+              </div>
+            </figure>
+            <figure class="ship-slide">
+              <img src="images/shipping/wanhai-a05.jpg?v=1" alt="萬海貨櫃船 WAN HAI A05 停靠港口" data-alt-zh="萬海貨櫃船 WAN HAI A05 停靠港口" data-alt-en="Wan Hai container ship WAN HAI A05 stopped at port">
+              <div class="ship-credit-src" hidden>
+                <span class="zh">照片：<a href="https://commons.wikimedia.org/wiki/File:M-V_Wan_Hai_A05_-_Flickr_-_A_Guy_Named_Nyal.jpg">A Guy Named Nyal</a>，萬海 WAN HAI A05，<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span>
+                <span class="en">Photo: <a href="https://commons.wikimedia.org/wiki/File:M-V_Wan_Hai_A05_-_Flickr_-_A_Guy_Named_Nyal.jpg">A Guy Named Nyal</a>, Wan Hai WAN HAI A05, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span>
+              </div>
+            </figure>
+            <figure class="ship-slide">
+              <img src="images/shipping/ever-aeon.jpg?v=1" alt="長榮貨櫃船 EVER AEON 停靠港口" data-alt-zh="長榮貨櫃船 EVER AEON 停靠港口" data-alt-en="Evergreen container ship EVER AEON stopped at port">
+              <div class="ship-credit-src" hidden>
+                <span class="zh">照片：<a href="https://commons.wikimedia.org/wiki/File:Container_ship_Ever_Aeon_-_IMO9943279_-_moored_at_Container_Terminal_Burchardkai,_Hamburg-9456.jpg">Raimond Spekking</a>，長榮 EVER AEON，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+                <span class="en">Photo: <a href="https://commons.wikimedia.org/wiki/File:Container_ship_Ever_Aeon_-_IMO9943279_-_moored_at_Container_Terminal_Burchardkai,_Hamburg-9456.jpg">Raimond Spekking</a>, Evergreen EVER AEON, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+              </div>
+            </figure>
+            <figure class="ship-slide">
+              <img src="images/shipping/wanhai-605.jpg?v=1" alt="萬海貨櫃船 WAN HAI 605 停靠港口" data-alt-zh="萬海貨櫃船 WAN HAI 605 停靠港口" data-alt-en="Wan Hai container ship WAN HAI 605 stopped at port">
+              <div class="ship-credit-src" hidden>
+                <span class="zh">照片：<a href="https://commons.wikimedia.org/wiki/File:British_Columbia_IMG_2467_(14419250587).jpg">Maciej</a>，萬海 WAN HAI 605，<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span>
+                <span class="en">Photo: <a href="https://commons.wikimedia.org/wiki/File:British_Columbia_IMG_2467_(14419250587).jpg">Maciej</a>, Wan Hai WAN HAI 605, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span>
+              </div>
+            </figure>
+            <figure class="ship-slide">
+              <img src="images/shipping/ever-ace.jpg?v=1" alt="長榮貨櫃船 EVER ACE 停靠港口" data-alt-zh="長榮貨櫃船 EVER ACE 停靠港口" data-alt-en="Evergreen container ship EVER ACE stopped at port">
+              <div class="ship-credit-src" hidden>
+                <span class="zh">照片：<a href="https://commons.wikimedia.org/wiki/File:Ever_Ace_in_Hamborg_Habour,_2022.jpg">Thomas Dahlstrøm Nielsen</a>，長榮 EVER ACE，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+                <span class="en">Photo: <a href="https://commons.wikimedia.org/wiki/File:Ever_Ace_in_Hamborg_Habour,_2022.jpg">Thomas Dahlstrøm Nielsen</a>, Evergreen EVER ACE, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+              </div>
+            </figure>
+            <button type="button" class="ship-arrow ship-prev" aria-label="上一張">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <button type="button" class="ship-arrow ship-next" aria-label="下一張">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="port-credit" id="ship-credit"></p>
         </div>
       </div>
     </section>
@@ -2059,26 +2340,102 @@
 
     <section class="oem" id="oem">
       <div class="wrap">
-        <div class="center-copy">
-          <h2><span class="zh">代工服務</span><span class="en">OEM Services</span></h2>
-          <p><span class="zh">你的品牌，我們的氣泡。夥伴可以用我們做 TzuSpark 的同一份用心，做出自己的氣泡汽水。</span><span class="en">Your brand, our spark. Partners can build a sparkling soda with the same care we give TzuSpark.</span></p>
+        <h2><span class="zh">代工服務</span><span class="en">OEM Services</span></h2>
+        <div class="oem-lead">
+          <p class="oem-kicker"><span class="zh">你的品牌，我們一起打造。</span><span class="en">Your brand, built together.</span></p>
+          <p><span class="zh">TzuSpark 不僅專注於自有品牌水果氣泡飲料的開發，也希望將我們對飲料風味、產品設計及品牌經營的熱情，分享給更多想創立飲料品牌的合作夥伴。</span><span class="en">TzuSpark focuses on developing its own fruit sparkling drinks, and also wants to share its passion for flavor, product design, and brand building with partners who want to start a drink brand.</span></p>
+          <p><span class="zh">我們了解，每個品牌都有自己的故事與想法。因此，我們提供彈性化的飲料代工合作服務，從最初的口味構想、配方調整，到產品充填、罐裝及包裝，陪伴合作夥伴逐步實現自己的飲料品牌。</span><span class="en">We know every brand has its own story and ideas. So we offer flexible beverage manufacturing partnerships, from the first flavor idea and recipe adjustment to filling, canning, and packaging, walking with partners as they build their own drink brand.</span></p>
+          <p><span class="zh">無論你已經有明確的產品方向，或是正準備踏出創立品牌的第一步，都可以與 TzuSpark 一起討論，尋找適合的產品定位與合作方式。</span><span class="en">Whether you already have a clear product direction or are taking the first step toward a new brand, you can talk with TzuSpark and find the product position and way of working that fit.</span></p>
         </div>
-        <div class="oem-grid">
-          <article class="offer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L18 10l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg>
-            <h3><span class="zh">配方合作</span><span class="en">Recipe collaboration</span></h3>
-            <p><span class="zh">可以從 TzuSpark 的口味開始，也可以帶來你自己的想法。我們會調到氣泡喝起來剛好。</span><span class="en">Start from a TzuSpark flavor or bring a flavor idea of your own. We shape it until the sparkle tastes right.</span></p>
-          </article>
-          <article class="offer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 7h8l1 3H7l1-3z"/><path d="M7 10h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8z"/></svg>
-            <h3><span class="zh">自有品牌罐裝</span><span class="en">Private-label cans</span></h3>
-            <p><span class="zh">把你的名字放上罐子。我們充填、封罐、包裝，讓氣泡汽水可以直接上架。</span><span class="en">Put your name on the can. We fill, seal, and pack sparkling soda that is ready for your shelf.</span></p>
-          </article>
-          <article class="offer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h7v12H3zM14 4h7v16h-7z"/><path d="M3 12h7M14 10h7"/></svg>
-            <h3><span class="zh">小批量也歡迎</span><span class="en">Small runs welcome</span></h3>
-            <p><span class="zh">個人品牌不需要一開始就下很大的訂單。新品牌也可以先做用心的小批量。</span><span class="en">A personal brand does not need a giant first order. We pack thoughtful batches for new labels.</span></p>
-          </article>
+
+        <article class="oem-row">
+          <div class="oem-side">
+            <span class="oem-num">01</span>
+            <h3><span class="zh">配方合作</span><span class="en">Beverage Formula Development</span></h3>
+          </div>
+          <div class="oem-main">
+            <h4><span class="zh">每一款好喝的飲料，都從好的風味構想開始。</span><span class="en">Every good drink starts with a good flavor idea.</span></h4>
+            <p><span class="zh">如果你已經有喜歡的水果口味，或是想開發市場上較少見的飲料風格，我們可以從 TzuSpark 現有的水果氣泡飲料系列出發，討論不同的風味組合與產品方向。我們重視每款飲料的風味特色，透過配方討論與調整，讓產品在甜度、酸度、果香及氣泡口感之間取得適當平衡，打造更符合品牌需求的專屬飲料。</span><span class="en">If you already have a fruit flavor you like, or want to develop a drink style that is less common in the market, we can start from the current TzuSpark fruit sparkling series and discuss flavor combinations and product directions. We care about the character of each drink. Through recipe discussion and adjustment, we balance sweetness, acidity, fruit aroma, and sparkle so the drink fits the brand.</span></p>
+            <p class="oem-label"><span class="zh">合作內容：</span><span class="en">What we work on:</span></p>
+            <ul>
+              <li><span class="zh">水果口味與產品方向討論。</span><span class="en">Fruit flavor and product direction.</span></li>
+              <li><span class="zh">飲料配方開發與風味調整。</span><span class="en">Recipe development and flavor adjustment.</span></li>
+              <li><span class="zh">甜度、酸度及氣泡口感規劃。</span><span class="en">Planning sweetness, acidity, and sparkle.</span></li>
+              <li><span class="zh">產品試作與風味確認。</span><span class="en">Sample trials and flavor confirmation.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="oem-row">
+          <div class="oem-side">
+            <span class="oem-num">02</span>
+            <h3><span class="zh">自有品牌罐裝</span><span class="en">Private Label &amp; Can Packaging</span></h3>
+          </div>
+          <div class="oem-main">
+            <h4><span class="zh">讓你的品牌，不只是出現在名字上，更能成為一款真正的飲料產品。</span><span class="en">Let your brand appear as more than a name, and become a real drink.</span></h4>
+            <p><span class="zh">TzuSpark 提供品牌客製化罐裝合作，讓合作夥伴能夠依照自己的品牌定位，規劃專屬的產品名稱、罐身視覺及包裝設計。</span><span class="en">TzuSpark offers custom can packaging so partners can plan a product name, can design, and packaging that match their brand.</span></p>
+            <p><span class="zh">從品牌 Logo、產品口味標示到整體包裝風格，都可以依照合作需求進行討論，讓每一罐飲料都呈現品牌獨有的特色。</span><span class="en">From the logo and flavor label to the overall packaging style, we can discuss what the partnership needs, so every can shows the brand's own character.</span></p>
+            <p class="oem-label"><span class="zh">合作內容：</span><span class="en">What we work on:</span></p>
+            <ul>
+              <li><span class="zh">自有品牌名稱與 Logo 規劃。</span><span class="en">Private-label name and logo planning.</span></li>
+              <li><span class="zh">飲料罐身及包裝視覺設計。</span><span class="en">Can and packaging visual design.</span></li>
+              <li><span class="zh">不同口味的產品包裝規劃。</span><span class="en">Packaging plans for different flavors.</span></li>
+              <li><span class="zh">飲料充填、封罐及包裝合作。</span><span class="en">Filling, sealing, and packing.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="oem-row">
+          <div class="oem-side">
+            <span class="oem-num">03</span>
+            <h3><span class="zh">小批量生產</span><span class="en">Small-Batch Production</span></h3>
+          </div>
+          <div class="oem-main">
+            <h4><span class="zh">不需要一開始就投入大量訂單，也能開始實現你的品牌想法。</span><span class="en">You do not need a large first order to start bringing a brand idea to life.</span></h4>
+            <p><span class="zh">對於剛起步的新創品牌、小型企業或正在測試市場的合作夥伴，我們重視彈性化的合作方式，可以依照產品需求討論合適的生產規模與合作方案。透過小批量產品開發的規劃，讓品牌有機會先了解消費者對產品的反應，再依照市場需求思考後續發展。</span><span class="en">For new brands, small companies, or partners testing the market, we value flexible cooperation and can discuss a production scale and plan that fit the product. Through small-batch development, a brand can first see how people respond, then think about the next step from market demand.</span></p>
+            <p class="oem-label"><span class="zh">合作內容：</span><span class="en">What we work on:</span></p>
+            <ul>
+              <li><span class="zh">小型品牌及新創團隊合作洽談。</span><span class="en">Talks with small brands and new teams.</span></li>
+              <li><span class="zh">生產數量與合作需求評估。</span><span class="en">Review of quantity and partnership needs.</span></li>
+              <li><span class="zh">產品口味及包裝選擇。</span><span class="en">Flavor and packaging choices.</span></li>
+              <li><span class="zh">後續產品調整與擴大生產規劃。</span><span class="en">Later adjustments and plans to scale production.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="oem-row">
+          <div class="oem-side">
+            <span class="oem-num">04</span>
+            <h3><span class="zh">品質與包裝</span><span class="en">Quality &amp; Packaging</span></h3>
+          </div>
+          <div class="oem-main">
+            <h4><span class="zh">我們相信，產品的品質與包裝同樣重要。</span><span class="en">We believe product quality and packaging matter equally.</span></h4>
+            <p><span class="zh">從原料選擇、配方確認到產品充填與包裝，每個環節都需要仔細規劃。我們希望透過完善的產品製作流程與包裝設計，讓合作品牌能夠呈現良好的產品形象，並提供消費者穩定的飲用體驗。</span><span class="en">From ingredient choice and recipe confirmation to filling and packing, every step needs careful planning. With a complete making process and packaging design, we want partner brands to present a good product image and give people a steady drinking experience.</span></p>
+          </div>
+        </article>
+
+        <article class="oem-row">
+          <div class="oem-side">
+            <span class="oem-num">05</span>
+            <h3><span class="zh">合作流程</span><span class="en">Our Cooperation Process</span></h3>
+          </div>
+          <div class="oem-main">
+            <h4><span class="zh">從一個簡單的想法開始，逐步完成專屬於你的飲料產品。</span><span class="en">Start from a simple idea and gradually complete a drink that belongs to you.</span></h4>
+            <ol>
+              <li><span class="zh">需求洽談：了解品牌理念、產品方向及合作需求。</span><span class="en">Needs discussion: understand the brand idea, product direction, and partnership needs.</span></li>
+              <li><span class="zh">配方開發：討論水果口味、飲料風味及產品特色。</span><span class="en">Recipe development: discuss fruit flavor, drink taste, and product character.</span></li>
+              <li><span class="zh">樣品確認：進行產品試作，確認口味與整體方向。</span><span class="en">Sample confirmation: make a trial batch and confirm the taste and overall direction.</span></li>
+              <li><span class="zh">包裝規劃：討論品牌 Logo、罐身設計及包裝需求。</span><span class="en">Packaging plan: discuss the logo, can design, and packaging needs.</span></li>
+              <li><span class="zh">生產合作：確認合作條件後，安排產品生產及後續包裝。</span><span class="en">Production: after terms are confirmed, arrange production and later packaging.</span></li>
+            </ol>
+          </div>
+        </article>
+
+        <div class="oem-close">
+          <h3><span class="zh">一起創造屬於你的品牌！</span><span class="en">Let's Create Something Together!</span></h3>
+          <p><span class="zh">不論你是正在籌備新品牌的創業者，還是希望開發專屬飲料產品的企業，TzuSpark 都歡迎你與我們分享想法。</span><span class="en">Whether you are a founder preparing a new brand or a company that wants its own drink, TzuSpark welcomes you to share the idea.</span></p>
+          <p><span class="zh">讓我們從一個口味、一個創意開始，一起打造屬於你的品牌飲料。</span><span class="en">Let us start from one flavor and one idea, and build your brand's drink together.</span></p>
+          <p class="oem-sign"><span class="zh">你的品牌，由我們一起點亮。</span><span class="en">Your Brand, Our Spark.</span></p>
         </div>
       </div>
     </section>
@@ -2424,6 +2781,17 @@
         langToggle.setAttribute("aria-label", isEn ? "切換為中文" : "Switch to English");
       }
       if (searchInput) searchInput.placeholder = isEn ? "Search" : "搜尋";
+      document.querySelectorAll(".ship-slide img, .home-slide img").forEach((img) => {
+        img.alt = isEn ? img.dataset.altEn : img.dataset.altZh;
+      });
+      const shipPrev = document.querySelector(".ship-prev");
+      const shipNext = document.querySelector(".ship-next");
+      if (shipPrev) shipPrev.setAttribute("aria-label", isEn ? "Previous photo" : "上一張");
+      if (shipNext) shipNext.setAttribute("aria-label", isEn ? "Next photo" : "下一張");
+      const homePrev = document.querySelector(".home-prev");
+      const homeNext = document.querySelector(".home-next");
+      if (homePrev) homePrev.setAttribute("aria-label", isEn ? "Previous photo" : "上一張");
+      if (homeNext) homeNext.setAttribute("aria-label", isEn ? "Next photo" : "下一張");
       document.title = isEn ? "TzuSpark — All-natural sparkling soda" : "TzuSpark — 全天然氣泡汽水";
       syncTopics(isEn);
       document.dispatchEvent(new CustomEvent("tzuspark-locale"));
@@ -2512,6 +2880,7 @@
       ["產品資訊", "Product Details", "#details", "成分、罐裝規格、風味", "Ingredients, can size, tasting notes"],
       ["產品訂購", "Order", "#order", "瀏覽、購物車、下單", "Browse, cart, and checkout"],
       ["合作方式", "Partnerships", "#b2c", "消費者與企業合作", "Shoppers and business partners"],
+      ["合作船運", "Shipping Partnership", "#shipping", "萬海與長榮貨櫃船停靠港口", "Wan Hai and Evergreen ships stopped at port"],
       ["消費者 B2C", "Shoppers B2C", "#b2c", "登入後加入購物車並下單", "Sign in, add to the cart, and order"],
       ["企業合作 B2B", "Business B2B", "#b2b", "配方、自有品牌、小批量", "Recipes, private label, small runs"],
       ["ESG", "ESG", "#esg", "環境、社會、治理", "Environment, social, and governance"],
@@ -2555,6 +2924,7 @@
       order: ["產品", "Products", "產品訂購", "Order"],
       b2c: ["合作方式", "Partnerships", "消費者 B2C", "Shoppers B2C"],
       b2b: ["合作方式", "Partnerships", "企業合作 B2B", "Business B2B"],
+      shipping: ["合作方式", "Partnerships", "合作船運", "Shipping Partnership"],
       esg: ["ESG", "ESG", "ESG", "ESG"],
       "esg-environment": ["ESG", "ESG", "環境", "Environment"],
       "esg-social": ["ESG", "ESG", "社會", "Social"],
@@ -2764,6 +3134,109 @@
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js");
     }
+    (function () {
+      const root = document.querySelector(".ship-carousel");
+      if (!root) return;
+      const slides = [...root.querySelectorAll(".ship-slide")];
+      const viewport = root.querySelector(".ship-viewport");
+      const credit = document.getElementById("ship-credit");
+      function lockScroll() { viewport.scrollLeft = 0; }
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let index = 0;
+      let timer = 0;
+      let busy = false;
+      function paintCredit() {
+        credit.innerHTML = slides[index].querySelector(".ship-credit-src").innerHTML;
+      }
+      function show(nextIndex, dir) {
+        if (busy || nextIndex === index) return;
+        const current = slides[index];
+        const incoming = slides[nextIndex];
+        slides.forEach((slide) => {
+          if (slide !== current) slide.classList.remove("is-active", "is-leaving-left", "is-leaving-right", "is-enter-left", "is-enter-right");
+        });
+        if (reduce) {
+          current.classList.remove("is-active");
+          incoming.classList.add("is-active");
+        } else {
+          busy = true;
+          incoming.classList.add(dir < 0 ? "is-enter-left" : "is-enter-right");
+          incoming.getBoundingClientRect();
+          current.classList.add(dir < 0 ? "is-leaving-right" : "is-leaving-left");
+          current.classList.remove("is-active");
+          incoming.classList.remove("is-enter-left", "is-enter-right");
+          incoming.classList.add("is-active");
+          window.setTimeout(() => {
+            current.classList.remove("is-leaving-left", "is-leaving-right");
+            busy = false;
+          }, 560);
+        }
+        index = nextIndex;
+        paintCredit();
+        lockScroll();
+      }
+      function next() { show((index + 1) % slides.length, 1); }
+      function prev() { show((index - 1 + slides.length) % slides.length, -1); }
+      function restart() {
+        window.clearInterval(timer);
+        if (!reduce) timer = window.setInterval(next, 10000);
+      }
+      root.querySelector(".ship-next").addEventListener("click", () => { next(); restart(); });
+      root.querySelector(".ship-prev").addEventListener("click", () => { prev(); restart(); });
+      document.addEventListener("tzuspark-locale", paintCredit);
+      paintCredit();
+      lockScroll();
+      viewport.addEventListener("scroll", lockScroll);
+      restart();
+    })();
+    (function () {
+      const root = document.querySelector(".home-carousel");
+      if (!root) return;
+      const slides = [...root.querySelectorAll(".home-slide")];
+      const viewport = root.querySelector(".home-viewport");
+      function lockScroll() { viewport.scrollLeft = 0; }
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let index = 0;
+      let timer = 0;
+      let busy = false;
+      function show(nextIndex, dir) {
+        if (busy || nextIndex === index) return;
+        const current = slides[index];
+        const incoming = slides[nextIndex];
+        slides.forEach((slide) => {
+          if (slide !== current) slide.classList.remove("is-active", "is-leaving-left", "is-leaving-right", "is-enter-left", "is-enter-right");
+        });
+        if (reduce) {
+          current.classList.remove("is-active");
+          incoming.classList.add("is-active");
+        } else {
+          busy = true;
+          incoming.classList.add(dir < 0 ? "is-enter-left" : "is-enter-right");
+          incoming.getBoundingClientRect();
+          current.classList.add(dir < 0 ? "is-leaving-right" : "is-leaving-left");
+          current.classList.remove("is-active");
+          incoming.classList.remove("is-enter-left", "is-enter-right");
+          incoming.classList.add("is-active");
+          window.setTimeout(() => {
+            current.classList.remove("is-leaving-left", "is-leaving-right");
+            busy = false;
+          }, 560);
+        }
+        index = nextIndex;
+        lockScroll();
+      }
+      function next() { show((index + 1) % slides.length, 1); }
+      function prev() { show((index - 1 + slides.length) % slides.length, -1); }
+      function restart() {
+        window.clearInterval(timer);
+        if (!reduce) timer = window.setInterval(next, 15000);
+      }
+      root.querySelector(".home-next").addEventListener("click", () => { next(); restart(); });
+      root.querySelector(".home-prev").addEventListener("click", () => { prev(); restart(); });
+      lockScroll();
+      viewport.addEventListener("scroll", lockScroll);
+      restart();
+    })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
