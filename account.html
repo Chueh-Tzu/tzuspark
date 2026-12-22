@@ -197,6 +197,7 @@
               <input id="login-password" name="password" type="password" minlength="6" autocomplete="current-password" required>
               <button class="eye" type="button" data-eye="login-password" aria-label="顯示密碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
             </div>
+            <p class="submit-row" id="login-confirm-row" hidden><button class="btn btn-gold" type="submit"><span class="zh">確認</span><span class="en">Confirm</span></button></p>
           </form>
         </div>
         <div id="view-register" hidden>
@@ -218,6 +219,7 @@
               <input id="reg-password2" name="password2" type="password" minlength="8" required>
               <button class="eye" type="button" data-eye="reg-password2" aria-label="顯示密碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
             </div>
+            <p class="submit-row" id="register-confirm-row" hidden><button class="btn btn-gold" type="submit"><span class="zh">確認</span><span class="en">Confirm</span></button></p>
           </form>
         </div>
         <div id="view-forgot" hidden>
@@ -227,6 +229,7 @@
           <form id="form-forgot">
             <label for="forgot-email"><span class="zh">電子郵件</span><span class="en">Email</span></label>
             <input id="forgot-email" name="email" type="email" required>
+            <p class="submit-row" id="forgot-confirm-row" hidden><button class="btn btn-gold" type="submit"><span class="zh">確認</span><span class="en">Confirm</span></button></p>
           </form>
         </div>
         <div id="view-reset" hidden>
@@ -704,19 +707,34 @@
       const actions = document.getElementById("auth-actions");
       if (identity) identity.hidden = name === "reset";
       if (actions) actions.hidden = name === "reset";
+      const loginAlert = document.getElementById("auth-alert");
+      if (loginAlert && name !== "login") {
+        loginAlert.hidden = true;
+        loginAlert.textContent = "";
+      }
+      paintConfirmButtons();
     }
-    document.getElementById("tab-login").addEventListener("click", () => {
-      if (!document.getElementById("view-login").hidden) document.getElementById("form-in").requestSubmit();
-      else showView("login");
+    function lastFieldReady(id) {
+      const field = document.getElementById(id);
+      return Boolean(field && field.value.trim());
+    }
+    function paintConfirmButtons() {
+      [["login-password", "login-confirm-row"], ["reg-password2", "register-confirm-row"], ["forgot-email", "forgot-confirm-row"]].forEach(([fieldId, rowId]) => {
+        const row = document.getElementById(rowId);
+        if (row) row.hidden = !lastFieldReady(fieldId);
+      });
+    }
+    ["login-password", "reg-password2", "forgot-email"].forEach((id) => {
+      const field = document.getElementById(id);
+      if (!field) return;
+      field.addEventListener("input", paintConfirmButtons);
+      field.addEventListener("change", paintConfirmButtons);
     });
-    document.getElementById("tab-register").addEventListener("click", () => {
-      if (!document.getElementById("view-register").hidden) document.getElementById("form-up").requestSubmit();
-      else showView("register");
-    });
-    document.getElementById("tab-forgot").addEventListener("click", () => {
-      if (!document.getElementById("view-forgot").hidden) document.getElementById("form-forgot").requestSubmit();
-      else showView("forgot");
-    });
+    document.getElementById("tab-login").addEventListener("click", () => showView("login"));
+    document.getElementById("tab-register").addEventListener("click", () => showView("register"));
+    document.getElementById("tab-forgot").addEventListener("click", () => showView("forgot"));
+    paintConfirmButtons();
+    window.setTimeout(paintConfirmButtons, 400);
 
     const client = window.tzCreateClient();
     const authAlert = document.getElementById("auth-alert");
@@ -754,6 +772,7 @@
 
       document.getElementById("form-in").addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (!lastFieldReady("login-password")) return;
         const data = new FormData(event.currentTarget);
         pendingEntry = entryKind;
         const { error } = await client.auth.signInWithPassword({ email: String(data.get("email")), password: String(data.get("password")) });
@@ -764,6 +783,7 @@
       });
       document.getElementById("form-up").addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (!lastFieldReady("reg-password2")) return;
         const data = new FormData(event.currentTarget);
         const registerAlert = document.getElementById("register-alert");
         if (data.get("password") !== data.get("password2")) {
@@ -794,6 +814,7 @@
       });
       document.getElementById("form-forgot").addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (!lastFieldReady("forgot-email")) return;
         const data = new FormData(event.currentTarget);
         const forgotAlert = document.getElementById("forgot-alert");
         const { error } = await client.auth.resetPasswordForEmail(String(data.get("email")), { redirectTo: "https://tzuspark.vercel.app/account.html" });
