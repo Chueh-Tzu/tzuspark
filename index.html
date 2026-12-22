@@ -776,6 +776,65 @@
     .hub-go svg { width: 18px; height: 18px; }
     .hub-card:hover .hub-go { transform: translateX(3px); }
 
+    .weather { background: var(--cream); padding: 28px 0 8px; scroll-margin-top: 88px; }
+    .weather-card {
+      display: grid;
+      grid-template-columns: 1fr minmax(220px, 280px);
+      gap: 22px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+    }
+    .weather-kicker {
+      margin: 0 0 6px;
+      color: var(--plum);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .weather-card h2 { margin: 0 0 6px; color: var(--wine); font-size: clamp(26px, 3vw, 34px); }
+    .weather-status { margin: 0 0 16px; color: #6d4450; font-size: 18px; font-weight: 700; }
+    .weather-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .weather-metric {
+      background: #FFF6F2;
+      border-radius: 16px;
+      padding: 12px 12px 10px;
+    }
+    .weather-metric span { display: block; color: #6d4450; font-size: 13px; }
+    .weather-metric b { display: block; margin-top: 4px; color: var(--wine); font-size: 22px; }
+    .weather-meta { margin: 14px 0 0; color: #6d4450; font-size: 13px; line-height: 1.6; }
+    .weather-retry {
+      margin-top: 12px;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 16px;
+      background: var(--wine);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .weather-side label { display: block; margin: 0 0 8px; color: var(--wine); font-weight: 700; }
+    .weather-side select {
+      width: 100%;
+      border: 1px solid var(--nav-line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    .weather-note { margin: 10px 0 0; color: #6d4450; font-size: 13px; line-height: 1.55; }
+    .weather-note a { color: var(--wine); font-weight: 700; }
+    @media (max-width: 800px) {
+      .weather-card { grid-template-columns: 1fr; }
+      .weather-metrics { grid-template-columns: 1fr 1fr; }
+    }
     .products {
       position: relative;
       overflow: hidden;
@@ -2121,6 +2180,44 @@
       </div>
     </section>
 
+    <section class="weather" id="weather" aria-labelledby="weather-title">
+      <div class="wrap">
+        <div class="weather-card">
+          <div class="weather-main">
+            <p class="weather-kicker"><span class="zh">即時天氣</span><span class="en">Live weather</span></p>
+            <h2 id="weather-title"><span class="zh">台北，台灣</span><span class="en">Taipei, Taiwan</span></h2>
+            <p class="weather-status" id="weather-status"><span class="zh">正在取得即時天氣…</span><span class="en">Fetching live weather...</span></p>
+            <div class="weather-metrics" id="weather-metrics" hidden>
+              <div class="weather-metric"><span><span class="zh">氣溫</span><span class="en">Temperature</span></span><b id="weather-temp">—</b></div>
+              <div class="weather-metric"><span><span class="zh">體感溫度</span><span class="en">Feels like</span></span><b id="weather-apparent">—</b></div>
+              <div class="weather-metric"><span><span class="zh">相對濕度</span><span class="en">Humidity</span></span><b id="weather-humidity">—</b></div>
+              <div class="weather-metric"><span><span class="zh">風速</span><span class="en">Wind</span></span><b id="weather-wind">—</b></div>
+            </div>
+            <p class="weather-meta" id="weather-meta"></p>
+            <button type="button" class="weather-retry" id="weather-retry" hidden><span class="zh">重新取得</span><span class="en">Retry</span></button>
+          </div>
+          <div class="weather-side">
+            <label for="weather-place"><span class="zh">選擇地區或國家</span><span class="en">Choose a region or country</span></label>
+            <select id="weather-place">
+              <option value="taipei" data-zh="台北，台灣" data-en="Taipei, Taiwan">台北，台灣</option>
+              <option value="kaohsiung" data-zh="高雄，台灣" data-en="Kaohsiung, Taiwan">高雄，台灣</option>
+              <option value="taichung" data-zh="台中，台灣" data-en="Taichung, Taiwan">台中，台灣</option>
+              <option value="tokyo" data-zh="東京，日本" data-en="Tokyo, Japan">東京，日本</option>
+              <option value="seoul" data-zh="首爾，韓國" data-en="Seoul, South Korea">首爾，韓國</option>
+              <option value="singapore" data-zh="新加坡" data-en="Singapore">新加坡</option>
+              <option value="bangkok" data-zh="曼谷，泰國" data-en="Bangkok, Thailand">曼谷，泰國</option>
+              <option value="london" data-zh="倫敦，英國" data-en="London, United Kingdom">倫敦，英國</option>
+              <option value="paris" data-zh="巴黎，法國" data-en="Paris, France">巴黎，法國</option>
+              <option value="newyork" data-zh="紐約，美國" data-en="New York, United States">紐約，美國</option>
+              <option value="sydney" data-zh="雪梨，澳洲" data-en="Sydney, Australia">雪梨，澳洲</option>
+              <option value="dubai" data-zh="杜拜，阿拉伯聯合大公國" data-en="Dubai, United Arab Emirates">杜拜，阿拉伯聯合大公國</option>
+            </select>
+            <p class="weather-note"><span class="zh">天氣資料來自 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>，每 15 分鐘更新一次。炎熱或潮濕時，可以搭配一罐冰涼的 TzuSpark。</span><span class="en">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. It refreshes every 15 minutes. On a hot or humid day, pair it with a cold TzuSpark.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="products" id="products">
       <div class="wrap">
         <div class="center-copy">
@@ -2876,6 +2973,7 @@
       ["製造流程", "Manufacturing Process", "#process", "採集、調配、起泡、充填、分享", "Selection, blending, carbonation, filling, and delivery"],
       ["代工服務", "OEM Services", "#oem", "自有品牌、配方、小批量", "Private label, recipes, small runs"],
       ["產品", "Products", "#products", "二十款全天然氣泡汽水", "Twenty all-natural sparkling sodas"],
+      ["即時天氣", "Live weather", "#weather", "查看各地即時氣溫與天氣狀況", "Check live temperature and weather conditions"],
       ["產品介紹", "Our Products", "#products", "二十款全天然氣泡汽水", "Twenty all-natural sparkling sodas"],
       ["產品資訊", "Product Details", "#details", "成分、罐裝規格、風味", "Ingredients, can size, tasting notes"],
       ["產品訂購", "Order", "#order", "瀏覽、購物車、下單", "Browse, cart, and checkout"],
@@ -2948,7 +3046,9 @@
         pageHero.hidden = true;
         setActive("#home");
         document.title = homeTitle;
-        window.scrollTo(0, 0);
+        const homeTarget = id !== "home" ? document.getElementById(id) : null;
+        if (homeTarget && homeTarget.closest("main")) homeTarget.scrollIntoView();
+        else window.scrollTo(0, 0);
         return;
       }
       const target = document.getElementById(id);
@@ -3236,6 +3336,109 @@
       lockScroll();
       viewport.addEventListener("scroll", lockScroll);
       restart();
+    })();
+    (function () {
+      const places = {
+        taipei: { lat: 25.0330, lon: 121.5654, tz: "Asia/Taipei" },
+        kaohsiung: { lat: 22.6273, lon: 120.3014, tz: "Asia/Taipei" },
+        taichung: { lat: 24.1477, lon: 120.6736, tz: "Asia/Taipei" },
+        tokyo: { lat: 35.6762, lon: 139.6503, tz: "Asia/Tokyo" },
+        seoul: { lat: 37.5665, lon: 126.9780, tz: "Asia/Seoul" },
+        singapore: { lat: 1.3521, lon: 103.8198, tz: "Asia/Singapore" },
+        bangkok: { lat: 13.7563, lon: 100.5018, tz: "Asia/Bangkok" },
+        london: { lat: 51.5074, lon: -0.1278, tz: "Europe/London" },
+        paris: { lat: 48.8566, lon: 2.3522, tz: "Europe/Paris" },
+        newyork: { lat: 40.7128, lon: -74.0060, tz: "America/New_York" },
+        sydney: { lat: -33.8688, lon: 151.2093, tz: "Australia/Sydney" },
+        dubai: { lat: 25.2048, lon: 55.2708, tz: "Asia/Dubai" }
+      };
+      const select = document.getElementById("weather-place");
+      const title = document.getElementById("weather-title");
+      const status = document.getElementById("weather-status");
+      const metrics = document.getElementById("weather-metrics");
+      const meta = document.getElementById("weather-meta");
+      const retry = document.getElementById("weather-retry");
+      if (!select || !title || !status || !metrics || !meta || !retry) return;
+      let latest = null;
+      let fetchedAt = null;
+      let requestId = 0;
+      function isEn() { return document.documentElement.getAttribute("data-locale") === "en"; }
+      function placeLabel() {
+        const option = select.options[select.selectedIndex];
+        return isEn() ? option.dataset.en : option.dataset.zh;
+      }
+      function paintPlaces() {
+        [...select.options].forEach((option) => {
+          option.textContent = isEn() ? option.dataset.en : option.dataset.zh;
+        });
+        title.innerHTML = '<span class="zh">' + select.options[select.selectedIndex].dataset.zh + '</span><span class="en">' + select.options[select.selectedIndex].dataset.en + "</span>";
+      }
+      function conditionText(code) {
+        const zh = { 0: "晴朗", 1: "大致晴朗", 2: "局部多雲", 3: "陰天", 45: "有霧", 48: "霧凇", 51: "毛毛雨", 53: "毛毛雨", 55: "毛毛雨", 56: "凍毛毛雨", 57: "凍毛毛雨", 61: "小雨", 63: "下雨", 65: "大雨", 66: "凍雨", 67: "凍雨", 71: "小雪", 73: "下雪", 75: "大雪", 77: "雪粒", 80: "陣雨", 81: "陣雨", 82: "強陣雨", 85: "陣雪", 86: "強陣雪", 95: "雷雨", 96: "雷雨伴冰雹", 99: "雷雨伴冰雹" };
+        const en = { 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Rime fog", 51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle", 56: "Freezing drizzle", 57: "Freezing drizzle", 61: "Slight rain", 63: "Rain", 65: "Heavy rain", 66: "Freezing rain", 67: "Freezing rain", 71: "Slight snow", 73: "Snow", 75: "Heavy snow", 77: "Snow grains", 80: "Rain showers", 81: "Rain showers", 82: "Heavy showers", 85: "Snow showers", 86: "Heavy snow showers", 95: "Thunderstorm", 96: "Thunderstorm with hail", 99: "Thunderstorm with hail" };
+        const table = isEn() ? en : zh;
+        return table[code] || (isEn() ? "Weather update" : "天氣更新");
+      }
+      function showLoading() {
+        status.innerHTML = isEn() ? '<span class="en">Fetching live weather...</span>' : '<span class="zh">正在取得即時天氣…</span>';
+        metrics.hidden = true;
+        retry.hidden = true;
+        meta.textContent = "";
+      }
+      function showError() {
+        status.innerHTML = isEn() ? '<span class="en">Weather service unavailable. Retry?</span>' : '<span class="zh">天氣服務暫時無法使用，要再試一次嗎？</span>';
+        metrics.hidden = true;
+        retry.hidden = false;
+        meta.textContent = "";
+      }
+      function render() {
+        if (!latest) return;
+        paintPlaces();
+        status.textContent = conditionText(latest.weather_code);
+        document.getElementById("weather-temp").textContent = latest.temperature_2m.toFixed(1) + "°C";
+        document.getElementById("weather-apparent").textContent = latest.apparent_temperature.toFixed(1) + "°C";
+        document.getElementById("weather-humidity").textContent = latest.relative_humidity_2m + "%";
+        document.getElementById("weather-wind").textContent = latest.wind_speed_10m.toFixed(1) + " km/h";
+        metrics.hidden = false;
+        retry.hidden = true;
+        const source = latest.time.replace("T", " ");
+        const fetchedLabel = fetchedAt ? fetchedAt.toLocaleString(isEn() ? "en-US" : "zh-TW", { hour12: false }) : "";
+        meta.textContent = isEn()
+          ? "Source time: " + source + " · Fetched: " + fetchedLabel + " · Refreshes every 15 minutes"
+          : "資料時間：" + source + " · 取得時間：" + fetchedLabel + " · 每 15 分鐘更新";
+      }
+      async function loadWeather() {
+        const place = places[select.value] || places.taipei;
+        const id = ++requestId;
+        showLoading();
+        paintPlaces();
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=" + place.lat + "&longitude=" + place.lon + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&timezone=" + encodeURIComponent(place.tz);
+        try {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error("bad status");
+          const data = await response.json();
+          if (id !== requestId) return;
+          if (!data.current || typeof data.current.temperature_2m !== "number") throw new Error("bad payload");
+          latest = data.current;
+          fetchedAt = new Date();
+          render();
+        } catch (error) {
+          if (id !== requestId) return;
+          latest = null;
+          showError();
+        }
+      }
+      select.addEventListener("change", loadWeather);
+      retry.addEventListener("click", loadWeather);
+      document.addEventListener("tzuspark-locale", () => {
+        paintPlaces();
+        if (latest) render();
+        else if (!retry.hidden) showError();
+        else showLoading();
+      });
+      paintPlaces();
+      loadWeather();
+      window.setInterval(loadWeather, 15 * 60 * 1000);
     })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
