@@ -370,8 +370,36 @@
       field.addEventListener("blur", run);
     });
   }
+  const localeTextCache = new Map();
+  function textFitsLocale(text) {
+    const value = String(text || "");
+    const hasHan = /[\u4e00-\u9fff]/.test(value);
+    const hasLatin = /[A-Za-z]/.test(value);
+    if (zh()) return !hasLatin || hasHan;
+    return !hasHan;
+  }
+  async function localeText(text) {
+    const source = String(text || "");
+    if (!source.trim() || textFitsLocale(source)) return source;
+    const key = (zh() ? "zh:" : "en:") + source;
+    if (localeTextCache.has(key)) return localeTextCache.get(key);
+    let job = translateJobs.get("locale:" + key);
+    if (!job) {
+      job = translateText(source, zh() ? "en" : "zh", zh() ? "zh" : "en");
+      translateJobs.set("locale:" + key, job);
+      job.finally(() => translateJobs.delete("locale:" + key));
+    }
+    try {
+      const translated = await job;
+      localeTextCache.set(key, translated);
+      return translated;
+    } catch (err) {
+      return source;
+    }
+  }
   window.tzFillPair = fillPair;
   window.tzBindPair = bindPair;
+  window.tzLocaleText = localeText;
   function nameOf(item) { return zh() ? item.nameZh : item.nameEn; }
   function categoryLabel(value) {
     if (value === "soda") return t("氣泡汽水", "Sparkling soda");
@@ -1156,7 +1184,47 @@
     root.querySelectorAll("[data-shop-tab]").forEach((button) => {
       button.addEventListener("click", () => showShopTab(button.getAttribute("data-shop-tab")));
     });
+    function paintSellerFormLabels() {
+      const form = root.querySelector("#shop-form");
+      if (!form) return;
+      const category = form.elements.category;
+      if (category) {
+        const current = category.value;
+        [["soda", "氣泡汽水", "Sparkling soda"], ["gift", "禮盒", "Gift set"]].forEach(([value, cn, en]) => {
+          const option = category.querySelector('option[value="' + value + '"]');
+          if (option) option.textContent = t(cn, en);
+        });
+        category.value = current;
+      }
+      const tone = form.elements.tone;
+      if (tone) {
+        const current = tone.value;
+        [
+          ["ginger", "薑汁", "Ginger"], ["cran", "蔓越莓", "Cranberry"], ["lime", "萊姆", "Lime"],
+          ["cherry", "黑櫻桃", "Cherry"], ["orange", "柳橙", "Orange"], ["grapefruit", "葡萄柚", "Grapefruit"],
+          ["lemon", "檸檬", "Lemon"], ["grape", "葡萄", "Grape"], ["peach", "水蜜桃", "Peach"],
+          ["mango", "芒果", "Mango"], ["pineapple", "鳳梨", "Pineapple"], ["passion", "百香果", "Passion Fruit"],
+          ["watermelon", "西瓜", "Watermelon"], ["strawberry", "草莓", "Strawberry"], ["blueberry", "藍莓", "Blueberry"],
+          ["apple", "青蘋果", "Green Apple"], ["honeydew", "蜜瓜", "Honeydew"], ["osmanthus", "桂花", "Osmanthus"],
+          ["coconut", "椰子", "Coconut"], ["mint", "薄荷檸檬", "Lemon Mint"]
+        ].forEach(([value, cn, en]) => {
+          const option = tone.querySelector('option[value="' + value + '"]');
+          if (option) option.textContent = t(cn, en);
+        });
+        tone.value = current;
+      }
+      const listing = form.elements.status;
+      if (listing) {
+        const current = listing.value;
+        [["active", "上架", "Listed"], ["hidden", "下架", "Hidden"]].forEach(([value, cn, en]) => {
+          const option = listing.querySelector('option[value="' + value + '"]');
+          if (option) option.textContent = t(cn, en);
+        });
+        listing.value = current;
+      }
+    }
     function paintStockTools() {
+      paintSellerFormLabels();
       const sort = root.querySelector("#stock-sort");
       const status = root.querySelector("#stock-status");
       if (sort) {
@@ -1246,7 +1314,7 @@
     if (stockCsv) stockCsv.addEventListener("click", openCsvDialog);
     const orderCsv = root.querySelector("#order-csv");
     if (orderCsv) orderCsv.addEventListener("click", () => {
-      const rows = [["Order", "Buyer", "Status", "Amount", "Placed"]].concat(state().orders.map((order) => [order.id, order.buyerName || order.buyerEmail || "", order.status, orderTotal(order), order.createdAt || ""]));
+      const rows = [[t("訂單編號", "Order"), t("買家", "Buyer"), t("狀態", "Status"), t("金額", "Amount"), t("下單時間", "Placed")]].concat(state().orders.map((order) => [order.id, order.buyerName || order.buyerEmail || "", statusLabel(order.status), orderTotal(order), order.createdAt || ""]));
       downloadCsv("tzuspark-orders.csv", rows);
     });
     function render() {
@@ -1281,7 +1349,7 @@
           const before = item.status;
           item.status = item.status === "active" ? "hidden" : "active";
           save(data);
-          logShop("update", "將商品「" + item.nameZh + "」從「" + before + "」改為「" + item.status + "」。", "Changed product \"" + item.nameEn + "\" from \"" + before + "\" to \"" + item.status + "\".", before, before, item.status, item.status);
+          logShop("update", "將商品「" + item.nameZh + "」從「" + (before === "active" ? "上架" : "下架") + "」改為「" + (item.status === "active" ? "上架" : "下架") + "」。", "Changed product \"" + item.nameEn + "\" from \"" + (before === "active" ? "Listed" : "Hidden") + "\" to \"" + (item.status === "active" ? "Listed" : "Hidden") + "\".", before === "active" ? "上架" : "下架", before === "active" ? "Listed" : "Hidden", item.status === "active" ? "上架" : "下架", item.status === "active" ? "Listed" : "Hidden");
           render();
         });
         const remove = el("button", "btn btn-line", t("刪除", "Delete"));
