@@ -1,7 +1,7 @@
 {
   "name": "TzuSpark",
   "short_name": "TzuSpark",
-  "description": "All-natural sparkling soda by TzuSpark.",
+  "description": "Fruit-flavored sparkling soda by TzuSpark.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

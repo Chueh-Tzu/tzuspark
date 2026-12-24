@@ -321,18 +321,18 @@ create policy "staff reads analytics" on public.site_events
   using ((select private.tz_role()) in ('admin', 'super_admin'));
 
 insert into public.site_content (key, value_zh, value_en) values
-  ('hero_slogan', '全天然氣泡汽水', 'All-natural sparkling soda'),
-  ('hero_lede', '二十種口味。每一罐都用蔗糖調味，沒有人工色素。', 'Twenty flavors. Every can is sweetened with cane sugar and made without artificial colors.'),
+  ('hero_slogan', '水果風味氣泡汽水', 'Fruit-flavored sparkling soda'),
+  ('hero_lede', '二十種口味。每一罐都用砂糖或零熱量代糖調味，沒有人工色素。', 'Twenty flavors. Every can is sweetened with sugar or a zero-calorie sweetener and made without artificial colors.'),
   ('about_p1', 'TzuSpark 從一個個人想法開始：一款有真正風味、沒有人工色素的氣泡汽水。這條產品線從那一點火花，長成二十款氣泡汽水，也長成一條可以幫夥伴做出自己罐子的小型生產路徑。', 'TzuSpark started as a personal idea: a soda with a real snap of flavor and no artificial color. The line grew from that spark into twenty sparkling flavors, and into a small production path for partners who want a can of their own.'),
   ('about_p2', '每罐上的袋鼠只有一個原因：把快樂留在眼前。', 'The kangaroo on every can is there for one reason. Keep the joy in view.'),
   ('contact_intro', '跟我們說一個口味、一個合作，或一個問題。每一則我們都會看。', 'Tell us about a flavor, a partnership, or a question. We read every note.')
 on conflict (key) do nothing;
 
 insert into public.product_details (flavor, detail_zh, detail_en) values
-  ('Ginger Ale', '薑味更明亮，帶檸檬皮。建議冰飲。成分是氣泡水、蔗糖、天然香料與檸檬酸，沒有人工色素。', 'A brighter ginger snap with lemon peel. Best served cold. Carbonated water, cane sugar, natural flavors, and citric acid. No artificial colors.'),
+  ('Ginger Ale', '薑味更明亮，帶檸檬皮。建議冰飲。成分是氣泡水、砂糖或零熱量代糖、天然香料與檸檬酸，沒有人工色素。', 'A brighter ginger snap with lemon peel. Best served cold. Carbonated water, sugar or a zero-calorie sweetener, natural flavors, and citric acid. No artificial colors.'),
   ('Cranberry Ginger Ale', '蔓越莓的酸與薑的暖。適合想要更酸的氣泡口感。沒有人工色素。', 'Tart cranberry with warm ginger, for a sharper sparkling sip. No artificial colors.'),
   ('Lime', '乾淨的萊姆香氣，氣泡較清爽。適合餐後或單獨冰飲。', 'Clean lime aroma and a lighter sparkle. Suited to an after-meal glass or on its own over ice.'),
-  ('Black Cherry', '熟成黑櫻桃，口感較圓。同樣只有氣泡水、蔗糖、天然香料與檸檬酸。', 'Ripe black cherry with a rounder finish. The same four ingredients: carbonated water, cane sugar, natural flavors, and citric acid.')
+  ('Black Cherry', '熟成黑櫻桃，口感較圓。同樣只有氣泡水、砂糖或零熱量代糖、天然香料與檸檬酸。', 'Ripe black cherry with a rounder finish. The same four ingredients: carbonated water, sugar or a zero-calorie sweetener, natural flavors, and citric acid.')
 on conflict (flavor) do nothing;
 
 do $$

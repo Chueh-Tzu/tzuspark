@@ -165,6 +165,53 @@
       .office-layout { display: block; width: min(1040px, calc(100% - 32px)); }
       .side { width: auto; margin-bottom: 14px; }
     }
+    .btn:hover, .btn:focus-visible,
+    .identity-tab:hover, .identity-tab:focus-visible,
+    .side-link:hover, .side-link:focus-visible,
+    .desk-action:hover, .desk-action:focus-visible,
+    .track-detail:hover, .track-detail:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .btn-fill:hover, .btn-fill:focus-visible,
+    .btn-gold:hover, .btn-gold:focus-visible,
+    .desk-action:hover, .desk-action:focus-visible,
+    .shop-tabs .btn.is-on:hover,
+    .identity-tab.is-on:hover {
+      background: #fff !important;
+      color: var(--wine) !important;
+      border-color: var(--wine) !important;
+    }
+    .auth-card .btn-gold:hover, .auth-card .btn-gold:focus-visible {
+      background: #fff !important;
+      color: #1e3a5f !important;
+      border-color: #1e3a5f !important;
+    }
+    .btn:not(.btn-fill):not(.btn-gold):hover,
+    .btn-line:hover, .btn-line:focus-visible,
+    .side-link:hover, .side-link:focus-visible,
+    .identity-tab:not(.is-on):hover,
+    .track-detail:hover, .track-detail:focus-visible,
+    .shop-tabs .btn:not(.is-on):hover {
+      background: var(--wine) !important;
+      color: #fff !important;
+      border-color: var(--wine) !important;
+    }
+    .auth-card .btn-line:hover, .auth-card .btn-line:focus-visible,
+    .identity-tab:not(.is-on):hover {
+      background: #1e3a5f !important;
+      color: #fff !important;
+      border-color: #1e3a5f !important;
+    }
+    .hero .btn:not(.btn-fill):hover,
+    .hero .btn:not(.btn-fill):focus-visible,
+    .hero .btn-line:hover,
+    .hero .btn-line:focus-visible {
+      background: var(--gold) !important;
+      color: var(--wine) !important;
+      border-color: var(--gold) !important;
+    }
+    .eye:hover, .eye:focus-visible { background: var(--blush); border-radius: 8px; }
   </style>
 </head>
 <body>

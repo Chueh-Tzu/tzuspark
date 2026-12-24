@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TzuSpark — 全天然氣泡汽水</title>
-  <meta name="description" content="TzuSpark 是個人創立的全天然氣泡汽水，二十種口味，沒有人工色素。">
+  <title>TzuSpark — 水果風味氣泡汽水</title>
+  <meta name="description" content="TzuSpark 是個人創立的水果風味氣泡汽水，二十種口味，沒有人工色素。">
   <meta name="theme-color" content="#6B2A36">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -251,7 +251,15 @@
       color: #fff;
       border-bottom-color: var(--nav-gold);
     }
-    .nav .drop { position: relative; }
+    .nav .drop { position: relative; background: transparent; border-radius: 0; box-shadow: none; }
+    .nav .drop-trigger,
+    .nav .drop:hover .drop-trigger,
+    .nav .drop.is-current .drop-trigger,
+    .nav .drop.is-open .drop-trigger {
+      background: transparent;
+      border-radius: 0;
+      box-shadow: none;
+    }
     .nav .drop-menu {
       display: none;
       position: absolute;
@@ -279,8 +287,9 @@
       font-size: 15px;
       font-weight: 600;
     }
+    .nav .drop-menu a[aria-current="page"] { color: var(--wine); font-weight: 800; background: transparent; }
     .nav .drop-menu a:hover,
-    .nav .drop-menu a[aria-current="page"] { background: #FFF6F2; color: var(--wine); }
+    .nav .drop-menu a:focus-visible { background: var(--wine); color: #fff; text-decoration: underline; text-underline-offset: 3px; }
     .page-hero {
       background: var(--wine);
       color: #fff;
@@ -497,6 +506,16 @@
     .news-list { display: grid; gap: 14px; }
     .news-empty { margin: 0; text-align: center; color: #7a4a52; font-size: 17px; }
     .esg { background: #FBE6EA; padding: 78px 0; }
+    .esg .center-copy { max-width: 760px; }
+    .esg-list { display: grid; gap: 18px; }
+    .esg .offer { padding: 26px 28px 24px; }
+    .esg .offer h3 { margin: 0 0 8px; }
+    .esg .offer .esg-lead { margin: 0 0 14px; color: var(--wine); font-weight: 800; line-height: 1.6; }
+    .esg .offer h4 { margin: 16px 0 8px; color: var(--wine); font-size: 17px; }
+    .esg .offer p { margin: 0 0 12px; line-height: 1.75; font-size: 16px; }
+    .esg .offer p:last-of-type { margin-bottom: 0; }
+    .esg .offer ul { margin: 0; padding-left: 1.2em; color: #6d4450; line-height: 1.75; }
+    .esg .offer li + li { margin-top: 4px; }
     .offer[id] { scroll-margin-top: calc(var(--header) + 12px); }
     .news-card { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: 0 10px 24px rgba(107, 42, 54, 0.08); }
     .news-card h3 { margin: 0 0 6px; color: var(--wine); font-family: Calistoga, serif; font-weight: 400; }
@@ -544,7 +563,7 @@
     .home-carousel { position: relative; margin-top: 0; }
     .home-viewport {
       position: relative;
-      aspect-ratio: 12 / 5;
+      aspect-ratio: 1024 / 341;
       overflow: hidden;
       overflow: clip;
       border-radius: 0;
@@ -601,7 +620,7 @@
       .home-arrow { opacity: 1; pointer-events: auto; }
     }
     @media (max-width: 640px) {
-      .home-viewport { border-radius: 0; aspect-ratio: 16 / 9; }
+      .home-viewport { border-radius: 0; }
       .home-arrow { width: 40px; height: 40px; opacity: 1; pointer-events: auto; }
       .home-prev { left: 8px; }
       .home-next { right: 8px; }
@@ -612,6 +631,14 @@
     }
     .lane { background: var(--cream); padding: 12px 0 78px; }
     .lane.biz { background: #FBE6EA; }
+    .b2b-flow { width: min(100%, 680px); margin: 40px auto 0; text-align: center; }
+    .b2b-flow a { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 28px rgba(107, 42, 54, .16); }
+    .b2b-flow img { display: block; width: 100%; height: auto; }
+    .b2b-flow figcaption { margin-top: 10px; color: #6d4450; font-size: 13px; }
+    .b2c-flow { width: min(100%, 860px); margin: 0 auto 36px; text-align: center; }
+    .b2c-flow a { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 28px rgba(107, 42, 54, .16); }
+    .b2c-flow img { display: block; width: 100%; height: auto; }
+    .b2c-flow figcaption { margin-top: 10px; color: #6d4450; font-size: 13px; }
     .lane-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .lane-step {
       background: #fff;
@@ -688,6 +715,114 @@
       line-height: 1.5;
     }
     .port-credit a { color: var(--wine); }
+    .ship-partners {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      width: min(980px, calc(100% - 40px));
+      margin: 28px auto 40px;
+      align-items: start;
+    }
+    .ship-partners figure { margin: 0; }
+    .ship-docs {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid #f0dfd8;
+      display: grid;
+      gap: 12px;
+      text-align: left;
+    }
+    .ship-docs a,
+    .ship-area summary {
+      color: #9a6b08;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.5;
+      text-decoration: none;
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+    }
+    .ship-docs a:hover,
+    .ship-docs a:focus-visible,
+    .ship-docs a:active,
+    .ship-area summary:hover,
+    .ship-area summary:focus-visible {
+      color: #7a5406;
+      text-decoration: underline;
+    }
+    .ship-area { text-align: left; border-bottom: 1px solid #f0dfd8; }
+    figure + .ship-area { margin-top: 16px; border-top: 1px solid #f0dfd8; }
+    .ship-area summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 0;
+      cursor: pointer;
+      list-style: none;
+    }
+    .ship-area summary::-webkit-details-marker { display: none; }
+    .ship-area summary::after { content: "+"; font-size: 18px; line-height: 1.2; }
+    .ship-area[open] summary::after { content: "−"; }
+    .ship-area .ship-docs { margin: 0; padding: 2px 0 14px 12px; border-top: 0; gap: 9px; }
+    .ship-area .ship-docs a { font-size: 14px; }
+    .ship-docs-note {
+      margin: 14px 0 0;
+      text-align: left;
+      color: #6d4450;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .ship-docs-note a { color: var(--wine); font-weight: 700; }
+    .ship-card {
+      min-width: 0;
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px 16px 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .ship-partners img {
+      display: block;
+      width: 100%;
+      height: 132px;
+      object-fit: contain;
+    }
+    .ship-partners figcaption {
+      margin-top: 12px;
+      color: var(--wine);
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .ship-partners figcaption a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 4px;
+    }
+    .ship-partners figcaption a::after {
+      content: "↗";
+      font-size: .9em;
+      line-height: 1;
+      transform: translateY(-1px);
+      transition: transform .18s ease;
+    }
+    .ship-partners figcaption a:hover,
+    .ship-partners figcaption a:focus-visible,
+    .ship-partners figcaption a:active {
+      text-decoration: underline;
+    }
+    .ship-partners figcaption a:hover::after,
+    .ship-partners figcaption a:focus-visible::after {
+      transform: translate(2px, -3px);
+    }
+    @media (max-width: 640px) {
+      .ship-partners { grid-template-columns: 1fr; gap: 14px; width: calc(100% - 24px); margin: 20px auto 28px; }
+      .ship-card { border-radius: 14px; }
+      .ship-partners img { height: 96px; }
+    }
     @media (max-width: 640px) {
       .ship-viewport { border-radius: 0; aspect-ratio: 16 / 9; }
       .ship-arrow { width: 40px; height: 40px; }
@@ -698,6 +833,28 @@
       .ship-slide { transition: none; }
     }
     .lane .steps { margin-top: 48px; }
+    .oem-story { margin-top: 52px; }
+    .oem-story-title { margin: 0 0 12px; text-align: center; color: var(--wine); font-size: clamp(24px, 2.6vw, 34px); line-height: 1.35; text-wrap: balance; }
+    .oem-story-title span { display: inline-block; }
+    .oem-story-lead { max-width: 760px; margin: 0 auto; text-align: center; color: #6d4450; font-size: 17px; line-height: 1.8; text-wrap: pretty; }
+    .oem-story-sub { margin: 34px 0 18px; text-align: center; color: var(--wine); font-family: Nunito, "Noto Sans TC", sans-serif; font-size: 20px; font-weight: 800; letter-spacing: .04em; }
+    .oem-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .oem-flow li { padding: 22px 18px 20px; border-radius: 18px; background: #fff; box-shadow: 0 8px 20px rgba(107, 42, 54, .08); text-align: center; }
+    .oem-flow b { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 50%; background: var(--wine); color: #fff; font-family: Calistoga, Georgia, serif; font-size: 20px; font-weight: 400; }
+    .oem-flow li:nth-child(1) b { background: var(--gold); color: var(--wine); }
+    .oem-flow li:nth-child(2) b { background: #E23B4A; }
+    .oem-flow li:nth-child(3) b { background: #6FA31A; }
+    .oem-flow li:nth-child(4) b { background: var(--plum); }
+    .oem-flow li:nth-child(5) b { background: #C44B8A; }
+    .oem-flow li:nth-child(6) b { background: #C4894A; }
+    .oem-flow li:nth-child(7) b { background: #3A5494; }
+    .oem-flow li:nth-child(8) b { background: var(--wine); }
+    .oem-flow h5 { margin: 0 0 6px; color: var(--wine); font-family: Nunito, "Noto Sans TC", sans-serif; font-size: 17px; font-weight: 800; }
+    .oem-flow p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .oem-trust { max-width: 820px; margin: 36px auto 0; padding: 28px 32px; border-radius: 20px; background: rgba(255, 255, 255, .72); text-align: center; }
+    .oem-trust h4 { margin: 0 0 12px; color: var(--wine); font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; font-size: 24px; font-weight: 700; }
+    .oem-trust p { margin: 0 0 10px; color: #6d4450; font-size: 16px; line-height: 1.85; text-wrap: pretty; }
+    .oem-trust p:last-child { margin-bottom: 0; }
     .hub { background: var(--cream); padding: 10px 0 78px; }
     .hub-head {
       display: flex;
@@ -853,6 +1010,133 @@
       color: var(--wine);
       font-size: 22px;
     }
+    /* The products page follows a catalog layout: intro with photo, product cards, and a sidebar. */
+    .product-intro, .product-catalog { display: none; }
+    body.view-page #products { background: #fff; padding: 40px 0 72px; }
+    body.view-page #products .products-wrap { display: none; }
+    body.view-page #products .product-intro { display: block; }
+    body.view-page #details { background: #fff; }
+    body.view-page #details .product-catalog { display: block; margin-bottom: 56px; }
+    body.view-page #details .flavor-list { display: none; }
+    .catalog-intro { display: grid; grid-template-columns: minmax(0, 390fr) minmax(0, 420fr); gap: 60px; align-items: start; padding-bottom: 46px; border-bottom: 1px solid #d6d6d6; }
+    .catalog-intro h2 { margin: 0; color: var(--ink); font-family: Nunito, "Noto Sans TC", sans-serif; font-size: 40px; font-weight: 700; line-height: 1.25; }
+    .catalog-intro h2::after { content: ""; display: block; width: 66px; height: 2px; margin-top: 22px; background: var(--gold); }
+    .catalog-intro h3 { margin: 30px 0; color: var(--wine); font-family: Nunito, "Noto Sans TC", sans-serif; font-size: 22px; font-weight: 500; line-height: 32px; }
+    .catalog-intro p, .catalog-intro-more p { margin: 0 0 28px; color: #575757; font-size: 16px; line-height: 28px; }
+    .catalog-intro p:last-child, .catalog-intro-more p:last-child { margin-bottom: 0; }
+    .catalog-intro-more { padding-top: 50px; }
+    .catalog-intro-more strong { color: var(--wine); font-weight: 700; }
+    .catalog-intro img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+    .catalog-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 30px; align-items: start; }
+    .catalog-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 0 12px; border-top: 1px solid #eee; }
+    .catalog-bar h4 { margin: 0; color: var(--ink); font-family: Nunito, "Noto Sans TC", sans-serif; font-size: 20px; font-weight: 700; }
+    .catalog-views { display: flex; align-items: center; gap: 8px; color: #575757; font-size: 14px; }
+    .catalog-views button { width: 34px; height: 34px; border: 1px solid #ddd; border-radius: 4px; background: #fff; color: #777; cursor: pointer; display: grid; place-items: center; }
+    .catalog-views button[aria-pressed="true"] { background: var(--wine); border-color: var(--wine); color: #fff; }
+    .catalog-views svg { width: 18px; height: 18px; }
+    .catalog-count { margin: 0 0 22px; color: #767676; font-size: 14px; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+    .catalog-card > a:first-child { display: block; }
+    .catalog-card img { display: block; width: 100%; height: auto; aspect-ratio: 700 / 800; object-fit: cover; object-position: center top; background: #f7f4f2; }
+    body.view-page #products .catalog-intro h2 { display: block; }
+    .catalog-card h5 { margin: 20px 0 12px; font-family: Nunito, "Noto Sans TC", sans-serif; font-size: 20px; font-weight: 600; line-height: 1.4; }
+    .catalog-card h5 a { color: var(--wine); text-decoration: none; }
+    .catalog-card h5 a:hover { text-decoration: underline; }
+    .catalog-card p { margin: 0 0 18px; color: #575757; font-size: 15px; line-height: 1.7; }
+    .catalog-more { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 16px; border-radius: 4px; background: #ececec; color: #353535; font-size: 20px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: background .2s ease, color .2s ease; }
+    .catalog-more:hover { background: var(--wine); color: #fff; }
+    .catalog-grid.is-list { grid-template-columns: minmax(0, 1fr); }
+    .catalog-grid.is-list .catalog-card { display: grid; grid-template-columns: 270px minmax(0, 1fr); grid-template-areas: "img title" "img text" "img more"; align-content: start; gap: 0 24px; }
+    .catalog-grid.is-list .catalog-card > a:first-child { grid-area: img; }
+    .catalog-grid.is-list .catalog-card h5 { grid-area: title; }
+    .catalog-grid.is-list .catalog-card p { grid-area: text; }
+    .catalog-grid.is-list .catalog-card .catalog-more { grid-area: more; }
+    .catalog-grid.is-list .catalog-card h5 { margin-top: 0; }
+    .catalog-grid.is-list .catalog-more { display: flex; width: 100%; min-height: 56px; padding: 14px 20px; font-size: 22px; }
+    .catalog-empty { margin: 20px 0; color: #767676; }
+    .catalog-side section { margin-bottom: 30px; }
+    .catalog-side h3 { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--wine); color: var(--ink); font-family: Nunito, "Noto Sans TC", sans-serif; font-size: 22px; font-weight: 600; }
+    .catalog-side form { display: flex; }
+    .catalog-side input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #ddd; border-right: 0; border-radius: 4px 0 0 4px; font: inherit; font-size: 14px; }
+    .catalog-side form button { padding: 0 14px; border: 0; border-radius: 0 4px 4px 0; background: var(--wine); color: #fff; cursor: pointer; }
+    .catalog-side ul { margin: 0; padding: 0; list-style: none; }
+    .catalog-side li a { display: block; padding: 9px 12px; border-bottom: 1px dashed #e3e3e3; border-radius: 999px; color: #575757; font-size: 15px; text-decoration: none; }
+    .catalog-side li a[aria-current="page"] { color: var(--wine); font-weight: 700; }
+    .catalog-side li a:hover, .catalog-side li a:focus-visible { background: var(--wine); color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .catalog-hot { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 14px; color: var(--wine); font-size: 15px; font-weight: 600; text-decoration: none; }
+    .catalog-hot span { display: inline-flex; align-items: center; width: fit-content; padding: 6px 12px; border-radius: 999px; }
+    .catalog-hot:hover span, .catalog-hot:focus-visible span { background: var(--wine); color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .catalog-hot img { display: block; width: 84px; height: 96px; object-fit: cover; object-position: center top; background: #f7f4f2; }
+    .catalog-contact { padding: 22px 18px; background: var(--wine); color: #fff; text-align: center; }
+    .catalog-contact p { margin: 0 0 14px; font-size: 15px; line-height: 1.6; }
+    .catalog-contact a { display: inline-block; padding: 9px 22px; border-radius: 4px; background: var(--gold); color: var(--wine); font-weight: 700; text-decoration: none; }
+    .flavor-detail { display: none; }
+    body.view-page #details.is-flavor .product-catalog,
+    body.view-page #details.is-flavor > .wrap { display: none; }
+    body.view-page #details.is-flavor > .flavor-detail { display: block; }
+    body.view-page #details .flavor-detail h2 { display: block; margin: 0; color: var(--ink); font-family: Nunito, "Noto Sans TC", sans-serif; font-size: 40px; font-weight: 700; line-height: 1.25; }
+    .flavor-detail h2::after { content: ""; display: block; width: 66px; height: 2px; margin-top: 22px; background: var(--gold); }
+    .flavor-detail-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 48px; align-items: start; }
+    .flavor-stage { position: relative; background: #f7f4f2; }
+    .flavor-stage img { display: block; width: 100%; height: 460px; object-fit: cover; object-position: center 8%; }
+    .flavor-stage.is-label img { object-position: center 22%; transform: scale(1.35); transform-origin: center 22%; }
+    .flavor-stage.is-fruit img { object-position: 88% 36%; transform: scale(1.7); transform-origin: 88% 36%; }
+    .flavor-stage { overflow: hidden; }
+    .flavor-zoom { position: absolute; right: 14px; bottom: 14px; width: 42px; height: 42px; border: 0; border-radius: 4px; background: #6f6f6f; color: #fff; cursor: pointer; display: grid; place-items: center; }
+    .flavor-zoom svg { width: 20px; height: 20px; }
+    .flavor-thumbs { display: flex; gap: 12px; margin-top: 14px; }
+    .flavor-thumbs button { width: 84px; height: 84px; padding: 0; border: 1px solid #e4e4e4; background: #f7f4f2; cursor: pointer; overflow: hidden; }
+    .flavor-thumbs button[aria-pressed="true"] { border-color: var(--wine); }
+    .flavor-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 8%; }
+    .flavor-thumbs .is-label img { object-position: center 22%; transform: scale(1.45); }
+    .flavor-thumbs .is-fruit img { object-position: 88% 36%; transform: scale(1.8); }
+    .flavor-pack { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--nav-line); }
+    .flavor-pack h3 { margin: 0; color: var(--wine); font-family: Nunito, "Noto Sans TC", sans-serif; font-size: 28px; font-weight: 700; }
+    .flavor-pack h3::after { content: ""; display: block; width: 66px; height: 2px; margin-top: 14px; background: var(--gold); }
+    .flavor-pack-scroll { overflow-x: auto; margin-top: 22px; background: #fff; border-radius: 18px; box-shadow: var(--shadow); }
+    .flavor-pack table { width: 100%; min-width: 860px; border-collapse: collapse; table-layout: fixed; }
+    .flavor-pack col.pack-size { width: 34%; }
+    .flavor-pack col.pack-data { width: 16.5%; }
+    .flavor-pack th, .flavor-pack td { padding: 14px 12px; text-align: center; border-bottom: 1px solid var(--nav-line); font-size: 15px; line-height: 1.45; }
+    .flavor-pack th:first-child, .flavor-pack td:first-child { white-space: nowrap; }
+    .flavor-pack th { background: var(--wine); color: #fff; font-weight: 700; }
+    .flavor-pack td { color: #5c4a62; background: #fff; }
+    .flavor-pack td:first-child { background: var(--cream); color: var(--wine); font-weight: 700; }
+    .flavor-pack tbody tr:last-child td { border-bottom: 0; }
+    .flavor-kicker { margin: 30px 0; color: #767676; font-size: 16px; line-height: 28px; }
+    .flavor-detail-copy p { margin: 0 0 28px; color: #575757; font-size: 16px; line-height: 28px; }
+    .flavor-ask { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 12px 28px; border: 1.5px solid var(--wine); border-radius: 999px; background: var(--wine); color: #fff; font-weight: 700; text-decoration: none; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+    .flavor-ask:hover, .flavor-ask:focus-visible { background: #fff; border-color: var(--wine); color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
+    .flavor-detail-more { margin-top: 48px; padding-top: 36px; border-top: 1px solid #d6d6d6; color: #575757; font-size: 16px; line-height: 28px; }
+    .flavor-back { display: inline-block; margin-top: 28px; padding: 10px 18px; border: 1.5px solid var(--wine); border-radius: 999px; background: #fff; color: var(--wine); font-weight: 700; text-decoration: none; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+    .flavor-back:hover, .flavor-back:focus-visible { background: var(--wine); border-color: var(--wine); color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .flavor-lightbox { position: fixed; inset: 0; z-index: 40; display: none; place-items: center; padding: 24px; background: rgba(20, 12, 14, .72); }
+    .flavor-lightbox.is-open { display: grid; }
+    .flavor-lightbox img { max-width: min(520px, 100%); max-height: 86vh; object-fit: contain; }
+    .flavor-lightbox button { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); font-size: 22px; cursor: pointer; }
+    @media (max-width: 860px) {
+      .flavor-detail-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      body.view-page #details .flavor-detail h2 { font-size: 32px; }
+      .flavor-stage img { height: 380px; }
+    }
+    @media (max-width: 980px) {
+      .catalog-layout { grid-template-columns: minmax(0, 1fr); }
+      .catalog-intro { gap: 30px; }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .catalog-intro { grid-template-columns: minmax(0, 1fr); padding-bottom: 32px; }
+      .catalog-intro h2 { font-size: 32px; }
+      .catalog-intro h3 { margin: 22px 0 16px; }
+      .catalog-intro-more { padding-top: 32px; }
+    }
+    @media (max-width: 560px) {
+      .catalog-grid { gap: 18px; }
+      .catalog-card h5 { margin: 12px 0 8px; font-size: 17px; }
+      .catalog-card p { font-size: 14px; }
+      .catalog-grid.is-list .catalog-card { grid-template-columns: 120px minmax(0, 1fr); gap: 0 14px; }
+      .catalog-grid.is-list .catalog-card p { margin-bottom: 10px; }
+    }
     .can-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -869,6 +1153,65 @@
       padding-top: 8px;
     }
     .can-card .blob { display: none; }
+    .can-dots { display: none; }
+    body.view-page .can-clone { display: none; }
+    body.view-page .can-row { transform: none !important; }
+    body:not(.view-page) .products-wrap {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+    body:not(.view-page) .products-wrap .center-copy { text-align: left; margin: 0; }
+    body:not(.view-page) .products-wrap .center-copy h2::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 3px;
+      margin: 14px 0 16px;
+      border-radius: 999px;
+      background: var(--wine);
+    }
+    body:not(.view-page) .products-wrap .center-copy .script { margin-bottom: 10px; }
+    body:not(.view-page) .can-viewport {
+      --per: 3;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    body:not(.view-page) .can-viewport.is-dragging { cursor: grabbing; }
+    body:not(.view-page) .can-row { display: flex; gap: 30px; will-change: transform; }
+    body:not(.view-page) .can-card { flex: 0 0 calc((100% - (var(--per) - 1) * 30px) / var(--per)); min-width: 0; }
+    /* The homepage shows only the popular flavors, in their own order. The products page keeps all of them. */
+    body:not(.view-page) .can-card { order: var(--pop, 0); padding-top: 0; }
+    body:not(.view-page) .can-card:not(.is-popular) { display: none; }
+    body.view-page .products .home-only, body:not(.view-page) .products .page-only { display: none; }
+    /* Square tiles. The can files leave the bottom quarter transparent, so the square keeps the top part. */
+    body:not(.view-page) .can-card .can-shot {
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      padding: 6%;
+      object-fit: cover;
+      object-position: top;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--blob) 14%, #fff), color-mix(in srgb, var(--blob) 58%, #fff));
+    }
+    body:not(.view-page) .can-card h3 { justify-self: start; margin-top: 14px; text-align: left; font-size: 20px; }
+    body:not(.view-page) .can-dots { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+    .can-dot { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; }
+    .can-dot span { width: 10px; height: 10px; border-radius: 50%; background: rgba(107, 42, 54, .28); transition: background .2s ease, transform .2s ease; }
+    .can-dot:hover span { background: rgba(107, 42, 54, .6); }
+    .can-dot[aria-current="true"] span { background: var(--wine); transform: scale(1.2); }
+    @media (max-width: 980px) {
+      body:not(.view-page) .products-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      body:not(.view-page) .products-wrap .center-copy { text-align: center; margin: 0 auto; }
+      body:not(.view-page) .products-wrap .center-copy h2::after { margin-inline: auto; }
+    }
+    @media (max-width: 767px) { body:not(.view-page) .can-viewport { --per: 2; } }
+    @media (max-width: 449px) { body:not(.view-page) .can-viewport { --per: 1; } }
     .can-shot {
       width: min(100%, 210px);
       height: 270px;
@@ -1006,7 +1349,7 @@
         -8px 18px 0 -2px rgba(255,255,255,.5),
         8px 12px 0 0 rgba(255,255,255,.4);
     }
-    .drop {
+    .d1, .d2, .d3 {
       position: absolute;
       background: rgba(255,255,255,.5);
       border-radius: 50% 50% 50% 50% / 36% 36% 64% 64%;
@@ -1520,7 +1863,14 @@
     .thanks p { margin: 0 0 8px; color: #6d4450; line-height: 1.5; }
 
     .faq { background: #FBE8E4; padding: 78px 0 88px; }
-    .faq-list { display: grid; gap: 12px; max-width: 840px; margin: 0 auto; }
+    .faq-group { max-width: 840px; margin: 0 auto 28px; }
+    .faq-group:last-child { margin-bottom: 0; }
+    .faq-group h3 {
+      margin: 0 0 12px;
+      color: var(--wine);
+      font-size: 20px;
+    }
+    .faq-list { display: grid; gap: 12px; }
     .faq-item { background: #fff; border-radius: 18px; padding: 0 18px; box-shadow: var(--shadow); }
     .faq-item summary {
       display: flex;
@@ -1532,8 +1882,15 @@
       color: var(--wine);
       list-style: none;
     }
+    .faq-item summary:hover,
+    .faq-item summary:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item p { margin: 0 0 18px; color: #6d4450; line-height: 1.6; }
+    .faq-item p { margin: 0 0 18px; color: #6d4450; line-height: 1.7; }
+    .faq-item a { color: var(--wine); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-item a:hover, .faq-item a:focus-visible { color: #542430; }
     .mark {
       width: 28px;
       height: 28px;
@@ -1613,6 +1970,7 @@
       .flavor-board { grid-template-columns: repeat(3, 1fr); }
       .steps { grid-template-columns: 1fr 1fr; }
       .steps::before { display: none; }
+      .oem-flow { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 800px) {
       .hero-grid, .split, .oem-grid, .can-row, .specs { grid-template-columns: 1fr 1fr; }
@@ -1635,6 +1993,10 @@
       .can { width: 180px; }
       .step { display: grid; grid-template-columns: 56px 1fr; text-align: left; gap: 12px; align-items: start; }
       .step b { margin: 0; }
+      .oem-flow { grid-template-columns: 1fr; }
+      .oem-flow li { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; text-align: left; align-items: start; }
+      .oem-flow b { grid-row: span 2; margin: 0; }
+      .oem-trust { padding: 22px 18px; }
       .hero-visual { height: 360px; }
     }
     nav#site-nav > a,
@@ -2046,6 +2408,77 @@
         transition: none !important;
       }
     }
+    button:not(:disabled):hover,
+    button:not(:disabled):focus-visible,
+    a.btn:hover,
+    a.btn:focus-visible,
+    a.catalog-more:hover,
+    a.catalog-more:focus-visible,
+    a.flavor-ask:hover,
+    a.flavor-ask:focus-visible,
+    a.flavor-back:hover,
+    a.flavor-back:focus-visible,
+    a.shop-buy:hover,
+    a.shop-buy:focus-visible,
+    .catalog-contact a:hover,
+    .catalog-contact a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .btn-gold:hover, .btn-gold:focus-visible,
+    .flavor-ask:hover, .flavor-ask:focus-visible,
+    .shop-buy:not(:disabled):hover, .shop-buy:not(:disabled):focus-visible,
+    .shop-tools button.is-on:hover, .shop-tools button.is-on:focus-visible,
+    .catalog-views button[aria-pressed="true"]:hover,
+    .catalog-views button[aria-pressed="true"]:focus-visible,
+    .weather-retry:hover, .weather-retry:focus-visible,
+    .fx-retry:hover, .fx-retry:focus-visible,
+    .catalog-side form button:hover, .catalog-side form button:focus-visible,
+    .lang-toggle:hover, .lang-toggle:focus-visible,
+    .install-app:not(:disabled):hover, .install-app:not(:disabled):focus-visible {
+      background: #fff !important;
+      color: var(--wine) !important;
+      border-color: var(--wine) !important;
+    }
+    .btn-outline:hover, .btn-outline:focus-visible,
+    .flavor-back:hover, .flavor-back:focus-visible,
+    .catalog-more:hover, .catalog-more:focus-visible,
+    .shop-tools button:not(.is-on):hover,
+    .shop-clear:hover, .shop-ghost:hover, .shop-back:hover, .track-detail:hover,
+    .notice-collapse-btn:hover, .notice-collapse-btn:focus-visible,
+    .menu-toggle:hover, .home-arrow:hover, .ship-arrow:hover,
+    .flavor-zoom:hover, .flavor-lightbox button:hover,
+    .catalog-views button:not([aria-pressed="true"]):hover {
+      background: var(--wine) !important;
+      color: #fff !important;
+      border-color: var(--wine) !important;
+    }
+    .btn-login:hover, .btn-login:focus-visible {
+      background: var(--gold) !important;
+      color: var(--wine) !important;
+      border-color: var(--gold) !important;
+    }
+    .catalog-contact a:hover, .catalog-contact a:focus-visible {
+      background: #fff !important;
+      color: var(--wine) !important;
+      border-color: #fff !important;
+    }
+    .btn-ghost:hover, .btn-ghost:focus-visible {
+      background: #fff !important;
+      color: var(--wine) !important;
+      border-color: #fff !important;
+    }
+    .search-results button:hover,
+    .search-results button:focus-visible,
+    .search-results button.is-active {
+      background: var(--wine);
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .flavor-thumbs button:hover,
+    .flavor-thumbs button:focus-visible { border-color: var(--wine); box-shadow: 0 0 0 2px var(--wine); }
+    .can-dot:hover span, .can-dot:focus-visible span { background: var(--wine); transform: scale(1.35); }
   </style>
 </head>
 <body>
@@ -2054,8 +2487,8 @@
     <div class="notice-bar">
       <div class="wrap notice-inner">
         <p class="notice-text">
-          <span class="zh">TzuSpark 全天然氣泡汽水。</span>
-          <span class="en">TzuSpark all-natural sparkling soda.</span>
+          <span class="zh">TzuSpark 水果風味氣泡汽水。</span>
+          <span class="en">TzuSpark fruit-flavored sparkling soda.</span>
         </p>
         <div class="notice-actions">
           <button type="button" class="notice-collapse-btn" data-collapse-menu aria-controls="site-main-nav" aria-expanded="true">
@@ -2072,7 +2505,7 @@
             <img src="icons/logo-mark-circle.png?v=2" alt="">
           </a>
           <a class="brand-text" href="#home">
-            <span class="brand-kicker"><span class="zh">全天然氣泡汽水</span><span class="en">All Natural Sparkling Soda</span></span>
+            <span class="brand-kicker"><span class="zh">水果風味氣泡汽水</span><span class="en">Fruit-Flavored Sparkling Soda</span></span>
             <span class="brand-name">TzuSpark</span>
           </a>
         </div>
@@ -2174,8 +2607,8 @@
       <div class="wrap hero-grid">
         <div>
           <h1>TzuSpark</h1>
-          <p class="slogan"><span class="zh">全天然氣泡汽水</span><span class="en">All-natural sparkling soda</span></p>
-          <p class="lede"><span class="zh">二十種口味。每一罐都用蔗糖調味，沒有人工色素。</span><span class="en">Twenty flavors. Every can is sweetened with cane sugar and made without artificial colors.</span></p>
+          <p class="slogan"><span class="zh">水果風味氣泡汽水</span><span class="en">Fruit-flavored sparkling soda</span></p>
+          <p class="lede"><span class="zh">二十種口味。每一罐都用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Twenty flavors. Every can is sweetened with sugar or a zero-calorie sweetener and made without artificial colors.</span></p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="#b2b"><span class="zh">企業合作</span><span class="en">Work with us</span></a>
             <a class="btn btn-outline" href="#contact"><span class="zh">聯絡我們</span><span class="en">Contact us</span></a>
@@ -2250,7 +2683,7 @@
       <div class="home-carousel" aria-roledescription="carousel" aria-label="TzuSpark">
         <div class="home-viewport">
           <figure class="home-slide is-active">
-            <img src="images/home/cans.jpg?v=1" alt="四款 TzuSpark 氣泡汽水罐與新鮮水果" data-alt-zh="四款 TzuSpark 氣泡汽水罐與新鮮水果" data-alt-en="Four TzuSpark sparkling soda cans with fresh fruit">
+            <img src="images/home/cans-garden.jpg?v=1" alt="八款 TzuSpark 氣泡汽水罐排在石台上，旁邊擺著新鮮水果" data-alt-zh="八款 TzuSpark 氣泡汽水罐排在石台上，旁邊擺著新鮮水果" data-alt-en="Eight TzuSpark sparkling soda cans on a stone ledge with fresh fruit">
           </figure>
           <figure class="home-slide">
             <img src="images/home/ship-globe.jpg?v=1" alt="貨櫃船航向地球，象徵把產品送往世界各地" data-alt-zh="貨櫃船航向地球，象徵把產品送往世界各地" data-alt-en="Container ship sailing toward a globe, carrying products worldwide">
@@ -2265,12 +2698,16 @@
       </div>
     </section>
 
-    <section class="lane" id="b2c">
-      <div class="wrap">
+    <section class="lane" id="b2c"><div class="wrap">
         <div class="center-copy">
           <h2><span class="zh">消費者 B2C</span><span class="en">Shoppers B2C</span></h2>
-          <p><span class="zh">二十款全天然氣泡汽水，從薑汁、水果到桂花。每一罐 12 液盎司，用蔗糖調味，沒有人工色素。訪客可以瀏覽，登入後加入購物車並下單。完整名單在產品頁。</span><span class="en">Twenty all-natural sparkling sodas, from ginger and fruit to osmanthus. Every can is 12 fl oz, sweetened with cane sugar, and made without artificial colors. Visitors can browse. Sign in to add a can to the cart and place an order. The full list is on the product page.</span></p>
+          <p><span class="zh">二十款水果風味氣泡汽水，從薑汁、水果到桂花。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。訪客可以瀏覽，登入後加入購物車並下單。完整名單在產品頁。</span><span class="en">Twenty fruit-flavored sparkling sodas, from ginger and fruit to osmanthus. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, and made without artificial colors. Visitors can browse. Sign in to add a can to the cart and place an order. The full list is on the product page.</span></p>
         </div>
+        <figure class="b2c-flow">
+          <a class="zh" href="images/b2c/steps-zh.jpg?v=3" target="_blank" rel="noopener"><img src="images/b2c/steps-zh.jpg?v=3" width="1920" height="800" loading="lazy" alt="簡單四步驟完成訂購：選商品、購物車、取貨方式、我的訂單"></a>
+          <a class="en" href="images/b2c/steps-en.jpg?v=3" target="_blank" rel="noopener"><img src="images/b2c/steps-en.jpg?v=3" width="1920" height="800" loading="lazy" alt="Order in four easy steps: choose a soda, cart, pickup or delivery, your orders"></a>
+          <figcaption><span class="zh">點圖片可以放大</span><span class="en">Select the image to enlarge it</span></figcaption>
+        </figure>
         <div class="lane-steps">
           <article class="lane-step"><b>1</b><h3><span class="zh">選商品</span><span class="en">Choose a soda</span></h3><p><span class="zh">從二十款裡挑想喝的口味。</span><span class="en">Pick the flavor you want from the twenty sodas.</span></p></article>
           <article class="lane-step"><b>2</b><h3><span class="zh">購物車</span><span class="en">Cart</span></h3><p><span class="zh">登入後加入購物車，並確認數量。</span><span class="en">Sign in, add it to the cart, and check the quantity.</span></p></article>
@@ -2284,8 +2721,7 @@
       </div>
     </section>
 
-    <section class="lane biz" id="b2b">
-      <div class="wrap">
+    <section class="lane biz" id="b2b"><div class="wrap">
         <div class="center-copy">
           <h2><span class="zh">企業合作 B2B</span><span class="en">Business B2B</span></h2>
           <p><span class="zh">你的品牌，我們的氣泡。夥伴可以用我們做 TzuSpark 的同一份用心，做出自己的氣泡汽水。</span><span class="en">Your brand, our spark. Partners can build a sparkling soda with the same care we give TzuSpark.</span></p>
@@ -2304,12 +2740,30 @@
             <p><span class="zh">個人品牌不需要一開始就下很大的訂單。</span><span class="en">A personal brand does not need a giant first order.</span></p>
           </article>
         </div>
-        <div class="steps">
-          <article class="step"><b>1</b><div><h3><span class="zh">採集</span><span class="en">Gather</span></h3><p><span class="zh">為這一批選好原料。</span><span class="en">Choose the ingredients for the batch.</span></p></div></article>
-          <article class="step"><b>2</b><div><h3><span class="zh">調配</span><span class="en">Blend</span></h3><p><span class="zh">把風味調到明亮、乾淨。</span><span class="en">Build the flavor until it tastes bright and clear.</span></p></div></article>
-          <article class="step"><b>3</b><div><h3><span class="zh">起泡</span><span class="en">Sparkle</span></h3><p><span class="zh">打入均勻的氣泡。</span><span class="en">Carbonate for an even fizz.</span></p></div></article>
-          <article class="step"><b>4</b><div><h3><span class="zh">充填</span><span class="en">Fill</span></h3><p><span class="zh">封好每一罐。</span><span class="en">Seal each can.</span></p></div></article>
-          <article class="step"><b>5</b><div><h3><span class="zh">分享</span><span class="en">Share</span></h3><p><span class="zh">包裝這一批，送它上路。</span><span class="en">Pack the batch and send it on its way.</span></p></div></article>
+        <figure class="b2b-flow">
+          <a class="zh" href="images/b2b/process-zh.jpg?v=1" target="_blank" rel="noopener"><img src="images/b2b/process-zh.jpg?v=1" width="1920" height="1080" loading="lazy" alt="OEM/ODM 一站式流程：洽談詢價、專業研發、進入量產、品質檢測點、優質包裝、成品檢驗、陸路運輸、全球出貨"></a>
+          <a class="en" href="images/b2b/process-en.jpg?v=1" target="_blank" rel="noopener"><img src="images/b2b/process-en.jpg?v=1" width="1920" height="1080" loading="lazy" alt="One-stop OEM/ODM process: inquiry, R&amp;D, mass production, quality check, packaging, final inspection, land transport, global shipping"></a>
+          <figcaption><span class="zh">點圖片可以放大</span><span class="en">Select the image to enlarge it</span></figcaption>
+        </figure>
+        <div class="oem-story">
+          <h3 class="oem-story-title"><span class="zh">TzuSpark｜OEM/ODM 一站式代工解決方案</span><span class="en">TzuSpark | One-Stop OEM/ODM Manufacturing</span></h3>
+          <p class="oem-story-lead"><span class="zh">想打造自有品牌或開發新產品？從構想到全球出貨，TzuSpark 一路相伴，讓您省去多方聯繫的時間，專心經營品牌。</span><span class="en">Want to build your own brand or develop a new product? From the first idea to shipping worldwide, TzuSpark stays with you, so you spend less time coordinating and more time running your brand.</span></p>
+          <h4 class="oem-story-sub"><span class="zh">八大服務流程</span><span class="en">Eight-Step Service</span></h4>
+          <ol class="oem-flow">
+            <li><b>1</b><h5><span class="zh">洽談詢價</span><span class="en">Inquiry</span></h5><p><span class="zh">了解產品構想、預算與市場需求，規劃合適方案。</span><span class="en">We learn your product idea, budget, and market needs, then plan the right approach.</span></p></li>
+            <li><b>2</b><h5><span class="zh">專業研發</span><span class="en">R&amp;D</span></h5><p><span class="zh">依需求設計配方與打樣，將想法化為實際產品。</span><span class="en">We design the recipe and samples to your needs, turning the idea into a real product.</span></p></li>
+            <li><b>3</b><h5><span class="zh">進入量產</span><span class="en">Mass production</span></h5><p><span class="zh">樣品確認後投產，穩定且有效率。</span><span class="en">Once the sample is approved, production starts steadily and efficiently.</span></p></li>
+            <li><b>4</b><h5><span class="zh">品質檢測</span><span class="en">Quality check</span></h5><p><span class="zh">生產中設置檢測點，及早發現並排除問題。</span><span class="en">Checkpoints during production catch and fix problems early.</span></p></li>
+            <li><b>5</b><h5><span class="zh">優質包裝</span><span class="en">Packaging</span></h5><p><span class="zh">兼顧外觀質感與運送保護。</span><span class="en">Packaging that looks refined and protects the product in transit.</span></p></li>
+            <li><b>6</b><h5><span class="zh">成品檢驗</span><span class="en">Final inspection</span></h5><p><span class="zh">出貨前再次檢驗，確保品質符合要求。</span><span class="en">A final inspection before shipping makes sure quality meets the requirement.</span></p></li>
+            <li><b>7</b><h5><span class="zh">陸路運輸</span><span class="en">Land transport</span></h5><p><span class="zh">安全送達指定地點或港口。</span><span class="en">Safe delivery to your chosen location or port.</span></p></li>
+            <li><b>8</b><h5><span class="zh">全球出貨</span><span class="en">Global shipping</span></h5><p><span class="zh">透過海運行銷世界各地，拓展國際市場。</span><span class="en">Sea freight reaches markets around the world and opens international growth.</span></p></li>
+          </ol>
+          <div class="oem-trust">
+            <h4><span class="zh">值得信賴的製造夥伴</span><span class="en">A Manufacturing Partner You Can Trust</span></h4>
+            <p><span class="zh">我們重視每一次溝通，讓開發方向清楚明確；也重視每一道關卡，從生產檢測到成品檢驗層層把關。研發、生產、包裝與運輸整合完成，有效減少溝通成本與銜接疏漏。</span><span class="en">We value every conversation, so the development direction stays clear. We also value every checkpoint, from in-production checks to final inspection. R&amp;D, production, packaging, and shipping are handled together, which cuts coordination cost and missed handoffs.</span></p>
+            <p><span class="zh">無論您是剛起步的新品牌，或準備拓展海外的企業，TzuSpark 都能陪您把好點子穩穩推向世界。</span><span class="en">Whether you are a new brand just starting out or a company ready to expand overseas, TzuSpark can help you carry a good idea steadily out into the world.</span></p>
+          </div>
         </div>
         <div class="lane-actions">
           <a class="btn btn-gold" href="#oem"><span class="zh">看代工服務</span><span class="en">See OEM services</span></a>
@@ -2367,6 +2821,129 @@
           </div>
           <p class="port-credit" id="ship-credit"></p>
         </div>
+        <div class="ship-partners">
+          <div class="ship-card">
+            <figure>
+            <img src="images/shipping/logo-wanhai.png?v=1" width="304" height="166" alt="萬海航運" data-alt-zh="萬海航運" data-alt-en="Wan Hai Lines">
+            <figcaption><a href="https://tw.wanhai.com/views/Main.xhtml" target="_blank" rel="noopener noreferrer"><span class="zh">萬海</span><span class="en">Wan Hai</span></a></figcaption>
+          </figure>
+            <ul class="ship-docs">
+              <li><a href="files/shipping/wanhai-mexico-south-america-west.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">墨西哥 南美西出口船期表</span><span class="en">Mexico / West Coast South America export schedule</span> (PDF)</a></li>
+              <li><a href="files/shipping/wanhai-japan-kansai.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">日本關西出口船期</span><span class="en">Kansai, Japan export schedule</span> (PDF)</a></li>
+              <li><a href="files/shipping/wanhai-thailand.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">泰國出口船期</span><span class="en">Thailand export schedule</span> (PDF)</a></li>
+              <li><a href="files/shipping/wanhai-us-east.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">美東出口船期</span><span class="en">US East Coast export schedule</span> (PDF)</a></li>
+              <li><a href="files/shipping/wanhai-us-west.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">美西出口船期</span><span class="en">US West Coast export schedule</span> (PDF)</a></li>
+              <li><a href="files/shipping/wanhai-vietnam-ho-chi-minh.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">越南胡志明出口船期</span><span class="en">Ho Chi Minh City, Vietnam export schedule</span> (PDF)</a></li>
+              <li><a href="files/shipping/wanhai-korea.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">韓國出口船期</span><span class="en">Korea export schedule</span> (PDF)</a></li>
+              <li><a href="files/shipping/wanhai-hong-kong-south-china.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">香港華南出口船期</span><span class="en">Hong Kong / South China export schedule</span> (PDF)</a></li>
+            </ul>
+            <p class="ship-docs-note"><span class="zh">2026/12/24 下載，最新版請見<a href="https://tw.wanhai.com/views/ship/Ship.xhtml?file_num=64805&amp;parent_id=64834&amp;top_file_num=64735" target="_blank" rel="noopener noreferrer">萬海船期表</a></span><span class="en">Downloaded 2026/12/24. Latest version: <a href="https://tw.wanhai.com/views/ship/Ship.xhtml?file_num=64805&amp;parent_id=64834&amp;top_file_num=64735" target="_blank" rel="noopener noreferrer">Wan Hai schedules</a></span></p>
+          </div>
+          <div class="ship-card">
+            <figure>
+            <img src="images/shipping/logo-evergreen.png?v=1" width="547" height="365" alt="長榮海運" data-alt-zh="長榮海運" data-alt-en="Evergreen Marine">
+            <figcaption><a href="https://www.evergreen-marine.com/emc/?lang=zh-tw" target="_blank" rel="noopener noreferrer"><span class="zh">長榮</span><span class="en">Evergreen</span></a></figcaption>
+          </figure>
+            <details class="ship-area">
+              <summary><span class="zh">亞洲 → 澳洲（2 份）</span><span class="en">Asia → Australia (2 files)</span></summary>
+              <ul class="ship-docs">
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/NEAX_S.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">東北亞－澳洲快線 NEAX</span><span class="en">North East Asia Australia Express (NEAX)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/CAT_S.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">澳洲航線 CAT</span><span class="en">CAT service</span> (PDF)</a></li>
+              </ul>
+            </details>
+            <details class="ship-area">
+              <summary><span class="zh">亞洲 → 歐洲（13 份）</span><span class="en">Asia → Europe (13 files)</span></summary>
+              <ul class="ship-docs">
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/BEX_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">博斯普魯斯快線 BEX</span><span class="en">Bosphorus Express Service (BEX)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/CES_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">中國－歐洲航線 CES</span><span class="en">China-Europe Shuttle Service (CES)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/CEM_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">中國－歐洲－地中海航線 CEM</span><span class="en">China-Europe-Mediterranean Service (CEM)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/FAL1_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">法國－亞洲一線 FAL1</span><span class="en">French Asia Line 1 (FAL1)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/FAL3_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">法國－亞洲三線 FAL3</span><span class="en">French Asia Line 3 (FAL3)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/MEX1_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">地中海快線一線 MEX1</span><span class="en">Mediterranean Express Service 1 (MEX1)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/MD2_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">地中海二線 MD2</span><span class="en">Mediterranean Services 2 (MD2)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/NE1_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">北歐一線 NE1</span><span class="en">North Europe Service 1 (NE1)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/NE3_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">北歐三線 NE3</span><span class="en">North Europe Service 3 (NE3)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/NE7_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">北歐七線 NE7</span><span class="en">North Europe Service 7 (NE7)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/OGEU_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">歐洲臨時加靠 OGEU</span><span class="en">Ocean-Going Ad Hoc call Europe (OGEU)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/OGMD_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">地中海臨時加靠 OGMD</span><span class="en">Ocean-Going Ad Hoc call Mediterranean (OGMD)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/BEX2_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">腓尼基快線 BEX2</span><span class="en">Phoenician Express Service (BEX2)</span> (PDF)</a></li>
+              </ul>
+            </details>
+            <details class="ship-area">
+              <summary><span class="zh">亞洲 → 北美洲（26 份）</span><span class="en">Asia → North America (26 files)</span></summary>
+              <ul class="ship-docs">
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/SEA3_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">華南－美西南航線 SEA3</span><span class="en">South China-US Southwest Coast (SEA3)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/ANP_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－太平洋西北航線 ANP</span><span class="en">Asia-Northwest-Pacific Service (ANP)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/AUE_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－美東航線 AUE</span><span class="en">Asia-US East Coast Service (AUE)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/AUG_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－美灣航線 AUG</span><span class="en">Asia-US Gulf Service (AUG)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/HTW_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－美西南快線 HTW</span><span class="en">Asia-US Southwest Coast Express Service (HTW)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/CBX_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">乞沙比克灣快線 CBX</span><span class="en">Chesapeake Bay Express (CBX)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/CPS_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">中國－美西南部航線 CPS</span><span class="en">China-South US West Coast-China Service (CPS)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/GME_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">墨西哥灣快線 GME</span><span class="en">Gulf of Mexico Express (GME)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/PS1_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">日本快線 PS1</span><span class="en">Japan Express Service (PS1)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/NUE2_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">北亞－美東二線 NUE2</span><span class="en">North Asia-US East Coast Service 2 (NUE2)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/NUE_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">北亞－美東航線 NUE</span><span class="en">North Asia-US East Coast Service (NUE)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/CEN_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">華北－美西南快線 CEN</span><span class="en">North China-US Southwest Coast Express Service (CEN)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/NP1_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">北太平洋一線 NP1</span><span class="en">North Pacific 1 (NP1)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/PNW1_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">北太平洋西岸一線 PNW1</span><span class="en">North Pacific West Coast 1 (PNW1)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/OGEC_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">美東臨時加靠 OGEC</span><span class="en">Ocean-Going Ad Hoc call America East Coast (OGEC)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/OGWC_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">美西臨時加靠 OGWC</span><span class="en">Ocean-Going Ad Hoc call America West Coast (OGWC)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/OGPA_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">臨時加靠 CARB OGPA</span><span class="en">Ocean-Going Ad Hoc call CARB (OGPA)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/PCC1_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">太平洋華中一線 PCC1</span><span class="en">Pacific China Central 1 (PCC1)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/PEX3_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">太平洋快線三線 PEX3</span><span class="en">Pacific Express 3 (PEX3)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/PRX_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">珠江快線 PRX</span><span class="en">Pearl River Express (PRX)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/PE1_2.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">鐘擺快線一線 PE1</span><span class="en">Pendulum Express 1 (PE1)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/PE2_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">鐘擺快線二線 PE2</span><span class="en">Pendulum Express 2 (PE2)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/SAX_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">南大西洋快線 SAX</span><span class="en">South Atlantic Express (SAX)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/PVCS_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">華南－太平洋航線 PVCS</span><span class="en">South China Pacific Service (PVCS)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/SEA_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">東南亞－美西南航線 SEA</span><span class="en">Southeast Asia-US Southwest Coast (SEA)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/TPN_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">跨太平洋西北航線 TPN</span><span class="en">Transpacific Northwest Service (TPN)</span> (PDF)</a></li>
+              </ul>
+            </details>
+            <details class="ship-area">
+              <summary><span class="zh">亞洲 → 南美洲（7 份）</span><span class="en">Asia → South America (7 files)</span></summary>
+              <ul class="ship-docs">
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/WSA_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－南美西岸航線 WSA</span><span class="en">Asia-South America West Coast (WSA)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/WSA2_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－南美西岸二線 WSA2</span><span class="en">Asia-South America West Coast 2 (WSA2)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/WSA3_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－南美西岸三線 WSA3</span><span class="en">Asia-South America West Coast 3 (WSA3)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/WSA6_E.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－南美西岸六線 WSA6</span><span class="en">Asia-South America West Coast 6 (WSA6)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/ESA3_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">遠東－南美三線 ESA3</span><span class="en">Far East-South America Service 3 (ESA3)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/ESA_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">遠東－南美航線 ESA</span><span class="en">Far East-South America Service (ESA)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/OGES_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">南美東岸臨時加靠 OGES</span><span class="en">Ocean-Going Ad Hoc call South America East Coast (OGES)</span> (PDF)</a></li>
+              </ul>
+            </details>
+            <details class="ship-area">
+              <summary><span class="zh">亞洲 → 非洲（10 份）</span><span class="en">Asia → Africa (10 files)</span></summary>
+              <ul class="ship-docs">
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/AEF2_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－東非二線 AEF2</span><span class="en">Asia-East Africa Service 2 (AEF2)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/AEF3_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－東非三線 AEF3</span><span class="en">Asia-East Africa Service 3 (AEF3)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/AEF4_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－東非四線 AEF4</span><span class="en">Asia-East Africa Service 4 (AEF4)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/AEF5_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－東非五線 AEF5</span><span class="en">Asia-East Africa Service 5 (AEF5)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/AEF_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－東非航線 AEF</span><span class="en">Asia-East Africa Service (AEF)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/ASA_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲－南非航線 ASA</span><span class="en">Asia-South Africa Service (ASA)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/FAX_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">遠東－非洲快線 FAX</span><span class="en">Far East-Africa Express (FAX)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/SAF_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">遠東－南非快線 SAF</span><span class="en">Far East-South Africa Express (SAF)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/IRX2_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">印度－紅海航線 IRX2</span><span class="en">India Red Sea (IRX2)</span> (PDF)</a></li>
+                <li><a href="https://ss.shipmentlink.com/tvs2/download_txt/RGI_W.pdf" target="_blank" rel="noopener noreferrer"><span class="zh">紅海－波斯灣－印度航線 RGI</span><span class="en">Red Sea Gulf India Service (RGI)</span> (PDF)</a></li>
+              </ul>
+            </details>
+            <p class="ship-docs-note"><span class="zh">PDF 直接連到長榮官網，來源：<a href="https://ss.shipmentlink.com/tvs2/jsp/TVS2_LongTermMenu.jsp?type=L" target="_blank" rel="noopener noreferrer">長榮船期表</a></span><span class="en">PDFs open from Evergreen's site. Source: <a href="https://ss.shipmentlink.com/tvs2/jsp/TVS2_LongTermMenu.jsp?type=L" target="_blank" rel="noopener noreferrer">Evergreen schedules</a></span></p>
+          </div>
+          <div class="ship-card">
+            <figure>
+            <img src="images/shipping/logo-oocl.png?v=1" width="695" height="441" alt="東方海外" data-alt-zh="東方海外" data-alt-en="OOCL">
+            <figcaption><a href="https://www.oocl.com/schi/Pages/default.aspx" target="_blank" rel="noopener noreferrer"><span class="zh">東方海外</span><span class="en">OOCL</span></a></figcaption>
+          </figure>
+            <ul class="ship-docs">
+              <li><a href="files/shipping/oocl-north-america.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲 → 北美洲航線</span><span class="en">Asia → North America service routes</span> (PDF)</a></li>
+              <li><a href="files/shipping/oocl-latin-america.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲 → 拉丁美洲航線</span><span class="en">Asia → Latin America service routes</span> (PDF)</a></li>
+              <li><a href="files/shipping/oocl-europe.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲 → 歐洲航線</span><span class="en">Asia → Europe service routes</span> (PDF)</a></li>
+              <li><a href="files/shipping/oocl-australia-nz.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲 → 澳洲、紐西蘭航線</span><span class="en">Asia → Australia / New Zealand service routes</span> (PDF)</a></li>
+              <li><a href="files/shipping/oocl-africa.pdf?v=20261224" target="_blank" rel="noopener noreferrer"><span class="zh">亞洲 → 非洲航線</span><span class="en">Asia → Africa service routes</span> (PDF)</a></li>
+            </ul>
+            <p class="ship-docs-note"><span class="zh">2026/12/24 下載，最新版請見<a href="https://www.oocl.com/schi/ourservices/serviceroutes/Pages/default.aspx" target="_blank" rel="noopener noreferrer">東方海外航線</a></span><span class="en">Downloaded 2026/12/24. Latest version: <a href="https://www.oocl.com/schi/ourservices/serviceroutes/Pages/default.aspx" target="_blank" rel="noopener noreferrer">OOCL service routes</a></span></p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2409,12 +2986,15 @@
     </section>
 
     <section class="products" id="products">
-      <div class="wrap">
+      <div class="wrap products-wrap">
         <div class="center-copy">
-          <h2><span class="zh">產品介紹</span><span class="en">Our Products</span></h2>
+          <h2><span class="zh">熱門商品</span><span class="en">Popular Products</span></h2>
           <p class="script"><span class="zh">清爽。酸甜。就是 TzuSpark。</span><span class="en">Crisp. Zesty. Unmistakably TzuSpark.</span></p>
-          <p><span class="zh">二十款全天然氣泡汽水。每一罐 12 液盎司，用蔗糖調味，沒有人工色素。</span><span class="en">Twenty all-natural sparkling sodas. Every can is 12 fl oz, sweetened with cane sugar, and made without artificial colors.</span></p>
+          <p class="home-only"><span class="zh">快來看看我們的九款熱門口味。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Meet our nine most popular flavors. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, and made without artificial colors.</span></p>
+          <p class="page-only"><span class="zh">二十款水果風味氣泡汽水。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Twenty fruit-flavored sparkling sodas. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, and made without artificial colors.</span></p>
         </div>
+        <div class="can-slider">
+        <div class="can-viewport">
         <div class="can-row">
           <article class="can-card ginger" style="--blob:#C4894A">
             <div class="blob" aria-hidden="true"></div>
@@ -2538,6 +3118,26 @@
           </article>
         </div>
         </div>
+        <div class="can-dots"></div>
+        </div>
+      </div>
+      <div class="wrap product-intro">
+        <div class="catalog-intro">
+          <div>
+            <h2><span class="zh">產品介紹</span><span class="en">Our Products</span></h2>
+            <h3><span class="zh">每一口清爽氣泡，感受水果的自然美好。</span><span class="en">Every refreshing sip of bubbles, and the natural goodness of fruit.</span></h3>
+            <p><span class="zh">TzuSpark 致力於打造兼具水果風味與清爽口感的氣泡汽水，提供多達二十款不同風味的產品選擇，從經典薑汁汽水到多樣化的水果口味，以及桂花、椰子等特色風味，讓每一位消費者都能找到自己喜愛的味道。</span><span class="en">TzuSpark makes sparkling sodas with fruit flavor and a refreshing taste. There are as many as twenty flavors to choose from, from classic ginger ale to a range of fruit flavors, plus distinctive tastes such as osmanthus and coconut, so everyone can find a flavor they love.</span></p>
+            <p><span class="zh">每罐容量為 12 液盎司，依照不同產品的風味與需求，提供砂糖或零熱量代糖的甜度選擇，讓消費者能依照自己的喜好挑選適合的飲品。我們重視產品的風味呈現，不添加人工色素，讓每款飲料展現獨特的色澤與水果特色。</span><span class="en">Each can is 12 fl oz. Depending on the flavor and the needs of each product, sweetness comes from sugar or a zero-calorie sweetener, so people can choose the drink that suits them. We care about how each flavor comes through, and we add no artificial colors, so every drink shows its own color and fruit character.</span></p>
+          </div>
+          <img class="catalog-photo" src="images/products/intro-cans.jpg?v=2" width="1260" height="840" alt="五款 TzuSpark 氣泡汽水罐" data-alt-zh="五款 TzuSpark 氣泡汽水罐" data-alt-en="Five TzuSpark sparkling soda cans">
+        </div>
+        <div class="catalog-intro-more">
+          <p><span class="zh">氣泡汽水的製作，是將二氧化碳注入飲料中，使液體產生細緻而豐富的氣泡，再結合水果風味與相關原料，創造出不同於一般果汁飲料的清爽口感。</span><span class="en">Sparkling soda is made by adding carbon dioxide to the drink, so the liquid fills with fine, lively bubbles. Fruit flavor and related ingredients are then combined with it, creating a refreshing taste unlike an ordinary fruit juice.</span></p>
+          <p><span class="zh">從第一口的細緻氣泡，到隨後散發的水果香氣，TzuSpark 希望透過多元的口味、甜度選擇與用心的產品設計，為日常生活增添更多清新與樂趣。</span><span class="en">From the first fine bubbles to the fruit aroma that follows, TzuSpark hopes that a range of flavors, sweetness choices, and thoughtful product design will add more freshness and joy to everyday life.</span></p>
+          <p><strong>TzuSpark — Fresh Flavors, Happy Bubbles!</strong></p>
+          <p><span class="zh">新鮮風味，讓每一口都充滿快樂！</span><span class="en">Fresh flavors, so every sip is full of happiness!</span></p>
+        </div>
+      </div>
     </section>
 
     <section class="shop" id="order">
@@ -2617,7 +3217,7 @@
               <h2><span class="zh">瀏覽商品</span><span class="en">Browse products</span></h2>
               <p class="shop-stock" id="shop-count"></p>
             </div>
-            <p class="shop-lead"><span class="zh">二十款全天然氣泡汽水。登入後可以加入購物車並下單。</span><span class="en">Twenty all-natural sparkling sodas. Sign in to add them to the cart and place an order.</span></p>
+            <p class="shop-lead"><span class="zh">二十款水果風味氣泡汽水。登入後可以加入購物車並下單。</span><span class="en">Twenty fruit-flavored sparkling sodas. Sign in to add them to the cart and place an order.</span></p>
             <div class="shop-grid" id="shop-grid"></div>
           </div>
         </div>
@@ -2628,15 +3228,144 @@
     </section>
 
     <section class="details" id="details">
+      <div class="wrap product-catalog">
+        <div class="catalog-layout">
+          <div class="catalog-main">
+            <div class="catalog-bar">
+              <h4><span class="zh">產品資訊</span><span class="en">Product Details</span></h4>
+              <div class="catalog-views">
+                <span><span class="zh">展示：</span><span class="en">View:</span></span>
+                <button type="button" data-view="grid" aria-pressed="true" aria-label="格狀顯示" data-label-zh="格狀顯示" data-label-en="Show grid"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M1 1h7v7H1zm9 0h7v7h-7zM1 10h7v7H1zm9 0h7v7h-7z"/></svg></button>
+                <button type="button" data-view="list" aria-pressed="false" aria-label="列表顯示" data-label-zh="列表顯示" data-label-en="Show list"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M1 2h4v4H1zm6 1h10v2H7zM1 7h4v4H1zm6 1h10v2H7zM1 12h4v4H1zm6 1h10v2H7z"/></svg></button>
+              </div>
+            </div>
+            <p class="catalog-count" aria-live="polite"></p>
+            <div class="catalog-grid">
+              <article class="catalog-card"><a href="#details/ginger"><img class="catalog-photo" src="icons/cans/ginger.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/ginger"><span class="zh">薑汁汽水</span><span class="en">Ginger Ale</span></a></h5><p><span class="zh">溫暖薑味帶一點柑橘，收尾乾淨。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Warm ginger and a snap of citrus, finished clean. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/ginger"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/cran"><img class="catalog-photo" src="icons/cans/cran.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/cran"><span class="zh">蔓越莓薑汁汽水</span><span class="en">Cranberry Ginger Ale</span></a></h5><p><span class="zh">酸甜蔓越莓，托著同樣的薑味氣泡。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Tart cranberry lifted by the same ginger sparkle. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/cran"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/lime"><img class="catalog-photo" src="icons/cans/lime.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/lime"><span class="zh">萊姆</span><span class="en">Lime</span></a></h5><p><span class="zh">萊姆清新，收尾多汁又爽口。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Zesty lime with a juicy, crisp finish. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/lime"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/cherry"><img class="catalog-photo" src="icons/cans/cherry.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/cherry"><span class="zh">黑櫻桃</span><span class="en">Black Cherry</span></a></h5><p><span class="zh">熟成黑櫻桃，順口又清爽。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Ripe dark cherry, smooth and refreshing. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/cherry"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/orange"><img class="catalog-photo" src="icons/cans/orange.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/orange"><span class="zh">柳橙</span><span class="en">Orange</span></a></h5><p><span class="zh">甜橙，收尾乾淨。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Sweet orange with a clean finish. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/orange"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/grapefruit"><img class="catalog-photo" src="icons/cans/grapefruit.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/grapefruit"><span class="zh">葡萄柚</span><span class="en">Grapefruit</span></a></h5><p><span class="zh">微苦葡萄柚，氣泡清爽。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">A little bitter grapefruit, crisp and sparkling. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/grapefruit"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/lemon"><img class="catalog-photo" src="icons/cans/lemon.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/lemon"><span class="zh">檸檬</span><span class="en">Lemon</span></a></h5><p><span class="zh">明亮檸檬，酸度乾淨。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Bright lemon with a clean tartness. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/lemon"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/grape"><img class="catalog-photo" src="icons/cans/grape.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/grape"><span class="zh">葡萄</span><span class="en">Grape</span></a></h5><p><span class="zh">熟成葡萄，順口。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Ripe grape, smooth to drink. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/grape"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/peach"><img class="catalog-photo" src="icons/cans/peach.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/peach"><span class="zh">水蜜桃</span><span class="en">Peach</span></a></h5><p><span class="zh">成熟水蜜桃，尾韻柔和。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Ripe peach with a soft finish. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/peach"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/mango"><img class="catalog-photo" src="icons/cans/mango.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/mango"><span class="zh">芒果</span><span class="en">Mango</span></a></h5><p><span class="zh">熟芒果，香氣飽滿。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Ripe mango with a full aroma. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/mango"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/pineapple"><img class="catalog-photo" src="icons/cans/pineapple.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/pineapple"><span class="zh">鳳梨</span><span class="en">Pineapple</span></a></h5><p><span class="zh">鳳梨明亮，收尾乾爽。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Bright pineapple with a dry finish. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/pineapple"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/passion"><img class="catalog-photo" src="icons/cans/passion.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/passion"><span class="zh">百香果</span><span class="en">Passion Fruit</span></a></h5><p><span class="zh">熱帶酸香，氣泡明顯。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Tropical and tart, with a lively fizz. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/passion"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/watermelon"><img class="catalog-photo" src="icons/cans/watermelon.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/watermelon"><span class="zh">西瓜</span><span class="en">Watermelon</span></a></h5><p><span class="zh">清甜西瓜，喝起來很涼。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Cool, lightly sweet watermelon. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/watermelon"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/strawberry"><img class="catalog-photo" src="icons/cans/strawberry.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/strawberry"><span class="zh">草莓</span><span class="en">Strawberry</span></a></h5><p><span class="zh">新鮮草莓，酸甜。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Fresh strawberry, sweet and tart. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/strawberry"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/blueberry"><img class="catalog-photo" src="icons/cans/blueberry.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/blueberry"><span class="zh">藍莓</span><span class="en">Blueberry</span></a></h5><p><span class="zh">藍莓果香，收尾乾淨。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Blueberry fruit with a clean finish. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/blueberry"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/apple"><img class="catalog-photo" src="icons/cans/apple.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/apple"><span class="zh">青蘋果</span><span class="en">Green Apple</span></a></h5><p><span class="zh">青蘋果，口感爽脆。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Crisp green apple. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/apple"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/honeydew"><img class="catalog-photo" src="icons/cans/honeydew.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/honeydew"><span class="zh">蜜瓜</span><span class="en">Honeydew</span></a></h5><p><span class="zh">蜜瓜清甜。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Light, sweet honeydew. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/honeydew"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/osmanthus"><img class="catalog-photo" src="icons/cans/osmanthus.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/osmanthus"><span class="zh">桂花</span><span class="en">Osmanthus</span></a></h5><p><span class="zh">桂花香，尾韻溫和。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Osmanthus blossom with a gentle finish. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/osmanthus"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/coconut"><img class="catalog-photo" src="icons/cans/coconut.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/coconut"><span class="zh">椰子</span><span class="en">Coconut</span></a></h5><p><span class="zh">椰子清香，不厚重。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Light coconut, not heavy. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/coconut"><span class="zh">細節</span><span class="en">Details</span></a></article>
+              <article class="catalog-card"><a href="#details/mint"><img class="catalog-photo" src="icons/cans/mint.png?v=4" width="700" height="900" loading="lazy" alt=""></a><h5><a href="#details/mint"><span class="zh">薄荷檸檬</span><span class="en">Lemon Mint</span></a></h5><p><span class="zh">檸檬配一點薄荷。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">Lemon with a little mint. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, with no artificial colors.</span></p><a class="catalog-more" href="#details/mint"><span class="zh">細節</span><span class="en">Details</span></a></article>
+            </div>
+            <p class="catalog-empty" hidden><span class="zh">找不到符合的口味。</span><span class="en">No flavors match your search.</span></p>
+          </div>
+          <aside class="catalog-side">
+            <section>
+              <form class="catalog-search" role="search">
+                <input type="search" aria-label="搜尋口味" data-ph-zh="搜尋口味..." data-ph-en="Search flavors...">
+                <button type="submit" aria-label="搜尋"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12l4 4" stroke="currentColor" stroke-width="2"/></svg></button>
+              </form>
+            </section>
+            <section>
+              <h3><span class="zh">產品類別</span><span class="en">Product Categories</span></h3>
+              <ul>
+                <li><a href="#products"><span class="zh">產品介紹</span><span class="en">Our Products</span></a></li>
+                <li><a href="#details" aria-current="page"><span class="zh">產品資訊</span><span class="en">Product Details</span></a></li>
+                <li><a href="#order"><span class="zh">產品訂購</span><span class="en">Order</span></a></li>
+              </ul>
+            </section>
+            <section>
+              <h3><span class="zh">熱門商品</span><span class="en">Popular Products</span></h3>
+              <a class="catalog-hot" href="#details/watermelon"><img src="icons/cans/watermelon.png?v=4" width="700" height="900" loading="lazy" alt=""><span><span class="zh">西瓜</span><span class="en">Watermelon</span></span></a>
+              <a class="catalog-hot" href="#details/mango"><img src="icons/cans/mango.png?v=4" width="700" height="900" loading="lazy" alt=""><span><span class="zh">芒果</span><span class="en">Mango</span></span></a>
+              <a class="catalog-hot" href="#details/strawberry"><img src="icons/cans/strawberry.png?v=4" width="700" height="900" loading="lazy" alt=""><span><span class="zh">草莓</span><span class="en">Strawberry</span></span></a>
+            </section>
+            <section class="catalog-contact">
+              <p><span class="zh">商品詳情請與我們聯絡</span><span class="en">Contact us for product details</span></p>
+              <a href="#contact" data-topic="Our Products"><span class="zh">詳細資料</span><span class="en">Contact us</span></a>
+            </section>
+          </aside>
+        </div>
+      </div>
+      <div class="wrap flavor-detail" hidden>
+        <div class="flavor-detail-grid">
+          <div>
+            <div class="flavor-stage">
+              <img alt="">
+              <button type="button" class="flavor-zoom" aria-label="放大照片"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12l4 4" stroke="currentColor" stroke-width="2"/></svg></button>
+            </div>
+            <div class="flavor-thumbs">
+              <button type="button" data-shot="full" aria-pressed="true" aria-label="完整照片"><img alt=""></button>
+              <button type="button" class="is-label" data-shot="label" aria-pressed="false" aria-label="罐身特寫"><img alt=""></button>
+              <button type="button" class="is-fruit" data-shot="fruit" aria-pressed="false" aria-label="水果特寫"><img alt=""></button>
+            </div>
+          </div>
+          <div class="flavor-detail-copy">
+            <h2></h2>
+            <p class="flavor-kicker"></p>
+            <p class="flavor-lead"></p>
+            <p class="flavor-note"></p>
+            <a class="flavor-ask" href="#contact" data-topic="Our Products"><span class="zh">立即詢價</span><span class="en">Inquire now</span></a>
+          </div>
+        </div>
+        <p class="flavor-detail-more"></p>
+        <div class="flavor-pack">
+          <h3><span class="zh">包裝方式</span><span class="en">Packaging</span></h3>
+          <div class="flavor-pack-scroll">
+            <table>
+              <colgroup><col class="pack-size"><col class="pack-data"><col class="pack-data"><col class="pack-data"><col class="pack-data"></colgroup>
+              <thead>
+                <tr>
+                  <th><span class="zh">鐵罐飲料尺寸</span><span class="en">Tin can size</span></th>
+                  <th><span class="zh">保存期限</span><span class="en">Shelf life</span></th>
+                  <th><span class="zh">入箱數</span><span class="en">Cans per case</span></th>
+                  <th><span class="zh">20'櫃入箱數</span><span class="en">CTNS per 20' container</span></th>
+                  <th><span class="zh">最低採購數</span><span class="en">Minimum order</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="zh">TIN 330毫升</span><span class="en">TIN 330 ml</span></td><td><span class="zh">24 個月</span><span class="en">24 months</span></td><td>24</td><td><span class="zh">2200 箱</span><span class="en">2200 CTNS</span></td><td><span class="zh">4400 箱</span><span class="en">4400 CTNS</span></td></tr>
+                <tr><td><span class="zh">TIN 350毫升</span><span class="en">TIN 350 ml</span></td><td><span class="zh">24 個月</span><span class="en">24 months</span></td><td>24</td><td><span class="zh">2000 箱</span><span class="en">2000 CTNS</span></td><td><span class="zh">4000 箱</span><span class="en">4000 CTNS</span></td></tr>
+                <tr><td><span class="zh">TIN 520毫升</span><span class="en">TIN 520 ml</span></td><td><span class="zh">24 個月</span><span class="en">24 months</span></td><td>24</td><td><span class="zh">1400 箱</span><span class="en">1400 CTNS</span></td><td><span class="zh">2800 箱</span><span class="en">2800 CTNS</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="flavor-pack-scroll">
+            <table>
+              <colgroup><col class="pack-size"><col class="pack-data"><col class="pack-data"><col class="pack-data"><col class="pack-data"></colgroup>
+              <thead>
+                <tr>
+                  <th><span class="zh">鋁罐飲料尺寸</span><span class="en">Aluminum can size</span></th>
+                  <th><span class="zh">保存期限</span><span class="en">Shelf life</span></th>
+                  <th><span class="zh">入箱數</span><span class="en">Cans per case</span></th>
+                  <th><span class="zh">20'櫃入箱數</span><span class="en">CTNS per 20' container</span></th>
+                  <th><span class="zh">最低採購數</span><span class="en">Minimum order</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="zh">AL 330毫升 (310毫升)</span><span class="en">AL 330 ml (310 ml)</span></td><td><span class="zh">24 個月</span><span class="en">24 months</span></td><td>24</td><td><span class="zh">2200 箱</span><span class="en">2200 CTNS</span></td><td><span class="zh">4400 箱</span><span class="en">4400 CTNS</span></td></tr>
+                <tr><td><span class="zh">AL 330毫升 (310毫升) - SLEEK</span><span class="en">AL 330 ml (310 ml) - SLEEK</span></td><td><span class="zh">24 個月</span><span class="en">24 months</span></td><td>24</td><td><span class="zh">2100 箱</span><span class="en">2100 CTNS</span></td><td><span class="zh">4200 箱</span><span class="en">4200 CTNS</span></td></tr>
+                <tr><td><span class="zh">AL 350毫升 (330毫升)</span><span class="en">AL 350 ml (330 ml)</span></td><td><span class="zh">24 個月</span><span class="en">24 months</span></td><td>24</td><td><span class="zh">2000 箱</span><span class="en">2000 CTNS</span></td><td><span class="zh">4000 箱</span><span class="en">4000 CTNS</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <a class="flavor-back" href="#details"><span class="zh">返回產品資訊</span><span class="en">Back to product details</span></a>
+      </div>
       <div class="wrap">
         <div class="center-copy">
           <h2><span class="zh">產品資訊</span><span class="en">Product Details</span></h2>
-          <p><span class="zh">二十款全天然氣泡汽水。每一罐都明亮、清爽，而且沒有人工色素。</span><span class="en">Twenty all-natural sparkling sodas. Each can is bright, crisp, and made without artificial colors.</span></p>
+          <p><span class="zh">二十款水果風味氣泡汽水。每一罐都明亮、清爽，而且沒有人工色素。</span><span class="en">Twenty fruit-flavored sparkling sodas. Each can is bright, crisp, and made without artificial colors.</span></p>
         </div>
         <ul class="specs">
           <li><strong><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></strong><span><span class="zh">每一罐</span><span class="en">Every can</span></span></li>
           <li><strong><span class="zh">20 種口味</span><span class="en">20 flavors</span></strong><span><span class="zh">同一條氣泡產品線</span><span class="en">One sparkling line</span></span></li>
-          <li><strong><span class="zh">蔗糖</span><span class="en">Cane sugar</span></strong><span><span class="zh">甜味來源</span><span class="en">The sweetener</span></span></li>
+          <li><strong><span class="zh">砂糖或零熱量代糖</span><span class="en">Sugar or zero-calorie sweetener</span></strong><span><span class="zh">甜味來源</span><span class="en">The sweetener</span></span></li>
           <li><strong><span class="zh">無人工色素</span><span class="en">No artificial colors</span></strong><span><span class="zh">只留風味</span><span class="en">Just the flavor</span></span></li>
         </ul>
         <div class="flavor-list">
@@ -2661,7 +3390,7 @@
           <article class="flavor"><span class="swatch" style="background:#E8D5B5"></span><div><h3><span class="zh">椰子</span><span class="en">Coconut</span></h3><p><span class="zh">椰子清香，不厚重。</span><span class="en">Light coconut, not heavy.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
           <article class="flavor"><span class="swatch" style="background:#7DCFB6"></span><div><h3><span class="zh">薄荷檸檬</span><span class="en">Lemon Mint</span></h3><p><span class="zh">檸檬配一點薄荷。</span><span class="en">Lemon with a little mint.</span></p></div><span class="oz"><span class="zh">12 液盎司</span><span class="en">12 fl oz</span></span></article>
         </div>
-        <p class="ingredients"><span class="zh">每一罐裡有：氣泡水、蔗糖、天然香料與檸檬酸。顏色來自風味本身。</span><span class="en">Inside every can: carbonated water, cane sugar, natural flavors, and citric acid. The color comes from the flavor itself.</span></p>
+        <p class="ingredients"><span class="zh">每一罐裡有：氣泡水、砂糖或零熱量代糖、天然香料與檸檬酸。顏色來自風味本身。</span><span class="en">Inside every can: carbonated water, sugar or a zero-calorie sweetener, natural flavors, and citric acid. The color comes from the flavor itself.</span></p>
       </div>
     </section>
 
@@ -2952,31 +3681,64 @@
       </div>
     </section>
 
-    <section class="esg" id="esg">
-      <div class="wrap">
+    <section class="esg" id="esg"><div class="wrap">
         <div class="center-copy">
           <h2>ESG</h2>
-          <p><span class="zh">用已經寫在罐子上的做法，說明環境、夥伴與每一批的做法。</span><span class="en">Environment, people, and how each batch is made, using only what the cans already say.</span></p>
+          <p><span class="zh">從環境永續、社會責任到公司治理，說明 TzuSpark 對產品、合作與資訊管理的做法。</span><span class="en">From environmental care and social responsibility to governance, these notes explain how TzuSpark handles products, partnerships, and information.</span></p>
         </div>
-        <div class="oem-grid">
+        <div class="esg-list">
           <article class="offer" id="esg-environment">
-            <h3><span class="zh">環境</span><span class="en">Environment</span></h3>
-            <p><span class="zh">每一罐是氣泡水、蔗糖、天然香料與檸檬酸，不加人工色素。顏色來自風味本身。</span><span class="en">Every can is carbonated water, cane sugar, natural flavors, and citric acid, with no artificial colors. The color comes from the flavor itself.</span></p>
+            <h3><span class="zh">環境永續</span><span class="en">Environmental</span></h3>
+            <p class="esg-lead"><span class="zh">從原料選擇到產品包裝，重視每一個環境細節。</span><span class="en">From ingredient choice to product packaging, we care about every environmental detail.</span></p>
+            <p><span class="zh">TzuSpark 重視產品製作過程中的原料選擇、資源使用及環境影響。我們希望在提供多元水果風味氣泡汽水的同時，也能逐步建立更友善環境的產品製作方式。</span><span class="en">TzuSpark cares about ingredient choice, resource use, and environmental impact while the product is made. While offering a range of fruit-flavored sparkling sodas, we also hope to gradually build a more environmentally friendly way of making them.</span></p>
+            <p><span class="zh">在產品方面，我們依照不同口味的需求，使用氣泡水、砂糖或零熱量代糖、天然香料與檸檬酸等原料，並以不添加人工色素作為產品規劃方向。透過不同水果風味的搭配，呈現各款飲料的特色。</span><span class="en">On the product side, according to the needs of each flavor, we use ingredients such as carbonated water, sugar or a zero-calorie sweetener, natural flavors, and citric acid, and we plan products around adding no artificial colors. Through different fruit flavor combinations, each drink shows its own character.</span></p>
+            <p><span class="zh">在製造過程中，我們重視原料的挑選與品質檢查，並希望透過妥善的原料管理、包裝規劃及生產安排，減少不必要的資源浪費。</span><span class="en">In manufacturing, we care about ingredient selection and quality checks, and we hope that careful ingredient management, packaging planning, and production scheduling can reduce unnecessary waste of resources.</span></p>
+            <p><span class="zh">此外，TzuSpark 也重視飲料罐的回收與再利用，希望消費者在享受產品的同時，也能養成良好的資源回收習慣。</span><span class="en">TzuSpark also cares about recycling and reuse of drink cans, and hopes that while enjoying the product, consumers can also build a good recycling habit.</span></p>
+            <h4><span class="zh">我們的環境承諾：</span><span class="en">Our environmental commitments:</span></h4>
+            <ul>
+              <li><span class="zh">重視原料品質與合理使用。</span><span class="en">Care about ingredient quality and reasonable use.</span></li>
+              <li><span class="zh">產品不添加人工色素（以實際配方為準）。</span><span class="en">Products add no artificial colors, subject to the actual recipe.</span></li>
+              <li><span class="zh">推廣鋁罐回收及資源再利用。</span><span class="en">Promote aluminum can recycling and resource reuse.</span></li>
+              <li><span class="zh">持續關注包裝材料與生產過程中的資源浪費。</span><span class="en">Continue to watch packaging materials and resource waste in production.</span></li>
+            </ul>
           </article>
           <article class="offer" id="esg-social">
-            <h3><span class="zh">社會</span><span class="en">Social</span></h3>
-            <p><span class="zh">個人品牌也可以先做小批量。寫給 TzuSpark 的每一則留言都會被讀到。</span><span class="en">A personal brand can start with a small run. Every note written to TzuSpark is read.</span></p>
+            <h3><span class="zh">社會責任</span><span class="en">Social</span></h3>
+            <p class="esg-lead"><span class="zh">分享美好風味，也創造更多合作與交流的機會。</span><span class="en">Share good flavor, and also create more chances for partnership and exchange.</span></p>
+            <p><span class="zh">TzuSpark 相信，品牌的價值不只來自產品本身，也來自與消費者、合作夥伴及社會之間建立的良好關係。</span><span class="en">TzuSpark believes a brand's value comes not only from the product itself, but also from good relationships with consumers, partners, and society.</span></p>
+            <p><span class="zh">我們希望透過多樣化的水果氣泡汽水，為消費者帶來不同的味覺體驗，讓飲料成為日常生活、朋友聚會及分享快樂時的選擇。</span><span class="en">Through a range of fruit sparkling sodas, we hope to give consumers different taste experiences, so a drink can be a choice for everyday life, gatherings with friends, and sharing happiness.</span></p>
+            <p><span class="zh">除了自有品牌產品之外，TzuSpark 也重視與不同品牌及創業夥伴的合作。我們提供配方合作、自有品牌罐裝及小批量生產等合作規劃，讓剛起步的新創團隊與個人品牌，有機會從自己的產品構想開始，逐步發展專屬的飲料品牌。</span><span class="en">Besides our own brand products, TzuSpark also values partnerships with different brands and startup partners. We offer plans for recipe collaboration, private-label canning, and small-batch production, so new teams and personal brands just getting started can begin from their own product idea and gradually develop a drink brand of their own.</span></p>
+            <p><span class="zh">我們也重視消費者的意見與回饋，透過網站聯絡表單及客服溝通管道，了解消費者對產品口味、包裝設計與服務的想法，作為未來產品調整及品牌改善的參考。</span><span class="en">We also value consumer opinions and feedback. Through the website contact form and customer communication channels, we learn what consumers think about flavor, packaging design, and service, as a reference for later product adjustments and brand improvement.</span></p>
+            <h4><span class="zh">我們的社會承諾：</span><span class="en">Our social commitments:</span></h4>
+            <ul>
+              <li><span class="zh">重視消費者的產品體驗與意見回饋。</span><span class="en">Care about the consumer product experience and feedback.</span></li>
+              <li><span class="zh">提供多元的品牌合作與代工服務。</span><span class="en">Offer a range of brand partnership and OEM services.</span></li>
+              <li><span class="zh">支持新創品牌及小型企業的發展機會。</span><span class="en">Support development opportunities for startup brands and small businesses.</span></li>
+              <li><span class="zh">建立良好的消費者溝通與服務機制。</span><span class="en">Build a sound consumer communication and service process.</span></li>
+            </ul>
           </article>
           <article class="offer" id="esg-governance">
-            <h3><span class="zh">治理</span><span class="en">Governance</span></h3>
-            <p><span class="zh">每一批都走同一條路：採集、調配、起泡、充填、分享。配方與罐上的文字保持一致。</span><span class="en">Every batch follows the same path: gather, blend, sparkle, fill, and share. The recipe and the words on the can stay in step.</span></p>
+            <h3><span class="zh">公司治理</span><span class="en">Governance</span></h3>
+            <p class="esg-lead"><span class="zh">透明的產品資訊，完善的製造流程，建立值得信賴的品牌。</span><span class="en">Transparent product information and a complete manufacturing process, to build a brand people can trust.</span></p>
+            <p><span class="zh">TzuSpark 重視產品品質、資訊透明及營運管理，希望透過明確的製造流程與品質管理方式，讓消費者及合作夥伴更加了解產品從原料到成品的每個階段。</span><span class="en">TzuSpark cares about product quality, information transparency, and operational management. Through a clear manufacturing process and quality management, we hope consumers and partners can better understand every stage from ingredients to the finished product.</span></p>
+            <p><span class="zh">在產品製造方面，我們規劃標準化的生產流程，從原料挑選與驗收、配方調配、注入二氧化碳、飲料充填與封罐，到最後的產品檢查及包裝，每個環節都需要經過適當的品質確認。</span><span class="en">In manufacturing, we plan a standardized production process, from ingredient selection and acceptance, recipe blending, adding carbon dioxide, filling and sealing, to the final product check and packaging. Every step needs an appropriate quality confirmation.</span></p>
+            <p><span class="zh">在產品資訊方面，我們重視配方與包裝標示的一致性，包括產品容量、成分、甜度及口味資訊，讓消費者能夠清楚了解所選擇的飲料。</span><span class="en">In product information, we care about consistency between the recipe and the packaging label, including can size, ingredients, sweetness, and flavor information, so consumers can clearly understand the drink they choose.</span></p>
+            <p><span class="zh">在企業合作方面，我們也建立清楚的合作程序，從初步洽談、需求確認、配方研發、樣品確認、生產安排、品質檢查，到成品包裝及出貨，讓合作夥伴了解每個階段的進度與需求。</span><span class="en">In business partnerships, we also set a clear cooperation process, from the first talk, confirming needs, recipe development, sample confirmation, production scheduling, quality checks, to finished packaging and shipping, so partners understand the progress and needs of each stage.</span></p>
+            <p><span class="zh">此外，TzuSpark 網站也透過不同使用者權限進行管理，區分一般會員與管理人員的使用功能，並重視會員資料及營運資訊的管理。</span><span class="en">The TzuSpark website is also managed through different user permissions, separating the functions for general members and administrators, and we care about the management of member data and operational information.</span></p>
+            <h4><span class="zh">我們的治理承諾：</span><span class="en">Our governance commitments:</span></h4>
+            <ul>
+              <li><span class="zh">建立清楚且一致的產品製造流程。</span><span class="en">Build a clear and consistent product manufacturing process.</span></li>
+              <li><span class="zh">重視原料、配方及成品的品質檢查。</span><span class="en">Care about quality checks for ingredients, recipes, and finished products.</span></li>
+              <li><span class="zh">確保產品資訊與包裝標示一致。</span><span class="en">Keep product information consistent with packaging labels.</span></li>
+              <li><span class="zh">建立明確的企業合作與服務流程。</span><span class="en">Build a clear business partnership and service process.</span></li>
+              <li><span class="zh">透過使用者權限管理及資料保護，維護網站資訊安全。</span><span class="en">Protect website information through user permission management and data protection.</span></li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="news" id="news">
-      <div class="wrap">
+    <section class="news" id="news"><div class="wrap">
         <div class="center-copy">
           <h2><span class="zh">最新資訊</span><span class="en">Latest</span></h2>
           <p><span class="zh">品牌的新消息會出現在這裡。</span><span class="en">Brand updates appear here.</span></p>
@@ -3015,41 +3777,73 @@
       </div>
     </section>
 
-    <section class="faq" id="faq">
-      <div class="wrap">
+    <section class="faq" id="faq"><div class="wrap">
         <div class="center-copy">
           <h2><span class="zh">常見問題</span><span class="en">FAQ</span></h2>
-          <p><span class="zh">關於罐子、成分，以及和 TzuSpark 合作的簡短回答。</span><span class="en">Quick answers about the cans, the ingredients, and working with TzuSpark.</span></p>
+          <p><span class="zh">關於產品、訂購，以及和 TzuSpark 合作的回答。</span><span class="en">Answers about the drinks, ordering, and working with TzuSpark.</span></p>
         </div>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary><span class="zh">TzuSpark 是什麼？</span><span class="en">What is TzuSpark?</span> <span class="mark" aria-hidden="true"></span></summary>
-            <p><span class="zh">TzuSpark 是個人創立的全天然氣泡汽水。這一條產品線有二十種口味，從薑汁、水果到桂花。完整名單在產品頁。</span><span class="en">TzuSpark is a personally created line of all-natural sparkling sodas. The line has twenty flavors, from ginger and fruit to osmanthus. The full list is on the product page.</span></p>
-          </details>
-          <details class="faq-item">
-            <summary><span class="zh">口味有什麼不同？</span><span class="en">How do the flavors differ?</span> <span class="mark" aria-hidden="true"></span></summary>
-            <p><span class="zh">二十種口味涵蓋薑汁、柑橘、莓果、熱帶水果與桂花。完整的風味說明在產品資訊。</span><span class="en">Twenty flavors cover ginger, citrus, berries, tropical fruit, and osmanthus. The tasting notes are on the product details page.</span></p>
-          </details>
-          <details class="faq-item">
-            <summary><span class="zh">有代工或自有品牌嗎？</span><span class="en">Do you offer OEM or private label?</span> <span class="mark" aria-hidden="true"></span></summary>
-            <p><span class="zh">有。夥伴可以和我們一起調配方，把自己的名字放上罐子，並做小批量充填與包裝。</span><span class="en">Yes. Partners can shape a recipe with us, put their own name on the can, and have small batches filled and packed.</span></p>
-          </details>
-          <details class="faq-item">
-            <summary><span class="zh">罐子裡有什麼？</span><span class="en">What is in a can?</span> <span class="mark" aria-hidden="true"></span></summary>
-            <p><span class="zh">氣泡水、蔗糖、天然香料與檸檬酸。TzuSpark 不使用人工色素。</span><span class="en">Carbonated water, cane sugar, natural flavors, and citric acid. TzuSpark does not use artificial colors.</span></p>
-          </details>
-          <details class="faq-item">
-            <summary><span class="zh">消費者怎麼買？</span><span class="en">How do shoppers buy?</span> <span class="mark" aria-hidden="true"></span></summary>
-            <p><span class="zh">登入後到產品訂購，把汽水加入購物車。可以選面交免運，或宅配並加上台幣 80 元運費。每筆另有平台手續費台幣 10 元。下單後到「我的訂單」查詢。</span><span class="en">Sign in, open the shop, and add a soda to the cart. Pickup is free. Delivery adds TWD 80. Every order also has a platform fee of TWD 10. After checkout, follow it in My orders.</span></p>
-          </details>
-          <details class="faq-item">
-            <summary><span class="zh">企業怎麼開始合作？</span><span class="en">How does a business start?</span> <span class="mark" aria-hidden="true"></span></summary>
-            <p><span class="zh">從代工服務看配方合作、自有品牌罐裝和小批量。用聯絡表單留下公司與想做的口味，我們會再回覆。</span><span class="en">See OEM services for recipe collaboration, private-label cans, and small runs. Use the contact form to share your company and the flavor you have in mind. We will reply.</span></p>
-          </details>
-          <details class="faq-item">
-            <summary><span class="zh">要怎麼聯絡 TzuSpark？</span><span class="en">How do I reach TzuSpark?</span> <span class="mark" aria-hidden="true"></span></summary>
-            <p><span class="zh">用這一頁的聯絡表單。留下姓名、電子郵件、主題和一段短訊息。</span><span class="en">Use the contact form on this page. Share your name, email, topic, and a short note.</span></p>
-          </details>
+        <div class="faq-group">
+          <h3><span class="zh">產品</span><span class="en">Products</span></h3>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary><span class="zh">TzuSpark 是什麼樣的品牌？</span><span class="en">What kind of brand is TzuSpark?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">TzuSpark 是以水果風味氣泡汽水為核心的品牌。產品線有二十種口味，從經典薑汁汽水到多樣水果，以及桂花、椰子、薄荷檸檬等特色風味。每一罐 12 液盎司，用砂糖或零熱量代糖調味，沒有人工色素。</span><span class="en">TzuSpark is a brand built around fruit-flavored sparkling soda. The line has twenty flavors, from classic ginger ale to a range of fruit drinks, plus distinctive tastes such as osmanthus, coconut, and lemon mint. Every can is 12 fl oz, sweetened with sugar or a zero-calorie sweetener, and made without artificial colors.</span></p>
+            </details>
+            <details class="faq-item">
+              <summary><span class="zh">一共有哪些口味？</span><span class="en">Which flavors are there?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">二十款是薑汁汽水、蔓越莓薑汁汽水、萊姆、黑櫻桃、柳橙、葡萄柚、檸檬、葡萄、水蜜桃、芒果、鳳梨、百香果、西瓜、草莓、藍莓、青蘋果、蜜瓜、桂花、椰子與薄荷檸檬。各口味的風味說明在<a href="#details">產品資訊</a>。</span><span class="en">The twenty flavors are Ginger Ale, Cranberry Ginger Ale, Lime, Black Cherry, Orange, Grapefruit, Lemon, Grape, Peach, Mango, Pineapple, Passion Fruit, Watermelon, Strawberry, Blueberry, Green Apple, Honeydew, Osmanthus, Coconut, and Lemon Mint. Tasting notes are on <a href="#details">Product Details</a>.</span></p>
+            </details>
+            <details class="faq-item">
+              <summary><span class="zh">每一罐的容量與甜度是什麼？</span><span class="en">What is the can size and sweetness?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">每一罐 12 液盎司。依口味與產品需求，甜度來自砂糖或零熱量代糖，方便依自己的喜好挑選。</span><span class="en">Every can is 12 fl oz. Depending on the flavor and the product, sweetness comes from sugar or a zero-calorie sweetener, so you can choose what suits you.</span></p>
+            </details>
+            <details class="faq-item">
+              <summary><span class="zh">罐子裡有哪些成分？有沒有人工色素？</span><span class="en">What is in a can, and are there artificial colors?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">每一罐有氣泡水、砂糖或零熱量代糖、天然香料與檸檬酸。TzuSpark 不添加人工色素，顏色來自風味本身。</span><span class="en">Every can has carbonated water, sugar or a zero-calorie sweetener, natural flavors, and citric acid. TzuSpark adds no artificial colors. The color comes from the flavor itself.</span></p>
+            </details>
+            <details class="faq-item">
+              <summary><span class="zh">包裝方式要去哪裡看？</span><span class="en">Where can I see the packaging?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">打開任一款的<a href="#details">產品資訊</a>，頁面下方有包裝方式。表格列出鐵罐與鋁罐尺寸、保存期限、入箱數、貨櫃箱數與最低採購數。消費者訂購的每一罐是 12 液盎司。</span><span class="en">Open any flavor on <a href="#details">Product Details</a>. The packaging section at the bottom lists tin and aluminum can sizes, shelf life, cans per case, container counts, and the minimum order. Shopper orders are 12 fl oz cans.</span></p>
+            </details>
+          </div>
+        </div>
+        <div class="faq-group">
+          <h3><span class="zh">訂購</span><span class="en">Ordering</span></h3>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span class="zh">消費者怎麼訂購？</span><span class="en">How do shoppers order?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">訪客可以先瀏覽。登入後到<a href="#order">產品訂購</a>，選口味、加入購物車並確認數量。可選面交或宅配。下單後到「我的訂單」查看進度。</span><span class="en">Visitors can browse first. After you sign in, open the <a href="#order">shop</a>, choose a flavor, add it to the cart, and check the quantity. Choose pickup or delivery. After checkout, follow the order in My orders.</span></p>
+            </details>
+            <details class="faq-item">
+              <summary><span class="zh">一定要先註冊嗎？</span><span class="en">Do I need to register first?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">瀏覽產品介紹與產品資訊不需要登入。加入購物車、查看購物車和下單需要先註冊並登入。註冊後請到信箱完成驗證。公司與一般消費者註冊後即可使用，不需等待管理員核准。</span><span class="en">You can browse Our Products and Product Details without signing in. Adding to the cart, opening the cart, and placing an order need an account. After you register, confirm the account from your email. Company and customer accounts can be used right away, with no admin approval.</span></p>
+            </details>
+            <details class="faq-item">
+              <summary><span class="zh">面交和宅配差在哪裡？</span><span class="en">What is the difference between pickup and delivery?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">面交免運。宅配運費台幣 80 元，需填寫收件人、電話與地址。每筆訂單另有平台手續費台幣 10 元。</span><span class="en">Pickup is free. Delivery is TWD 80 and needs a recipient, phone number, and address. Every order also has a platform fee of TWD 10.</span></p>
+            </details>
+            <details class="faq-item">
+              <summary><span class="zh">下單後要去哪裡查訂單？</span><span class="en">Where do I check an order after checkout?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">登入後到<a href="#order">產品訂購</a>的「我的訂單」，可以查看自己的訂單與出貨進度。</span><span class="en">After you sign in, open My orders on the <a href="#order">shop</a> page to see your orders and shipment progress.</span></p>
+            </details>
+          </div>
+        </div>
+        <div class="faq-group">
+          <h3><span class="zh">合作與聯絡</span><span class="en">Partnerships and contact</span></h3>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span class="zh">企業可以怎麼合作？</span><span class="en">How can a business work with TzuSpark?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">可以討論配方合作、自有品牌罐裝與小批量生產。流程從洽談詢價、研發打樣，到量產、品質檢測、包裝與出貨。詳細說明在<a href="#oem">代工服務</a>與<a href="#b2b">企業合作</a>。</span><span class="en">You can discuss recipe collaboration, private-label cans, and small-batch production. The path runs from inquiry and sampling to production, quality checks, packaging, and shipping. Details are on <a href="#oem">OEM Services</a> and <a href="#b2b">Business</a>.</span></p>
+            </details>
+            <details class="faq-item">
+              <summary><span class="zh">新品牌可以先做小批量嗎？</span><span class="en">Can a new brand start with a small run?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">可以。個人品牌、新創團隊或正在測試市場的夥伴，可以先討論合適的生產數量，再依市場反應規劃後續調整與擴大生產。</span><span class="en">Yes. A personal brand, a new team, or a partner testing the market can first discuss a production quantity that fits, then plan later adjustments and a larger run from how people respond.</span></p>
+            </details>
+            <details class="faq-item">
+              <summary><span class="zh">要怎麼聯絡 TzuSpark？</span><span class="en">How do I reach TzuSpark?</span> <span class="mark" aria-hidden="true"></span></summary>
+              <p><span class="zh">用<a href="#contact">聯絡我們</a>表單。留下姓名、電子郵件、主題和一段短訊息。每一則都會被讀到，我們會再回覆。</span><span class="en">Use the <a href="#contact">Contact Us</a> form. Share your name, email, topic, and a short note. Every message is read, and we will reply.</span></p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -3108,7 +3902,7 @@
         langToggle.setAttribute("aria-label", isEn ? "切換為中文" : "Switch to English");
       }
       if (searchInput) searchInput.placeholder = isEn ? "Search" : "搜尋";
-      document.querySelectorAll(".ship-slide img, .home-slide img").forEach((img) => {
+      document.querySelectorAll(".ship-slide img, .ship-partners img, .home-slide img, .catalog-intro img").forEach((img) => {
         img.alt = isEn ? img.dataset.altEn : img.dataset.altZh;
       });
       const shipPrev = document.querySelector(".ship-prev");
@@ -3121,8 +3915,8 @@
       if (homeNext) homeNext.setAttribute("aria-label", isEn ? "Next photo" : "下一張");
       const description = document.querySelector('meta[name="description"]');
       if (description) description.content = isEn
-        ? "TzuSpark is a personally founded all-natural sparkling soda with twenty flavors and no artificial colors."
-        : "TzuSpark 是個人創立的全天然氣泡汽水，二十種口味，沒有人工色素。";
+        ? "TzuSpark is a personally founded fruit-flavored sparkling soda with twenty flavors and no artificial colors."
+        : "TzuSpark 是個人創立的水果風味氣泡汽水，二十種口味，沒有人工色素。";
       const searchFormEl = document.getElementById("search-form");
       if (searchFormEl) searchFormEl.setAttribute("aria-label", isEn ? "Search" : "搜尋");
       if (toggle) toggle.setAttribute("aria-label", isEn ? "Menu" : "選單");
@@ -3139,7 +3933,7 @@
           ? "Use the browser menu: Install or Add to Home Screen. Once installed, open it from the home screen and the address bar is gone."
           : "用瀏覽器選單的「安裝」或「加入主畫面」。裝好後從主畫面開啟，就不會再看到網址列。";
       }
-      document.title = isEn ? "TzuSpark — All-natural sparkling soda" : "TzuSpark — 全天然氣泡汽水";
+      document.title = isEn ? "TzuSpark — Fruit-flavored sparkling soda" : "TzuSpark — 水果風味氣泡汽水";
       syncTopics(isEn);
       document.dispatchEvent(new CustomEvent("tzuspark-locale"));
     }
@@ -3220,28 +4014,28 @@
     setLocale(localStorage.getItem("tzuspark-locale") || "zh");
     const searchResults = document.getElementById("search-results");
     const entries = [
-      ["首頁", "Home", "#home", "全天然氣泡汽水，二十種口味", "All-natural sparkling soda, twenty flavors"],
+      ["首頁", "Home", "#home", "水果風味氣泡汽水，二十種口味", "Fruit-flavored sparkling soda, twenty flavors"],
       ["公司介紹", "Company", "#about", "認識 TzuSpark，水果風味與清爽氣泡", "Meet TzuSpark, fruit flavor and a crisp sparkle"],
       ["關於我們", "About Us", "#about", "認識 TzuSpark，水果風味與清爽氣泡", "Meet TzuSpark, fruit flavor and a crisp sparkle"],
       ["製造流程", "Manufacturing Process", "#process", "採集、調配、起泡、充填、分享", "Selection, blending, carbonation, filling, and delivery"],
       ["代工服務", "OEM Services", "#oem", "自有品牌、配方、小批量", "Private label, recipes, small runs"],
-      ["產品", "Products", "#products", "二十款全天然氣泡汽水", "Twenty all-natural sparkling sodas"],
+      ["產品", "Products", "#products", "二十款水果風味氣泡汽水", "Twenty fruit-flavored sparkling sodas"],
       ["即時天氣", "Live weather", "#weather", "查看各地即時氣溫與天氣狀況", "Check live temperature and weather conditions"],
-      ["產品介紹", "Our Products", "#products", "二十款全天然氣泡汽水", "Twenty all-natural sparkling sodas"],
+      ["產品介紹", "Our Products", "#products", "二十款水果風味氣泡汽水", "Twenty fruit-flavored sparkling sodas"],
       ["產品資訊", "Product Details", "#details", "成分、罐裝規格、風味", "Ingredients, can size, tasting notes"],
       ["產品訂購", "Order", "#order", "瀏覽、購物車、下單", "Browse, cart, and checkout"],
       ["合作方式", "Partnerships", "#b2c", "消費者與企業合作", "Shoppers and business partners"],
-      ["合作船運", "Shipping Partnership", "#shipping", "萬海與長榮貨櫃船停靠港口", "Wan Hai and Evergreen ships stopped at port"],
+      ["合作船運", "Shipping Partnership", "#shipping", "萬海、長榮與東方海外", "Wan Hai, Evergreen, and OOCL"],
       ["消費者 B2C", "Shoppers B2C", "#b2c", "登入後加入購物車並下單", "Sign in, add to the cart, and order"],
       ["企業合作 B2B", "Business B2B", "#b2b", "配方、自有品牌、小批量", "Recipes, private label, small runs"],
       ["ESG", "ESG", "#esg", "環境、社會、治理", "Environment, social, and governance"],
-      ["環境", "Environment", "#esg-environment", "天然原料，無人工色素", "Natural ingredients, no artificial colors"],
-      ["社會", "Social", "#esg-social", "小批量與每一則留言", "Small runs and every note"],
-      ["治理", "Governance", "#esg-governance", "每一批同一條製造流程", "The same path for every batch"],
+      ["環境", "Environment", "#esg-environment", "環境永續、原料與包裝", "Environmental care, ingredients, and packaging"],
+      ["社會", "Social", "#esg-social", "社會責任、合作與回饋", "Social responsibility, partnership, and feedback"],
+      ["治理", "Governance", "#esg-governance", "公司治理、資訊與製造流程", "Governance, information, and manufacturing"],
       ["新聞", "News", "#news", "最新資訊", "Latest updates"],
       ["最新資訊", "Latest", "#news", "品牌的新消息", "Brand updates"],
-      ["問與答", "Q&A", "#faq", "罐裝、成分、合作", "Cans, ingredients, partnerships"],
-      ["常見問題", "FAQ", "#faq", "罐裝、成分、合作", "Cans, ingredients, partnerships"],
+      ["問與答", "Q&A", "#faq", "口味、成分、訂購、合作", "Flavors, ingredients, orders, partnerships"],
+      ["常見問題", "FAQ", "#faq", "口味、成分、訂購、合作", "Flavors, ingredients, orders, partnerships"],
       ["聯絡我們", "Contact Us", "#contact", "寫信給團隊", "Send a note to the team"]
     ];
     let activeIndex = -1;
@@ -3277,17 +4071,22 @@
       b2b: ["合作方式", "Partnerships", "企業合作 B2B", "Business B2B"],
       shipping: ["合作方式", "Partnerships", "合作船運", "Shipping Partnership"],
       esg: ["ESG", "ESG", "ESG", "ESG"],
-      "esg-environment": ["ESG", "ESG", "環境", "Environment"],
-      "esg-social": ["ESG", "ESG", "社會", "Social"],
-      "esg-governance": ["ESG", "ESG", "治理", "Governance"],
+      "esg-environment": ["ESG", "ESG", "環境永續", "Environmental"],
+      "esg-social": ["ESG", "ESG", "社會責任", "Social"],
+      "esg-governance": ["ESG", "ESG", "公司治理", "Governance"],
       news: ["新聞", "News", "最新資訊", "Latest"],
       faq: ["問與答", "Q&A", "常見問題", "FAQ"],
       contact: ["", "", "聯絡我們", "Contact Us"]
     };
     const pageHero = document.getElementById("page-hero");
     const homeTitle = document.title;
+    function flavorFromHash(href) {
+      const raw = (href || "").replace(/^#/, "");
+      return raw.indexOf("details/") === 0 ? raw.slice(8) : "";
+    }
     function openPage(href) {
-      const id = (href || "#home").replace(/^#/, "") || "home";
+      const flavor = flavorFromHash(href);
+      const id = flavor ? "details" : ((href || "#home").replace(/^#/, "") || "home");
       const page = pages[id];
       closeMenus();
       document.querySelectorAll("main > section").forEach((section) => {
@@ -3325,6 +4124,7 @@
       pageHero.hidden = false;
       setActive("#" + id);
       document.title = (document.documentElement.getAttribute("data-locale") === "en" ? page[3] : page[2]) + " | TzuSpark";
+      if (window.showFlavorDetail) window.showFlavorDetail(flavor);
       window.scrollTo(0, 0);
     }
     function goHash(href) {
@@ -3345,7 +4145,7 @@
       if (!link || !link.getAttribute("href")) return;
       const href = link.getAttribute("href");
       if (href.charAt(0) !== "#" || href === "#main") return;
-      if (href !== "#home" && !pages[href.slice(1)]) return;
+      if (href !== "#home" && !pages[href.slice(1)] && !/^#details\/[a-z]+$/.test(href)) return;
       event.preventDefault();
       goHash(href);
       if (link.dataset.topic) {
@@ -3358,11 +4158,13 @@
     openPage(location.hash || "#home");
     document.addEventListener("tzuspark-locale", () => {
       const isEn = document.documentElement.getAttribute("data-locale") === "en";
-      const id = (location.hash || "#home").replace(/^#/, "") || "home";
+      const flavor = flavorFromHash(location.hash);
+      const id = flavor ? "details" : ((location.hash || "#home").replace(/^#/, "") || "home");
       const page = pages[id];
       document.title = page
         ? (isEn ? page[3] : page[2]) + " | TzuSpark"
-        : (isEn ? "TzuSpark — All-natural sparkling soda" : "TzuSpark — 全天然氣泡汽水");
+        : (isEn ? "TzuSpark — Fruit-flavored sparkling soda" : "TzuSpark — 水果風味氣泡汽水");
+      if (window.showFlavorDetail) window.showFlavorDetail(flavor);
     });
 
     const sections = links.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
@@ -3597,6 +4399,260 @@
       root.querySelector(".home-prev").addEventListener("click", () => { prev(); restart(); });
       lockScroll();
       viewport.addEventListener("scroll", lockScroll);
+      restart();
+    })();
+    (function () {
+      const catalog = document.querySelector(".product-catalog");
+      if (!catalog) return;
+      const grid = catalog.querySelector(".catalog-grid");
+      const cards = [...grid.children];
+      const count = catalog.querySelector(".catalog-count");
+      const empty = catalog.querySelector(".catalog-empty");
+      const form = catalog.querySelector(".catalog-search");
+      const input = form.querySelector("input");
+      const isEn = () => document.documentElement.getAttribute("data-locale") === "en";
+      function paint() {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        cards.forEach((card) => {
+          const hit = !q || card.querySelector("h5").textContent.toLowerCase().includes(q);
+          card.hidden = !hit;
+          if (hit) shown += 1;
+        });
+        empty.hidden = shown > 0;
+        count.textContent = isEn()
+          ? (shown ? "Results 1 - " + shown + " of " + shown : "Results 0 of " + cards.length)
+          : (shown ? "結果 1 - " + shown + " 的 " + shown : "結果 0 的 " + cards.length);
+      }
+      function paintLabels() {
+        input.placeholder = isEn() ? input.dataset.phEn : input.dataset.phZh;
+        input.setAttribute("aria-label", isEn() ? "Search flavors" : "搜尋口味");
+        catalog.querySelectorAll("[data-label-zh]").forEach((btn) => btn.setAttribute("aria-label", isEn() ? btn.dataset.labelEn : btn.dataset.labelZh));
+        paint();
+      }
+      catalog.querySelectorAll(".catalog-views button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          grid.classList.toggle("is-list", btn.dataset.view === "list");
+          catalog.querySelectorAll(".catalog-views button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+      form.addEventListener("submit", (event) => { event.preventDefault(); paint(); });
+      input.addEventListener("input", paint);
+      document.addEventListener("tzuspark-locale", paintLabels);
+      paintLabels();
+    })();
+    (function () {
+      const section = document.getElementById("details");
+      const panel = section && section.querySelector(".flavor-detail");
+      if (!panel) return;
+      const stage = panel.querySelector(".flavor-stage");
+      const stageImg = stage.querySelector("img");
+      const zoom = panel.querySelector(".flavor-zoom");
+      const thumbs = [...panel.querySelectorAll(".flavor-thumbs button")];
+      const isEn = () => document.documentElement.getAttribute("data-locale") === "en";
+      const flavors = {
+        ginger: { zh: "薑汁汽水", en: "Ginger Ale", kickerZh: "溫暖薑香，帶一點柑橘。", kickerEn: "Warm ginger with a little citrus.", leadZh: "薑汁汽水以溫暖的薑香開頭，接著帶出一點柑橘的清亮。氣泡細緻，喝起來不厚重，收尾乾淨，適合想要經典口味的人。", leadEn: "Ginger Ale opens with warm ginger, then a bright touch of citrus. The bubbles are fine, the body stays light, and the finish is clean.", noteZh: "第一口先感到薑的辛香，隨後是柔和的甜與氣泡。尾韻不黏，喝完仍覺得清爽。", noteEn: "The first sip is ginger spice, followed by a soft sweetness and bubbles. The finish does not cling, and the drink stays refreshing.", moreZh: "這款延續經典薑汁汽水的路線：薑香清楚，柑橘只作為襯托，不搶走主味。每一罐 12 液盎司，不添加人工色素，顏色來自風味本身。冰涼時薑香更明顯，氣泡也更俐落。", moreEn: "This can follows classic ginger ale: the ginger is clear, and citrus only supports it. Every can is 12 fl oz, with no artificial colors, so the color comes from the flavor itself. Served cold, the ginger is clearer and the bubbles feel sharper." },
+        cran: { zh: "蔓越莓薑汁汽水", en: "Cranberry Ginger Ale", kickerZh: "酸甜蔓越莓，托著薑味氣泡。", kickerEn: "Tart cranberry over ginger bubbles.", leadZh: "蔓越莓薑汁汽水把酸甜的蔓越莓放在薑味氣泡上。入口先是莓果的酸，隨後薑香慢慢出來，兩種味道互相托住。", leadEn: "Cranberry Ginger Ale sets tart cranberry on ginger bubbles. The berry tartness arrives first, then the ginger follows, and the two hold each other up.", noteZh: "酸度比單純薑汁汽水更明顯，甜味收在後面。氣泡讓蔓越莓的味道更輕，不會只剩厚重的果汁感。", noteEn: "The tartness is clearer than in plain ginger ale, and the sweetness comes later. The bubbles keep the cranberry light.", moreZh: "適合喜歡莓果、又想保留薑汁汽水骨架的人。每一罐 12 液盎司，不添加人工色素。冰鎮後酸甜更分明，薑味仍留在尾韻。", moreEn: "It suits anyone who wants berries while keeping the ginger-ale base. Every can is 12 fl oz, with no artificial colors. Chilled, the sweet-tart taste is clearer and the ginger stays in the finish." },
+        lime: { zh: "萊姆", en: "Lime", kickerZh: "萊姆清新，收尾多汁。", kickerEn: "Fresh lime with a juicy finish.", leadZh: "萊姆氣泡汽水走清新路線。入口是萊姆皮的香，接著是多汁的酸甜，收尾爽口，不會停在甜味上。", leadEn: "Lime is a fresh sparkling soda. The first note is lime peel, then juicy sweet-tart fruit, and the finish stays crisp.", noteZh: "酸度明亮，氣泡把萊姆的香氣帶上來。喝起來像剛切開的萊姆，尾韻乾淨。", noteEn: "The acidity is bright, and the bubbles lift the lime aroma. It tastes like a freshly cut lime, with a clean finish.", moreZh: "適合天氣熱、想喝一口就醒過來的時候。每一罐 12 液盎司，不添加人工色素，顏色來自萊姆風味本身。", moreEn: "It is made for a hot day, when one sip should feel awake. Every can is 12 fl oz, with no artificial colors, so the color comes from the lime itself." },
+        cherry: { zh: "黑櫻桃", en: "Black Cherry", kickerZh: "熟成黑櫻桃，順口清爽。", kickerEn: "Ripe dark cherry, smooth and crisp.", leadZh: "黑櫻桃氣泡汽水帶著熟成櫻桃的深色果香。味道順口，甜中有一點果酸，氣泡讓整體保持清爽。", leadEn: "Black Cherry carries the deep fruit aroma of ripe cherry. It drinks smoothly, with sweetness and a little fruit acid, and the bubbles keep it crisp.", noteZh: "櫻桃味圓潤，不尖銳。中段果香最明顯，尾韻仍留著櫻桃，不會一下子消失。", noteEn: "The cherry is round. The fruit is clearest in the middle, and it stays in the finish.", moreZh: "這款比柑橘類更柔，但仍靠氣泡保持輕盈。每一罐 12 液盎司，不添加人工色素，深色來自黑櫻桃風味。", moreEn: "It is softer than the citrus flavors, and the bubbles still keep it light. Every can is 12 fl oz, with no artificial colors, and the deep color comes from the black cherry." },
+        orange: { zh: "柳橙", en: "Orange", kickerZh: "甜橙香氣，收尾乾淨。", kickerEn: "Sweet orange with a clean finish.", leadZh: "柳橙氣泡汽水以甜橙為主。香氣明亮，甜度柔和，喝起來像新鮮柳橙汁加上細緻氣泡。", leadEn: "Orange is built on sweet orange. The aroma is bright, the sweetness is soft, and it drinks like fresh orange with fine bubbles.", noteZh: "入口是橙皮與果汁的香，中段圓潤，收尾乾淨，不留厚重的甜。", noteEn: "The first sip is orange peel and juice. The middle is round, and the finish is clean.", moreZh: "適合喜歡經典柑橘、又不想太酸的人。每一罐 12 液盎司，不添加人工色素，橙色來自柳橙風味。", moreEn: "It suits anyone who wants classic citrus without a sharp sour edge. Every can is 12 fl oz, with no artificial colors, and the orange color comes from the flavor." },
+        grapefruit: { zh: "葡萄柚", en: "Grapefruit", kickerZh: "微苦葡萄柚，氣泡清爽。", kickerEn: "A little bitter grapefruit, crisp and sparkling.", leadZh: "葡萄柚氣泡汽水保留葡萄柚特有的微苦。苦味後面是清爽的酸，氣泡讓這個味道更俐落。", leadEn: "Grapefruit keeps the light bitterness of the fruit. A crisp tartness follows, and the bubbles make the taste cleaner.", noteZh: "第一口就能感到葡萄柚的苦香，隨後轉為清爽。尾韻不甜膩，適合喜歡大人系柑橘的人。", noteEn: "The first sip has grapefruit's bitter aroma, then it turns crisp. The finish is not cloying.", moreZh: "微苦是這款的特色，不是缺點。每一罐 12 液盎司，不添加人工色素，顏色來自葡萄柚風味。", moreEn: "The light bitterness is the point of this flavor. Every can is 12 fl oz, with no artificial colors, and the color comes from the grapefruit." },
+        lemon: { zh: "檸檬", en: "Lemon", kickerZh: "明亮檸檬，酸度乾淨。", kickerEn: "Bright lemon with a clean tartness.", leadZh: "檸檬氣泡汽水強調明亮的檸檬酸。香氣直接，酸度乾淨，氣泡讓檸檬味更清楚。", leadEn: "Lemon focuses on bright lemon tartness. The aroma is direct, the acidity is clean, and the bubbles make the lemon clearer.", noteZh: "入口酸香明顯，甜度只負責平衡。收尾俐落，喝完口腔仍覺得清爽。", noteEn: "The tart aroma is clear at the start, and sweetness only balances it. The finish is sharp and refreshing.", moreZh: "比萊姆更直接，比柳橙更酸。每一罐 12 液盎司，不添加人工色素，顏色來自檸檬風味。", moreEn: "It is more direct than lime and tarter than orange. Every can is 12 fl oz, with no artificial colors, and the color comes from the lemon." },
+        grape: { zh: "葡萄", en: "Grape", kickerZh: "熟成葡萄，味道順口。", kickerEn: "Ripe grape, smooth to drink.", leadZh: "葡萄氣泡汽水帶著熟成葡萄的果香。味道順口，甜潤但不厚，氣泡讓葡萄香保持輕盈。", leadEn: "Grape carries the aroma of ripe grape. It is smooth and sweet without feeling heavy, and the bubbles keep the fruit light.", noteZh: "果香圓潤，入口柔和。中段葡萄味最完整，尾韻仍有淡淡果香。", noteEn: "The fruit is round and soft. Grape is fullest in the middle, and a light fruit note stays at the end.", moreZh: "適合喜歡果汁感、又想要氣泡的人。每一罐 12 液盎司，不添加人工色素，顏色來自葡萄風味。", moreEn: "It suits anyone who wants a juice-like fruit taste with bubbles. Every can is 12 fl oz, with no artificial colors, and the color comes from the grape." },
+        peach: { zh: "水蜜桃", en: "Peach", kickerZh: "成熟水蜜桃，尾韻柔和。", kickerEn: "Ripe peach with a soft finish.", leadZh: "水蜜桃氣泡汽水以成熟水蜜桃的柔和果香為主。甜香細緻，氣泡不搶味，尾韻溫和。", leadEn: "Peach is built on the soft aroma of ripe peach. The sweetness is delicate, the bubbles do not cover the fruit, and the finish is gentle.", noteZh: "入口是水蜜桃的香，口感柔順。收尾不刺激，留下淡淡的果甜。", noteEn: "The first note is peach aroma, and the sip is soft. The finish is gentle and lightly sweet.", moreZh: "這款比柑橘類更柔，適合慢慢喝。每一罐 12 液盎司，不添加人工色素，顏色來自水蜜桃風味。", moreEn: "It is softer than the citrus flavors and meant to be sipped slowly. Every can is 12 fl oz, with no artificial colors, and the color comes from the peach." },
+        mango: { zh: "芒果", en: "Mango", kickerZh: "熟芒果，香氣飽滿。", kickerEn: "Ripe mango with a full aroma.", leadZh: "芒果氣泡汽水有飽滿的熟芒果香。果味濃郁，氣泡把甜香托起來，喝起來仍然清爽。", leadEn: "Mango has a full ripe-mango aroma. The fruit is rich, and the bubbles lift the sweetness so the drink still feels crisp.", noteZh: "入口就能聞到芒果香，中段果味飽滿，尾韻圓潤。甜而不膩，氣泡讓整體變輕。", noteEn: "Mango aroma is there from the first sip. The middle is full, the finish is round, and the bubbles keep it from feeling heavy.", moreZh: "適合喜歡熱帶水果香的人。每一罐 12 液盎司，不添加人工色素，金黃色來自芒果風味。", moreEn: "It suits anyone who likes tropical fruit aroma. Every can is 12 fl oz, with no artificial colors, and the golden color comes from the mango." },
+        pineapple: { zh: "鳳梨", en: "Pineapple", kickerZh: "鳳梨明亮，收尾乾爽。", kickerEn: "Bright pineapple with a dry finish.", leadZh: "鳳梨氣泡汽水帶著明亮的鳳梨香。酸甜清楚，氣泡讓果味更活，收尾乾爽。", leadEn: "Pineapple has a bright pineapple aroma. The sweet-tart taste is clear, the bubbles make the fruit lively, and the finish is dry.", noteZh: "入口是鳳梨的酸香，隨後轉甜。尾韻不黏，留下乾淨的果香。", noteEn: "The first sip is pineapple's tart aroma, then sweetness. The finish does not cling.", moreZh: "比芒果更酸、更亮。每一罐 12 液盎司，不添加人工色素，顏色來自鳳梨風味。", moreEn: "It is tarter and brighter than mango. Every can is 12 fl oz, with no artificial colors, and the color comes from the pineapple." },
+        passion: { zh: "百香果", en: "Passion Fruit", kickerZh: "熱帶酸香，氣泡明顯。", kickerEn: "Tropical and tart, with a lively fizz.", leadZh: "百香果氣泡汽水有明顯的熱帶酸香。香氣外放，酸度活潑，氣泡讓這個味道更有精神。", leadEn: "Passion Fruit has a clear tropical tartness. The aroma is open, the acidity is lively, and the bubbles make the flavor feel brighter.", noteZh: "第一口酸香就很清楚，甜味在後面跟上。尾韻仍有百香果的香，不會只剩氣泡。", noteEn: "The tart aroma is clear on the first sip, and sweetness follows. Passion fruit stays in the finish.", moreZh: "適合喜歡酸香、不想只喝甜味的人。每一罐 12 液盎司，不添加人工色素，顏色來自百香果風味。", moreEn: "It suits anyone who wants tart aroma. Every can is 12 fl oz, with no artificial colors, and the color comes from the passion fruit." },
+        watermelon: { zh: "西瓜", en: "Watermelon", kickerZh: "清甜西瓜，喝起來很涼。", kickerEn: "Cool, lightly sweet watermelon.", leadZh: "西瓜氣泡汽水走清甜路線。西瓜香淡而清楚，甜度輕，氣泡讓整體喝起來很涼。", leadEn: "Watermelon is lightly sweet. The aroma is soft and clear, and the bubbles make the drink feel cool.", noteZh: "入口清甜，不厚重。中段是西瓜的水感，收尾乾淨，適合一口接一口。", noteEn: "The first sip is lightly sweet and not heavy. The middle tastes watery like watermelon, and the finish is clean.", moreZh: "這款的重點是清涼，不是濃郁果汁。每一罐 12 液盎司，不添加人工色素，顏色來自西瓜風味。", moreEn: "The point of this flavor is coolness. Every can is 12 fl oz, with no artificial colors, and the color comes from the watermelon." },
+        strawberry: { zh: "草莓", en: "Strawberry", kickerZh: "新鮮草莓，酸甜平衡。", kickerEn: "Fresh strawberry, sweet and tart.", leadZh: "草莓氣泡汽水帶著新鮮草莓的酸甜。果香清楚，甜度柔和，氣泡讓草莓味保持輕快。", leadEn: "Strawberry carries the sweet-tart taste of fresh strawberry. The fruit is clear, the sweetness is soft, and the bubbles keep it light.", noteZh: "入口是草莓香，酸甜同時出現。尾韻乾淨，留下淡淡莓果味。", noteEn: "Strawberry aroma comes first, with sweetness and tartness together. The finish is clean.", moreZh: "適合喜歡莓果、又不要太酸的人。每一罐 12 液盎司，不添加人工色素，紅色來自草莓風味。", moreEn: "It suits anyone who likes berries without a sharp sour edge. Every can is 12 fl oz, with no artificial colors, and the red color comes from the strawberry." },
+        blueberry: { zh: "藍莓", en: "Blueberry", kickerZh: "藍莓果香，收尾乾淨。", kickerEn: "Blueberry fruit with a clean finish.", leadZh: "藍莓氣泡汽水以藍莓果香為主。味道柔和，甜中帶一點果酸，收尾乾淨。", leadEn: "Blueberry is built on blueberry aroma. The taste is soft, with sweetness and a little fruit acid, and the finish is clean.", noteZh: "果香比草莓更深一些，口感圓潤。氣泡讓藍莓味不沉，尾韻仍清楚。", noteEn: "The fruit is a little deeper than strawberry, and the sip is round. The bubbles keep blueberry from feeling heavy.", moreZh: "適合喜歡莓果香、口感偏柔的人。每一罐 12 液盎司，不添加人工色素，顏色來自藍莓風味。", moreEn: "It suits anyone who likes a softer berry. Every can is 12 fl oz, with no artificial colors, and the color comes from the blueberry." },
+        apple: { zh: "青蘋果", en: "Green Apple", kickerZh: "青蘋果，口感爽脆。", kickerEn: "Crisp green apple.", leadZh: "青蘋果氣泡汽水強調青蘋果的爽脆。酸香清楚，甜度不高，氣泡讓口感更俐落。", leadEn: "Green Apple focuses on the crisp bite of green apple. The tart aroma is clear, the sweetness is modest, and the bubbles make it sharper.", noteZh: "入口像咬下青蘋果，酸香先到，甜味隨後。收尾乾淨，帶一點果皮的清香。", noteEn: "The first sip is like biting a green apple. Tart aroma comes first, then sweetness, and the finish is clean.", moreZh: "比紅蘋果印象更酸、更脆。每一罐 12 液盎司，不添加人工色素，顏色來自青蘋果風味。", moreEn: "It is tarter and crisper than a sweet apple drink. Every can is 12 fl oz, with no artificial colors, and the color comes from the green apple." },
+        honeydew: { zh: "蜜瓜", en: "Honeydew", kickerZh: "蜜瓜清甜，味道輕柔。", kickerEn: "Light, sweet honeydew.", leadZh: "蜜瓜氣泡汽水帶著蜜瓜的清甜。香氣柔和，甜度輕，氣泡讓瓜香保持清爽。", leadEn: "Honeydew is lightly sweet. The aroma is soft, and the bubbles keep the melon taste crisp.", noteZh: "入口清甜，不搶味。中段是蜜瓜的柔和果香，尾韻淡而乾淨。", noteEn: "The first sip is lightly sweet. Soft honeydew follows, and the finish is light and clean.", moreZh: "適合喜歡淡雅果香的人。每一罐 12 液盎司，不添加人工色素，顏色來自蜜瓜風味。", moreEn: "It suits anyone who likes a gentle fruit aroma. Every can is 12 fl oz, with no artificial colors, and the color comes from the honeydew." },
+        osmanthus: { zh: "桂花", en: "Osmanthus", kickerZh: "桂花香，尾韻溫和。", kickerEn: "Osmanthus blossom with a gentle finish.", leadZh: "桂花氣泡汽水以桂花香為主。花香細緻，甜度輕，氣泡把香氣帶起來，尾韻溫和。", leadEn: "Osmanthus is built on osmanthus blossom. The floral note is delicate, the sweetness is light, and the bubbles lift the aroma into a gentle finish.", noteZh: "入口先聞到桂花香，味道不厚。收尾柔和，留下淡淡花香。", noteEn: "Osmanthus aroma comes first, and the taste stays light. The finish is soft.", moreZh: "這款走花香氣泡。每一罐 12 液盎司，不添加人工色素，顏色來自桂花風味。", moreEn: "This flavor follows blossom. Every can is 12 fl oz, with no artificial colors, and the color comes from the osmanthus." },
+        coconut: { zh: "椰子", en: "Coconut", kickerZh: "椰子清香，不厚重。", kickerEn: "Light coconut, not heavy.", leadZh: "椰子氣泡汽水帶著椰子清香。味道輕，不厚重，氣泡讓椰香保持清爽。", leadEn: "Coconut has a light coconut aroma. The taste stays light, and the bubbles keep it crisp.", noteZh: "入口是淡淡椰香，甜度柔和。收尾不油不膩，留下乾淨的清香。", noteEn: "The first sip is a light coconut note with soft sweetness. The finish is clean.", moreZh: "適合喜歡椰香、又不想喝到厚重口感的人。每一罐 12 液盎司，不添加人工色素。", moreEn: "It suits anyone who likes coconut without a heavy body. Every can is 12 fl oz, with no artificial colors." },
+        mint: { zh: "薄荷檸檬", en: "Lemon Mint", kickerZh: "檸檬配一點薄荷。", kickerEn: "Lemon with a little mint.", leadZh: "薄荷檸檬氣泡汽水以檸檬為主，再加一點薄荷。檸檬負責明亮的酸香，薄荷負責清涼的尾韻。", leadEn: "Lemon Mint is lemon first, with a little mint. Lemon brings the bright tart aroma, and mint leaves a cool finish.", noteZh: "入口是檸檬，隨後薄荷的涼意出來。氣泡讓兩者都更清楚，收尾清爽。", noteEn: "Lemon comes first, then the cool mint. The bubbles make both clearer, and the finish is crisp.", moreZh: "薄荷只是點綴，不會蓋過檸檬。每一罐 12 液盎司，不添加人工色素，顏色來自這款風味。", moreEn: "The mint only accents the lemon. Every can is 12 fl oz, with no artificial colors, and the color comes from the flavor." }
+      };
+      let current = "";
+      const box = document.createElement("div");
+      box.className = "flavor-lightbox";
+      box.innerHTML = '<button type="button" aria-label="關閉">×</button><img alt="">';
+      document.body.appendChild(box);
+      function setShot(shot) {
+        stage.classList.toggle("is-label", shot === "label");
+        stage.classList.toggle("is-fruit", shot === "fruit");
+        thumbs.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.shot === shot)));
+      }
+      function paint(tone) {
+        const item = flavors[tone];
+        const en = isEn();
+        const name = en ? item.en : item.zh;
+        const src = "icons/cans/" + tone + ".png?v=4";
+        stageImg.src = src;
+        stageImg.alt = name;
+        thumbs.forEach((btn) => { btn.querySelector("img").src = src; });
+        panel.querySelector("h2").textContent = name;
+        panel.querySelector(".flavor-kicker").textContent = en ? item.kickerEn : item.kickerZh;
+        panel.querySelector(".flavor-lead").textContent = en ? item.leadEn : item.leadZh;
+        panel.querySelector(".flavor-note").textContent = en ? item.noteEn : item.noteZh;
+        panel.querySelector(".flavor-detail-more").textContent = en ? item.moreEn : item.moreZh;
+        zoom.setAttribute("aria-label", en ? "Enlarge photo" : "放大照片");
+        thumbs[0].setAttribute("aria-label", en ? "Full photo" : "完整照片");
+        thumbs[1].setAttribute("aria-label", en ? "Can close-up" : "罐身特寫");
+        thumbs[2].setAttribute("aria-label", en ? "Fruit close-up" : "水果特寫");
+        box.querySelector("button").setAttribute("aria-label", en ? "Close" : "關閉");
+        const hero = document.getElementById("page-hero");
+        if (hero && !hero.hidden) {
+          hero.querySelector("h1").textContent = name;
+          hero.querySelector(".crumbs").innerHTML = '<a href="#home">TzuSpark</a> / <span class="zh">產品</span><span class="en">Products</span> / <a href="#details"><span class="zh">產品資訊</span><span class="en">Product Details</span></a> / ' + name;
+          document.title = name + " | TzuSpark";
+        }
+      }
+      window.showFlavorDetail = function (tone) {
+        const item = flavors[tone];
+        section.classList.toggle("is-flavor", !!item);
+        panel.hidden = !item;
+        current = item ? tone : "";
+        box.classList.remove("is-open");
+        if (!item) return;
+        setShot("full");
+        paint(tone);
+      };
+      thumbs.forEach((btn) => btn.addEventListener("click", () => setShot(btn.dataset.shot)));
+      zoom.addEventListener("click", () => {
+        box.querySelector("img").src = stageImg.src;
+        box.querySelector("img").alt = stageImg.alt;
+        box.classList.add("is-open");
+      });
+      box.addEventListener("click", (event) => { if (event.target === box || event.target.closest("button")) box.classList.remove("is-open"); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape") box.classList.remove("is-open"); });
+      window.showFlavorDetail(flavorFromHash(location.hash));
+    })();
+    (function () {
+      const slider = document.querySelector(".can-slider");
+      if (!slider) return;
+      const viewport = slider.querySelector(".can-viewport");
+      const track = slider.querySelector(".can-row");
+      const dotsBox = slider.querySelector(".can-dots");
+      const POPULAR = ["watermelon", "coconut", "lemon", "mango", "pineapple", "blueberry", "cran", "lime", "strawberry"];
+      const cards = POPULAR.map((name) => track.querySelector(".can-card." + name));
+      cards.forEach((card, i) => {
+        card.classList.add("is-popular");
+        card.style.setProperty("--pop", i + 1);
+      });
+      const total = cards.length;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const SLIDE_MS = 1000;
+      const EVERY_MS = 8000;
+      let position = 0;
+      let step = 0;
+      let frame = 0;
+      let timer = 0;
+      let drag = null;
+      let hovering = false;
+
+      // Copies of the first cards sit after the last one, so the loop has no visible seam.
+      cards.slice(0, 4).forEach((card) => {
+        const copy = card.cloneNode(true);
+        copy.classList.add("can-clone");
+        copy.style.setProperty("--pop", total + 1);
+        copy.setAttribute("aria-hidden", "true");
+        track.append(copy);
+      });
+      track.querySelectorAll("img").forEach((img) => { img.draggable = false; });
+      const dots = cards.map((card, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "can-dot";
+        dot.append(document.createElement("span"));
+        dot.addEventListener("click", () => { slideTo(i); restart(); });
+        dotsBox.append(dot);
+        return dot;
+      });
+
+      const wrap = (value) => ((value % total) + total) % total;
+      function measure() {
+        step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      }
+      function paint() {
+        track.style.transform = "translate3d(" + (-wrap(position) * step) + "px, 0, 0)";
+      }
+      function paintDots(index) {
+        dots.forEach((dot, i) => {
+          if (i === index) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+      }
+      function labelDots() {
+        const isEn = document.documentElement.getAttribute("data-locale") === "en";
+        dots.forEach((dot, i) => {
+          const name = cards[i].querySelector(isEn ? "h3 .en" : "h3 .zh").textContent;
+          dot.setAttribute("aria-label", (isEn ? "Show " : "顯示") + name);
+        });
+      }
+      function slideTo(target) {
+        window.cancelAnimationFrame(frame);
+        measure();
+        paintDots(wrap(target));
+        const from = position;
+        if (reduce) { position = wrap(target); paint(); return; }
+        let start = 0;
+        const tick = (now) => {
+          if (!start) start = now;
+          const p = Math.min((now - start) / SLIDE_MS, 1);
+          const eased = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          position = from + (target - from) * eased;
+          paint();
+          if (p < 1) frame = window.requestAnimationFrame(tick);
+          else position = wrap(target);
+        };
+        frame = window.requestAnimationFrame(tick);
+      }
+      function restart() {
+        window.clearInterval(timer);
+        if (reduce) return;
+        timer = window.setInterval(() => {
+          if (hovering || drag || document.hidden || document.body.classList.contains("view-page")) return;
+          if (slider.querySelector(":focus-visible")) return;
+          slideTo(Math.round(position) + 1);
+        }, EVERY_MS);
+      }
+
+      slider.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") hovering = true; });
+      slider.addEventListener("pointerleave", () => {
+        if (!hovering) return;
+        hovering = false;
+        restart();
+      });
+      viewport.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || document.body.classList.contains("view-page")) return;
+        window.cancelAnimationFrame(frame);
+        measure();
+        drag = { id: event.pointerId, x: event.clientX, from: position, moved: 0 };
+        viewport.setPointerCapture(event.pointerId);
+        viewport.classList.add("is-dragging");
+      });
+      viewport.addEventListener("pointermove", (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        drag.moved = event.clientX - drag.x;
+        position = drag.from - drag.moved / step;
+        paint();
+      });
+      function endDrag(event) {
+        if (!drag || event.pointerId !== drag.id) return;
+        const moved = drag.moved;
+        drag = null;
+        viewport.classList.remove("is-dragging");
+        // A short swipe is enough to move one can in that direction.
+        const target = Math.abs(moved) < 30 ? Math.round(position) : (moved < 0 ? Math.ceil(position) : Math.floor(position));
+        slideTo(target);
+        restart();
+      }
+      viewport.addEventListener("pointerup", endDrag);
+      viewport.addEventListener("pointercancel", endDrag);
+      document.addEventListener("tzuspark-locale", labelDots);
+      new ResizeObserver(() => { measure(); paint(); }).observe(viewport);
+      labelDots();
+      paintDots(0);
       restart();
     })();
     (function () {
