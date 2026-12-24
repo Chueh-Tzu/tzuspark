@@ -69,6 +69,7 @@
     .charts { grid-template-columns: 1.3fr .9fr; }
     .panel h2 { font-size: 26px; }
     .panel svg { width: 100%; height: auto; display: block; }
+    .panel svg.pie-chart { width: min(220px, 100%); margin: 4px auto 0; }
     .bar { display: grid; grid-template-columns: 120px 1fr auto; gap: 10px; align-items: center; margin: 8px 0; }
     .track { height: 12px; background: #f8e7ea; border-radius: 99px; overflow: hidden; }
     .fill { display: block; height: 100%; background: var(--wine); border-radius: 99px; }
@@ -1003,32 +1004,63 @@
           target.append(line);
         });
       }
+      function svgNode(name, attrs) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+        Object.keys(attrs || {}).forEach((key) => node.setAttribute(key, String(attrs[key])));
+        return node;
+      }
       function lineChart(target, labels, views, people) {
-        const width = 640, height = 220, pad = 28;
+        const width = 640, height = 260, padX = 28, padTop = 28, padBottom = 36;
         const max = Math.max(1, ...views, ...people);
-        const step = (width - pad * 2) / Math.max(labels.length - 1, 1);
-        const point = (value, index) => [pad + step * index, height - pad - (value / max) * (height - pad * 2)];
+        const step = (width - padX * 2) / Math.max(labels.length - 1, 1);
+        const point = (value, index) => [padX + step * index, height - padBottom - (value / max) * (height - padTop - padBottom)];
         const path = (series) => series.map((value, index) => point(value, index).join(",")).join(" ");
-        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        svg.setAttribute("viewBox", "0 0 " + width + " " + height);
-        const poly = (series, color) => {
-          const node = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-          node.setAttribute("fill", "none");
-          node.setAttribute("stroke", color);
-          node.setAttribute("stroke-width", "3");
-          node.setAttribute("points", path(series));
-          return node;
-        };
+        const svg = svgNode("svg", { viewBox: "0 0 " + width + " " + height });
+        const poly = (series, color) => svgNode("polyline", { fill: "none", stroke: color, "stroke-width": 3, points: path(series) });
         svg.append(poly(views, "#6B2A36"), poly(people, "#F2C14B"));
         labels.forEach((label, index) => {
+          const viewPoint = point(views[index], index);
+          const peoplePoint = point(people[index], index);
+          const floor = height - padBottom - 4;
+          let viewY = Math.min(viewPoint[1] - 7, floor);
+          let peopleY = Math.min(peoplePoint[1] - 7, floor);
+          if (Math.abs(viewY - peopleY) < 12) {
+            if (views[index] >= people[index]) peopleY = Math.min(viewY + 12, floor);
+            else viewY = Math.min(peopleY + 12, floor);
+          }
+          const viewText = svgNode("text", { x: viewPoint[0], y: viewY, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "#6B2A36" });
+          viewText.textContent = String(views[index]);
+          const peopleText = svgNode("text", { x: peoplePoint[0] + (Math.abs(viewY - peopleY) < 12 ? 10 : 0), y: peopleY, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "#8A6A12" });
+          peopleText.textContent = String(people[index]);
+          svg.append(viewText, peopleText);
           if (index % 2) return;
-          const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-          text.setAttribute("x", String(point(0, index)[0]));
-          text.setAttribute("y", String(height - 6));
-          text.setAttribute("font-size", "11");
-          text.setAttribute("fill", "#8A5964");
-          text.textContent = label.slice(5);
-          svg.append(text);
+          const date = svgNode("text", { x: point(0, index)[0], y: height - 6, "text-anchor": "middle", "font-size": 11, fill: "#8A5964" });
+          date.textContent = label.slice(5);
+          svg.append(date);
+        });
+        target.replaceChildren(svg);
+      }
+      function columnChart(target, labels, values) {
+        const width = 640, height = 260, padX = 16, padTop = 28, padBottom = 42;
+        const max = Math.max(1, ...values);
+        const slot = (width - padX * 2) / Math.max(labels.length, 1);
+        const barW = Math.max(6, Math.min(28, slot * 0.62));
+        const svg = svgNode("svg", { viewBox: "0 0 " + width + " " + height });
+        const base = height - padBottom;
+        svg.append(svgNode("line", { x1: padX, y1: base, x2: width - padX, y2: base, stroke: "#E7D3C8", "stroke-width": 1 }));
+        labels.forEach((label, index) => {
+          const value = Number(values[index]) || 0;
+          const barH = value ? Math.max(4, (value / max) * (height - padTop - padBottom)) : 0;
+          const x = padX + slot * index + (slot - barW) / 2;
+          const y = base - barH;
+          if (barH) svg.append(svgNode("rect", { x: x, y: y, width: barW, height: barH, rx: 4, fill: "#6B2A36" }));
+          const amount = svgNode("text", { x: x + barW / 2, y: Math.max(12, y - 6), "text-anchor": "middle", "font-size": labels.length > 16 ? 8 : 10, "font-weight": 700, fill: "#6B2A36" });
+          amount.textContent = value.toLocaleString();
+          svg.append(amount);
+          if (labels.length > 16 && index % 2) return;
+          const date = svgNode("text", { x: x + barW / 2, y: height - 8, "text-anchor": "middle", "font-size": 10, fill: "#8A5964" });
+          date.textContent = label.slice(5);
+          svg.append(date);
         });
         target.replaceChildren(svg);
       }
@@ -1036,22 +1068,25 @@
         const total = rows.reduce((sum, row) => sum + row.count, 0);
         target.replaceChildren();
         if (!total) { target.append(emptyNote()); return; }
-        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        svg.setAttribute("viewBox", "0 0 120 120");
-        let angle = -Math.PI / 2;
-        rows.forEach((row, index) => {
-          if (!row.count) return;
-          const slice = (row.count / total) * Math.PI * 2;
-          const end = angle + slice;
-          const large = slice > Math.PI ? 1 : 0;
-          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          const x1 = 60 + Math.cos(angle) * 46, y1 = 60 + Math.sin(angle) * 46;
-          const x2 = 60 + Math.cos(end) * 46, y2 = 60 + Math.sin(end) * 46;
-          path.setAttribute("d", "M60 60 L" + x1 + " " + y1 + " A46 46 0 " + large + " 1 " + x2 + " " + y2 + " Z");
-          path.setAttribute("fill", colors[index % colors.length]);
-          svg.append(path);
-          angle = end;
-        });
+        const svg = svgNode("svg", { viewBox: "0 0 120 120", class: "pie-chart" });
+        const slices = rows.map((row, index) => ({ row: row, index: index })).filter((item) => item.row.count);
+        if (slices.length === 1) {
+          svg.append(svgNode("circle", { cx: 60, cy: 60, r: 46, fill: colors[slices[0].index % colors.length] }));
+        } else {
+          let angle = -Math.PI / 2;
+          slices.forEach((item) => {
+            const slice = (item.row.count / total) * Math.PI * 2;
+            const end = angle + slice;
+            const large = slice > Math.PI ? 1 : 0;
+            const x1 = 60 + Math.cos(angle) * 46, y1 = 60 + Math.sin(angle) * 46;
+            const x2 = 60 + Math.cos(end) * 46, y2 = 60 + Math.sin(end) * 46;
+            svg.append(svgNode("path", {
+              d: "M60 60 L" + x1 + " " + y1 + " A46 46 0 " + large + " 1 " + x2 + " " + y2 + " Z",
+              fill: colors[item.index % colors.length]
+            }));
+            angle = end;
+          });
+        }
         const hole = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         hole.setAttribute("cx", "60"); hole.setAttribute("cy", "60"); hole.setAttribute("r", "24"); hole.setAttribute("fill", "#fff");
         svg.append(hole);
@@ -1131,7 +1166,7 @@
           card.append(name, number, note);
           stats.append(card);
         });
-        document.getElementById("trend-note").textContent = t("近 14 日。酒紅是瀏覽次數，金色是當天不同訪客。", "Last 14 days. Wine is views, gold is distinct visitors.");
+        document.getElementById("trend-note").textContent = t("近 14 日。酒紅是瀏覽次數，金色是當天不同訪客，數字標在線上。", "Last 14 days. Wine is views, gold is distinct visitors. The numbers are marked on the lines.");
         document.getElementById("daily-note").textContent = t("近 14 日，每一條是當天不同的訪客。", "Last 14 days. Each bar is that day's distinct visitors.");
         document.getElementById("pie-note").textContent = t("主選單各區的瀏覽占比。", "Share of visits across the main menu.");
         document.getElementById("page-note").textContent = t("主選單各區的瀏覽次數。", "Views of each main-menu section.");
@@ -1292,9 +1327,9 @@
           dailyValue[key] += orderAmount(order);
           dailyCount[key] += 1;
         });
-        document.getElementById("kpi-line-note").textContent = t("酒紅是當天完成訂單的成交金額，金色是當天完成筆數。", "Wine is that day's completed transaction value. Gold is that day's completed orders.");
+        document.getElementById("kpi-line-note").textContent = t("每一條是當天完成訂單的成交金額，數字標在長條上方。", "Each bar is that day's completed transaction value. The amount is shown above the bar.");
         if (!days.length) kpiEmpty(document.getElementById("kpi-line"));
-        else lineChart(document.getElementById("kpi-line"), days, days.map((key) => dailyValue[key]), days.map((key) => dailyCount[key]));
+        else columnChart(document.getElementById("kpi-line"), days, days.map((key) => dailyValue[key]));
         const statusOrder = ["placed", "paid", "ready", "shipped", "arrived", "completed", "cancelled"];
         const statusRows = statusOrder.map((status) => ({
           label: statusText(status),
