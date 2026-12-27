@@ -53,6 +53,8 @@
     .alert.ok { background: #e7f6df; color: #1f6b32; border: 1px solid #7dca6a; text-align: center; }
     .submit-row { display: flex; justify-content: center; margin: 18px 0 0; }
     .hint { color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
+    label small.hint { display: block; margin: 6px 0 0; font-weight: 500; }
+    input[name="sku"][readonly] { background: #f7f1ea; }
     .grid { display: grid; gap: 14px; }
     .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 14px; }
     .stat, .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
@@ -108,8 +110,16 @@
     #panel-changes th, #panel-changes td { white-space: nowrap; }
     #panel-changes .change-item { white-space: pre-wrap; line-height: 1.5; min-width: 280px; }
     .shop-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .shop-tabs .btn { border-color: var(--line); }
+    .shop-tabs .btn { position: relative; overflow: visible; border-color: var(--line); }
     .shop-tabs .btn.is-on { background: var(--plum); color: #fff; border-color: var(--plum); }
+    .shop-alert-count { position: absolute; top: -7px; right: -7px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #c0392b; color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+    .shop-alert-count[hidden] { display: none; }
+    .shop-alert-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+    .shop-alert-item:first-child { border-top: 0; }
+    .shop-alert-item h3 { margin: 0 0 4px; }
+    .shop-alert-item p { margin: 0; color: var(--muted); }
+    .shop-alert-stock { font-weight: 800; color: var(--wine); white-space: nowrap; }
+    .shop-alert-item.is-unread h3::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: #c0392b; vertical-align: middle; }
     .shop-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .news-admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
     .news-check { display: flex; align-items: center; gap: 8px; margin: 14px 0 6px; }
@@ -170,6 +180,7 @@
     .track-product { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 4px 0 8px; }
     .track-name { display: block; color: #2c241c; font-size: 18px; }
     .track-detail { border: 1.5px solid #e7cfd3; background: #fff; color: #5c4a62; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+    .track-review { display: inline-flex; margin: 0 0 14px; border: 0; background: var(--plum); color: #fff; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; }
     .track-timeline { margin: 8px 0 12px; }
     .track-event { display: grid; grid-template-columns: 78px 22px minmax(0, 1fr); gap: 10px; min-height: 54px; }
     .track-when { color: #8a808c; font-size: 12px; line-height: 1.35; text-align: right; }
@@ -487,6 +498,7 @@
           <button type="button" class="btn is-on" data-shop-tab="list"><span class="zh">上架商品</span><span class="en">List a product</span></button>
           <button type="button" class="btn" data-shop-tab="stock"><span class="zh">庫存</span><span class="en">Inventory</span></button>
           <button type="button" class="btn" data-shop-tab="orders"><span class="zh">訂單處理</span><span class="en">Orders</span></button>
+          <button type="button" class="btn" data-shop-tab="alerts"><span class="zh">低庫存通知</span><span class="en">Low stock notices</span><b class="shop-alert-count" id="stock-alert-count" hidden>0</b></button>
         </div>
         <form class="card" id="shop-form" data-shop-pane="list">
           <h2><span class="zh">上架商品</span><span class="en">List a product</span></h2>
@@ -496,7 +508,7 @@
             <label class="lang-en"><span class="zh">名稱</span><span class="en">Name</span><input name="nameEn"></label>
           </div>
           <div class="two">
-            <label><span class="zh">商品編號</span><span class="en">SKU</span><input name="sku"></label>
+            <label><span class="zh">商品編號</span><span class="en">SKU</span><input name="sku" readonly><small class="hint"><span class="zh">輸入商品名稱後會自動帶入簡寫。</span><span class="en">The short code fills in after you enter the product name.</span></small></label>
             <label><span class="zh">分類</span><span class="en">Category</span>
               <select name="category">
                 <option value="soda">氣泡汽水</option>
@@ -590,6 +602,11 @@
           <h2><span class="zh">賣家訂單管理</span><span class="en">Seller orders</span></h2>
           <p><button type="button" class="btn btn-line" id="order-csv"><span class="zh">匯出訂單試算表</span><span class="en">Export orders spreadsheet</span></button></p>
           <div id="shop-seller-orders"></div>
+        </section>
+        <section class="panel" data-shop-pane="alerts" hidden>
+          <h2><span class="zh">低庫存通知</span><span class="en">Low stock notices</span></h2>
+          <p class="hint"><span class="zh">上架商品剩下 8 件或更少時，會通知管理員。打開這個分頁後，未讀數字會清除。</span><span class="en">Admins are notified when a listed product has 8 or fewer left. Opening this tab clears the unread count.</span></p>
+          <div id="shop-stock-alerts"></div>
         </section>
       </div>
 
@@ -799,7 +816,7 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
-  <script src="./shop.js?v=16"></script>
+  <script src="./shop.js?v=20"></script>
   <script>
     function isZh() { return document.documentElement.getAttribute("data-locale") !== "en"; }
     function t(zh, en) { return isZh() ? zh : en; }
@@ -2454,6 +2471,10 @@
         }
         await paintPoints();
         askForReviews();
+        document.addEventListener("tzuspark-review", (event) => {
+          const next = event.detail && event.detail.points;
+          paintPoints(typeof next === "number" ? next : undefined);
+        });
         if (profile.role === "visitor") {
           const products = await client.from("product_details").select("flavor,detail_zh,detail_en").order("flavor");
           const list = document.getElementById("product-list");
