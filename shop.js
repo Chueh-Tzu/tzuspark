@@ -658,7 +658,7 @@
         button.type = "button";
         button.append(bilingual("span", person ? "加入購物車" : "登入後下單", person ? "Add to cart" : "Sign in to order"));
         button.disabled = item.stock < 1;
-        function pick() {
+        function pick(openDetail) {
           pickedId = item.id;
           grid.querySelectorAll(".shop-card").forEach((node) => {
             const on = node === card;
@@ -675,17 +675,18 @@
               fx.scrollIntoView({ block: "nearest", behavior: "smooth" });
             }
           }
+          if (openDetail !== false) openProductDetail(item);
         }
-        card.addEventListener("click", pick);
+        card.addEventListener("click", () => pick(true));
         card.addEventListener("keydown", (event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
-            pick();
+            pick(true);
           }
         });
         button.addEventListener("click", (event) => {
           event.stopPropagation();
-          pick();
+          pick(false);
           add(item);
         });
         body.append(meta, title, price, stock, button);
@@ -1512,7 +1513,262 @@
     rows.forEach((order) => root.append(orderCard(order)));
   }
 
-  window.TzuShop = { mountBuyer, mountSeller, state, mountOrders, syncShop, pullShop };
+  function reviewClient() {
+    return window.tzCreateClient ? window.tzCreateClient() : null;
+  }
+  function starLabel(value) {
+    const score = Number(value) || 0;
+    return score ? score.toFixed(1) : t("尚無評分", "No ratings yet");
+  }
+  function average(rows, key) {
+    if (!rows.length) return 0;
+    return rows.reduce((sum, row) => sum + (Number(row[key]) || 0), 0) / rows.length;
+  }
+  async function fetchReviews(productId) {
+    const client = reviewClient();
+    if (!client) return [];
+    let query = client.from("shop_reviews").select("id,order_id,product_id,user_id,reviewer_name,product_stars,service_stars,seller_stars,comment,created_at").order("created_at", { ascending: false });
+    if (productId) query = query.eq("product_id", productId);
+    const { data, error } = await query;
+    if (error) return [];
+    return data || [];
+  }
+  async function fetchOwnReviews(userId) {
+    const client = reviewClient();
+    if (!client || !userId) return [];
+    const { data, error } = await client.from("shop_reviews").select("order_id,product_id").eq("user_id", userId);
+    if (error) return [];
+    return data || [];
+  }
+  async function fetchPoints(userId) {
+    const client = reviewClient();
+    if (!client || !userId) return 0;
+    const { data, error } = await client.from("review_points").select("points").eq("user_id", userId).maybeSingle();
+    if (error || !data) return 0;
+    return Number(data.points) || 0;
+  }
+  function paintStars(host, value) {
+    host.replaceChildren();
+    const score = Math.round(Number(value) || 0);
+    for (let i = 1; i <= 5; i += 1) host.append(el("span", i <= score ? "review-score" : "", i <= score ? "★" : "☆"));
+  }
+  function starGlyphs(value) {
+    const score = Math.max(0, Math.min(5, Math.round(Number(value) || 0)));
+    return "★".repeat(score) + "☆".repeat(5 - score);
+  }
+  function starPicker(labelCn, labelEn) {
+    const wrap = el("div");
+    wrap.append(el("p", "", t(labelCn, labelEn)));
+    const row = el("div", "review-stars");
+    let value = 0;
+    const buttons = [];
+    for (let i = 1; i <= 5; i += 1) {
+      const button = el("button", "", "★");
+      button.type = "button";
+      button.setAttribute("aria-label", t(labelCn + " " + i + " 星", labelEn + " " + i + " stars"));
+      button.addEventListener("click", () => {
+        value = i;
+        buttons.forEach((node, index) => node.classList.toggle("is-on", index < value));
+      });
+      buttons.push(button);
+      row.append(button);
+    }
+    wrap.append(row);
+    return { wrap, value: () => value };
+  }
+  function reviewCard(row, product) {
+    const item = el("article", "review-item");
+    const name = product ? nameOf(product) : row.product_id;
+    item.append(el("strong", "", (row.reviewer_name || t("使用者", "Customer")) + " · " + name));
+    const stars = el("p", "review-score");
+    paintStars(stars, row.product_stars);
+    item.append(stars);
+    item.append(el("p", "", t("商品 ", "Product ") + row.product_stars + t(" · 服務 ", " · Service ") + row.service_stars + t(" · 賣家 ", " · Seller ") + row.seller_stars));
+    if (row.comment) item.append(el("p", "", row.comment));
+    return item;
+  }
+  async function openProductDetail(item) {
+    document.querySelectorAll(".review-dialog[data-product-detail]").forEach((node) => node.remove());
+    const overlay = el("div", "review-dialog");
+    overlay.dataset.productDetail = "1";
+    const card = el("div", "review-card");
+    card.append(el("h2", "", nameOf(item)));
+    card.append(el("p", "", money(item.price) + " · " + (item.sku || "")));
+    const desc = zh() ? item.descZh : item.descEn;
+    if (desc) card.append(el("p", "", desc));
+    const ratingTitle = el("h3", "", t("商品評分 Product Ratings", "Product Ratings"));
+    ratingTitle.textContent = t("商品評分", "Product Ratings");
+    card.append(ratingTitle);
+    const ratingLine = el("p", "review-score", t("正在讀取評分…", "Loading ratings…"));
+    card.append(ratingLine);
+    const reviewTitle = el("h3", "", t("使用者評論", "User Reviews"));
+    card.append(reviewTitle);
+    const list = el("div");
+    list.append(el("p", "shop-empty", t("正在讀取評論…", "Loading reviews…")));
+    card.append(list);
+    const close = el("button", "btn btn-line", t("關閉", "Close"));
+    close.type = "button";
+    close.addEventListener("click", () => overlay.remove());
+    card.append(close);
+    overlay.append(card);
+    overlay.addEventListener("click", (event) => { if (event.target === overlay) overlay.remove(); });
+    document.body.append(overlay);
+    const reviews = await fetchReviews(item.id);
+    const avg = average(reviews, "product_stars");
+    ratingLine.textContent = reviews.length
+      ? starGlyphs(avg) + " " + t("平均 " + avg.toFixed(1) + " 星 · " + reviews.length + " 則評分", "Average " + avg.toFixed(1) + " stars · " + reviews.length + (reviews.length === 1 ? " rating" : " ratings"))
+      : t("尚無商品評分。", "No product ratings yet.");
+    list.replaceChildren();
+    if (!reviews.length) list.append(el("p", "shop-empty", t("還沒有使用者評論。", "No user reviews yet.")));
+    reviews.forEach((row) => list.append(reviewCard(row, item)));
+  }
+  async function pendingReviews(userId) {
+    if (!userId) return [];
+    const reviewed = new Set((await fetchOwnReviews(userId)).map((row) => row.order_id + ":" + row.product_id));
+    const pending = [];
+    state().orders.filter((order) => order.buyerId === userId && order.status === "completed").forEach((order) => {
+      (order.items || []).forEach((item) => {
+        if (!reviewed.has(order.id + ":" + item.id)) pending.push({ order, item });
+      });
+    });
+    return pending;
+  }
+  function openReviewDialog(entry, onDone) {
+    document.querySelectorAll(".review-dialog[data-review-form]").forEach((node) => node.remove());
+    const overlay = el("div", "review-dialog");
+    overlay.dataset.reviewForm = "1";
+    const card = el("div", "review-card");
+    const product = state().products.find((row) => row.id === entry.item.id) || entry.item;
+    card.append(el("h2", "", t("為這次購買評分", "Rate this purchase")));
+    card.append(el("p", "", nameOf(product)));
+    const productStars = starPicker("商品品質", "Product quality");
+    const serviceStars = starPicker("服務", "Service");
+    const sellerStars = starPicker("賣家", "Seller");
+    card.append(productStars.wrap, serviceStars.wrap, sellerStars.wrap);
+    const comment = document.createElement("textarea");
+    comment.maxLength = 500;
+    comment.placeholder = t("分享您的購物體驗並幫助大家做出更好的選擇！", "Share your experience and help others choose.");
+    card.append(comment);
+    const note = el("p", "hint", "");
+    const actions = el("div", "review-actions");
+    const submit = el("button", "btn btn-fill", t("送出評分", "Submit rating"));
+    submit.type = "button";
+    const later = el("button", "btn btn-line", t("稍後再說", "Later"));
+    later.type = "button";
+    later.addEventListener("click", () => overlay.remove());
+    submit.addEventListener("click", async () => {
+      if (!productStars.value() || !serviceStars.value() || !sellerStars.value()) {
+        note.textContent = t("請為商品、服務和賣家都選擇星星。", "Choose stars for the product, service, and seller.");
+        return;
+      }
+      const client = reviewClient();
+      if (!client) {
+        note.textContent = t("還沒連上資料庫。", "The database is not connected.");
+        return;
+      }
+      submit.disabled = true;
+      const { data, error } = await client.rpc("submit_shop_review", {
+        p_order_id: entry.order.id,
+        p_product_id: entry.item.id,
+        p_product_stars: productStars.value(),
+        p_service_stars: serviceStars.value(),
+        p_seller_stars: sellerStars.value(),
+        p_comment: comment.value.trim()
+      });
+      submit.disabled = false;
+      if (error) {
+        note.textContent = t("評分沒有送出，請再試一次。", "The rating was not sent. Try again.");
+        return;
+      }
+      overlay.remove();
+      if (onDone) onDone(Number(data) || 0);
+    });
+    actions.append(submit, later);
+    card.append(note, actions);
+    overlay.append(card);
+    document.body.append(overlay);
+  }
+  async function promptPendingReviews(userId, onDone) {
+    if (!userId || document.querySelector(".review-dialog[data-review-form]")) return;
+    const pending = await pendingReviews(userId);
+    if (!pending.length) return;
+    openReviewDialog(pending[0], async (points) => {
+      if (onDone) onDone(points);
+      promptPendingReviews(userId, onDone);
+    });
+  }
+  async function renderReviewBoard(root, mode) {
+    if (!root) return;
+    const seq = String((Number(root.dataset.reviewSeq) || 0) + 1);
+    root.dataset.reviewSeq = seq;
+    const reviews = await fetchReviews();
+    if (root.dataset.reviewSeq !== seq) return;
+    root.replaceChildren();
+    const products = state().products;
+    if (mode === "ratings") {
+      root.append(el("h2", "", t("商品評分", "Product Ratings")));
+      if (!products.length) {
+        root.append(el("p", "shop-empty", t("還沒有商品。", "No products yet.")));
+        return;
+      }
+      products.forEach((product) => {
+        const rows = reviews.filter((row) => row.product_id === product.id);
+        const line = el("article", "review-item");
+        line.append(el("strong", "", nameOf(product)));
+        const productAvg = average(rows, "product_stars");
+        line.append(el("p", "review-score", rows.length
+          ? starGlyphs(productAvg) + " " + t("平均 " + productAvg.toFixed(1) + " 星 · " + rows.length + " 則", "Average " + productAvg.toFixed(1) + " stars · " + rows.length)
+          : t("尚無評分", "No ratings yet")));
+        root.append(line);
+      });
+      return;
+    }
+    root.append(el("h2", "", t("使用者評論", "User Reviews")));
+    if (!reviews.length) {
+      root.append(el("p", "shop-empty", t("還沒有使用者評論。", "No user reviews yet.")));
+      return;
+    }
+    reviews.forEach((row) => {
+      const product = products.find((item) => item.id === row.product_id);
+      root.append(reviewCard(row, product));
+    });
+  }
+  async function renderAdminRatings(root) {
+    if (!root) return;
+    const seq = String((Number(root.dataset.reviewSeq) || 0) + 1);
+    root.dataset.reviewSeq = seq;
+    const reviews = await fetchReviews();
+    if (root.dataset.reviewSeq !== seq) return;
+    root.replaceChildren();
+    const products = state().products;
+    root.append(el("h2", "", t("購買評分", "Purchase ratings")));
+    const serviceAvg = average(reviews, "service_stars");
+    const sellerAvg = average(reviews, "seller_stars");
+    root.append(el("p", "review-score", reviews.length
+      ? starGlyphs(serviceAvg) + " " + t("全部服務平均 " + serviceAvg.toFixed(1) + " 星", "Overall service " + serviceAvg.toFixed(1) + " stars") + " · " + starGlyphs(sellerAvg) + " " + t("全部賣家平均 " + sellerAvg.toFixed(1) + " 星 · 共 " + reviews.length + " 則", "Overall seller " + sellerAvg.toFixed(1) + " stars · " + reviews.length + " reviews")
+      : t("還沒有服務評分。", "No service ratings yet.")));
+    root.append(el("h3", "", t("商品評分", "Product Ratings")));
+    products.forEach((product) => {
+      const rows = reviews.filter((row) => row.product_id === product.id);
+      const line = el("article", "review-item");
+      line.append(el("strong", "", nameOf(product)));
+      const productAvg = average(rows, "product_stars");
+      const serviceAvg = average(rows, "service_stars");
+      const sellerAvg = average(rows, "seller_stars");
+      line.append(el("p", "review-score", rows.length
+        ? starGlyphs(productAvg) + " " + t("平均 " + productAvg.toFixed(1) + " 星", "Average " + productAvg.toFixed(1) + " stars") + " · " + starGlyphs(serviceAvg) + " " + t("服務 " + serviceAvg.toFixed(1) + " 星", "Service " + serviceAvg.toFixed(1)) + " · " + starGlyphs(sellerAvg) + " " + t("賣家 " + sellerAvg.toFixed(1) + " 星", "Seller " + sellerAvg.toFixed(1))
+        : t("尚無評分", "No ratings yet")));
+      root.append(line);
+    });
+    root.append(el("h3", "", t("使用者評論", "User Reviews")));
+    if (!reviews.length) root.append(el("p", "shop-empty", t("還沒有使用者評論。", "No user reviews yet.")));
+    reviews.forEach((row) => {
+      const product = products.find((item) => item.id === row.product_id);
+      root.append(reviewCard(row, product));
+    });
+  }
+
+  window.TzuShop = { mountBuyer, mountSeller, state, mountOrders, syncShop, pullShop, fetchPoints, promptPendingReviews, renderReviewBoard, renderAdminRatings };
   const buyer = document.getElementById("order");
   if (buyer) mountBuyer(buyer);
   const seller = document.getElementById("panel-shop");

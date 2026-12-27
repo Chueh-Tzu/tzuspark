@@ -2113,6 +2113,20 @@
     .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
     .shop-card { overflow: hidden; display: flex; flex-direction: column; min-height: 100%; cursor: pointer; }
     .shop-card.is-picked { outline: 2px solid #6B2A36; outline-offset: 2px; }
+    .review-dialog { position: fixed; inset: 0; background: rgba(42, 24, 28, .46); display: grid; place-items: center; padding: 20px; z-index: 40; }
+    .review-card { width: min(560px, 100%); max-height: min(86vh, 760px); overflow: auto; background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 18px 40px rgba(42, 24, 28, .18); }
+    .review-card h2, .review-card h3 { margin: 0 0 10px; color: #6B2A36; }
+    .review-stars { display: flex; gap: 6px; margin: 8px 0 14px; }
+    .review-stars button { border: 0; background: transparent; color: #d8c3b4; font-size: 28px; line-height: 1; cursor: pointer; padding: 0; }
+    .review-stars button.is-on { color: #F2C14B; }
+    .review-score { color: #b8860b; font-weight: 700; letter-spacing: 0.02em; }
+    .review-item { border-top: 1px solid #f0d5d8; padding: 12px 0; }
+    .review-item p { margin: 4px 0; }
+    .review-actions { display: flex; gap: 10px; margin-top: 12px; }
+    .review-card textarea { width: 100%; min-height: 110px; border: 1px solid #ecd3d6; border-radius: 12px; padding: 12px; font: inherit; }
+    .review-card .btn { border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+    .review-card .btn-line { border: 1px solid #d9d3e4; background: #fff; color: #6B2A36; }
+    .review-card .btn-fill { border: 0; background: #6B2A36; color: #fff; }
     .shop-photo { height: auto; display: grid; place-items: center; background: #fff6f2; padding: 16px 8px 6px; }
     .shop-photo .can { width: 112px; }
     .shop-photo .sleeve { min-height: 164px; padding: 14px 8px 10px; }
@@ -4880,6 +4894,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
   <script src="./supabase-live.js"></script>
-  <script src="./shop.js?v=10"></script>
+  <script src="./shop.js?v=16"></script>
 </body>
 </html>

@@ -82,7 +82,18 @@
     .role { display: inline-block; background: var(--blush); color: var(--wine); border-radius: 999px; padding: 4px 10px; font-weight: 700; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .office-layout { display: flex; gap: 18px; align-items: flex-start; width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
-    .office-main { flex: 1; min-width: 0; }
+    .office-main { flex: 1; min-width: 0; position: relative; }
+    .office-points { position: absolute; top: 0; right: 0; text-align: right; }
+    .office-points b { display: block; color: var(--wine); }
+    .office-points small { color: var(--muted); }
+    .review-dialog { position: fixed; inset: 0; background: rgba(42, 24, 28, .46); display: grid; place-items: center; padding: 20px; z-index: 40; }
+    .review-card { width: min(560px, 100%); max-height: min(86vh, 760px); overflow: auto; background: #fff; border-radius: 18px; padding: 22px; }
+    .review-stars { display: flex; gap: 6px; margin: 8px 0 14px; }
+    .review-stars button { border: 0; background: transparent; color: #d8c3b4; font-size: 28px; line-height: 1; cursor: pointer; padding: 0; }
+    .review-stars button.is-on { color: var(--gold); }
+    .review-score { color: #b8860b; font-weight: 700; letter-spacing: 0.02em; }
+    .review-item { border-top: 1px solid var(--line); padding: 12px 0; }
+    .review-actions { display: flex; gap: 10px; margin-top: 12px; }
     .side { width: 210px; flex: none; background: #f6efe9; border-radius: 18px; padding: 8px; }
     .side-link { display: flex; align-items: center; gap: 10px; width: 100%; margin: 4px 0; padding: 12px 14px; border: 0; border-radius: 14px; background: transparent; color: #6a564e; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
     .side-link svg { width: 18px; height: 18px; flex: none; }
@@ -343,6 +354,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
             <span><span class="zh">經營指標</span><span class="en">KPIs</span></span>
           </button>
+          <button type="button" class="side-link" data-section="ratings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.8 7.2 18l.9-5.4L4.2 8.7l5.4-.8z"/></svg>
+            <span><span class="zh">購買評分</span><span class="en">Purchase ratings</span></span>
+          </button>
           <button type="button" class="side-link" data-section="data">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
             <span><span class="zh">資料庫</span><span class="en">Database</span></span>
@@ -356,6 +371,14 @@
           <button type="button" class="side-link" data-consumer="orders">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
             <span><span class="zh">訂購的商品</span><span class="en">Ordered products</span></span>
+          </button>
+          <button type="button" class="side-link" data-consumer="reviews">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14v10H8l-3 3z"/></svg>
+            <span><span class="zh">使用者評論</span><span class="en">User Reviews</span></span>
+          </button>
+          <button type="button" class="side-link" data-consumer="ratings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.8 7.2 18l.9-5.4L4.2 8.7l5.4-.8z"/></svg>
+            <span><span class="zh">商品評分</span><span class="en">Product Ratings</span></span>
           </button>
           <button type="button" class="side-link" data-consumer="apply">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M3.5 19c.6-2.4 2.4-3.5 4.5-3.5s3.9 1.1 4.5 3.5"/><path d="M16 8v6M13 11h6"/></svg>
@@ -392,6 +415,14 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7h12M8 12h12M8 17h12"/><path d="M4 7h.01M4 12h.01M4 17h.01"/></svg>
             <span><span class="zh">聯絡紀錄</span><span class="en">Contact history</span></span>
           </button>
+          <button type="button" class="side-link" data-company="reviews">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14v10H8l-3 3z"/></svg>
+            <span><span class="zh">使用者評論</span><span class="en">User Reviews</span></span>
+          </button>
+          <button type="button" class="side-link" data-company="ratings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.8 7.2 18l.9-5.4L4.2 8.7l5.4-.8z"/></svg>
+            <span><span class="zh">商品評分</span><span class="en">Product Ratings</span></span>
+          </button>
           <button type="button" class="side-link" data-company="apply">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M3.5 19c.6-2.4 2.4-3.5 4.5-3.5s3.9 1.1 4.5 3.5"/><path d="M16 8v6M13 11h6"/></svg>
             <span><span class="zh">申請成為管理員</span><span class="en">Apply to be an administrator</span></span>
@@ -401,6 +432,10 @@
       <div class="office-main">
       <p class="hint" id="office-loading" hidden><span class="zh">正在載入後台…</span><span class="en">Loading the back office…</span></p>
       <p id="office-retry-row" hidden><button type="button" class="btn btn-line" id="office-retry"><span class="zh">重新載入</span><span class="en">Reload</span></button></p>
+      <div class="office-points" id="office-points" hidden>
+        <b id="office-points-count"></b>
+        <small><span class="zh">5點即可折抵1元</span><span class="en">5 points redeem 1 dollar</span></small>
+      </div>
       <p class="role" id="role-badge"></p>
       <p class="hint" id="role-note"></p>
       <div id="office-alert" class="alert" hidden></div>
@@ -411,7 +446,7 @@
           <label><span class="zh">開始日期</span><span class="en">Start date</span><input type="date" id="kpi-start"></label>
           <label><span class="zh">結束日期</span><span class="en">End date</span><input type="date" id="kpi-end"></label>
           <button type="button" class="btn btn-fill" id="kpi-refresh"><span class="zh">重新整理</span><span class="en">Refresh</span></button>
-          <button type="button" class="btn btn-line" id="kpi-csv"><span class="zh">下載試算表</span><span class="en">Download spreadsheet</span></button>
+          <button type="button" class="btn btn-line" id="kpi-csv"><span class="zh">下載CSV</span><span class="en">Download CSV</span></button>
         </div>
         <div class="grid stats" id="kpi-stats"></div>
         <div class="grid charts">
@@ -426,7 +461,7 @@
       </div>
 
       <div id="panel-data" hidden>
-        <p><button type="button" class="btn btn-line" id="db-csv"><span class="zh">下載試算表</span><span class="en">Download spreadsheet</span></button></p>
+        <p><button type="button" class="btn btn-line" id="db-csv"><span class="zh">下載CSV</span><span class="en">Download CSV</span></button></p>
         <div class="grid stats" id="db-stats"></div>
         <div class="grid charts">
           <article class="panel"><h2><span class="zh">瀏覽趨勢</span><span class="en">Browsing trend</span></h2><p class="muted" id="trend-note"></p><div id="db-line"></div></article>
@@ -435,6 +470,8 @@
         <article class="panel" style="margin-top:14px"><h2><span class="zh">每日瀏覽人數</span><span class="en">Daily visitors</span></h2><p class="muted" id="daily-note"></p><div id="db-daily"></div></article>
         <article class="panel" style="margin-top:14px"><h2><span class="zh">頁面瀏覽</span><span class="en">Page views</span></h2><p class="muted" id="page-note"></p><div id="db-bars"></div></article>
       </div>
+
+      <div id="panel-ratings" class="panel" hidden></div>
 
       <div id="panel-shop" hidden>
         <div class="shop-tabs">
@@ -591,6 +628,8 @@
           <h2><span class="zh">聯絡紀錄</span><span class="en">Contact history</span></h2>
           <div id="company-notes"></div>
         </section>
+        <section class="panel" id="company-view-reviews" hidden></section>
+        <section class="panel" id="company-view-ratings" hidden></section>
         <form class="card" id="form-admin-company" hidden>
           <h2><span class="zh">申請成為管理員</span><span class="en">Apply to be an administrator</span></h2>
           <p class="hint"><span class="zh">送出後會變成待審核。超級管理員核准前，你不能使用管理功能。</span><span class="en">After you apply, the request stays pending. You cannot use admin functions until a super admin approves it.</span></p>
@@ -605,6 +644,8 @@
           <h2><span class="zh">訂單通知</span><span class="en">Order notices</span></h2>
           <div id="consumer-notices"></div>
         </section>
+        <section class="panel" id="consumer-view-reviews" hidden></section>
+        <section class="panel" id="consumer-view-ratings" hidden></section>
         <section class="panel" id="consumer-view-orders" hidden>
           <p><a class="btn btn-fill" href="index.html#order"><span class="zh">前往產品訂購</span><span class="en">Order products</span></a></p>
           <h2><span class="zh">訂購的商品</span><span class="en">Ordered products</span></h2>
@@ -723,7 +764,7 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
-  <script src="./shop.js?v=12"></script>
+  <script src="./shop.js?v=16"></script>
   <script>
     function isZh() { return document.documentElement.getAttribute("data-locale") !== "en"; }
     function t(zh, en) { return isZh() ? zh : en; }
@@ -1037,8 +1078,23 @@
         changes: ["後台變更", "Office changes"],
         data: ["資料庫", "Database"],
         kpi: ["經營指標", "KPIs"],
-        shop: ["產品訂購區", "Product orders"]
+        shop: ["產品訂購區", "Product orders"],
+        ratings: ["購買評分", "Purchase ratings"]
       };
+      async function paintPoints(nextPoints) {
+        const box = document.getElementById("office-points");
+        const count = document.getElementById("office-points-count");
+        const member = profile && (profile.role === "company" || profile.role === "consumer");
+        box.hidden = !member;
+        if (!member || !window.TzuShop || !window.TzuShop.fetchPoints) return;
+        const points = typeof nextPoints === "number" ? nextPoints : await window.TzuShop.fetchPoints(profile.id);
+        count.textContent = t("目前點數為 " + points + " 點", "Current points: " + points);
+      }
+      function askForReviews() {
+        if (!profile || (profile.role !== "company" && profile.role !== "consumer")) return;
+        if (!window.TzuShop || !window.TzuShop.promptPendingReviews) return;
+        window.TzuShop.promptPendingReviews(profile.id, (points) => paintPoints(points));
+      }
       function setHero(zh, en) {
         document.getElementById("hero-title").innerHTML = '<span class="zh">' + zh + '</span><span class="en">' + en + '</span>';
         document.getElementById("crumb-now").innerHTML = '<span class="zh">' + zh + '</span><span class="en">' + en + '</span>';
@@ -1055,9 +1111,9 @@
           ? t("這個帳號已被拒絕，無法進入公告、審核或數據。", "This account was rejected and cannot open announcements, approval, or analytics.")
           : t("帳號正在待審核。超級管理員核准後才能進入公告管理、登入總覽、後台變更和資料庫。", "Your account is pending. A super admin must approve it before you can open announcements, the login overview, office changes, or the database.");
         document.getElementById("role-note").textContent = profile.role === "company"
-          ? t("左側可以看訊息通知、訂單、報價單、聯絡紀錄，或申請成為管理員。", "Use the left side for message notices, orders, quotes, contact history, or an administrator application.")
+            ? t("左側可以看訊息通知、訂單、報價單、評論、評分、聯絡紀錄，或申請成為管理員。", "Use the left side for message notices, orders, quotes, reviews, ratings, contact history, or an administrator application.")
           : (profile.role === "consumer"
-            ? t("左側可以看訂單通知、訂購的商品，或申請成為管理員。", "Use the left side for order notices, ordered products, or an administrator application.")
+            ? t("左側可以看訂單通知、訂購的商品、評論、評分，或申請成為管理員。", "Use the left side for order notices, ordered products, reviews, ratings, or an administrator application.")
             : (profile.role === "admin"
               ? t("左側可以管理公告、帳號、訂單、指標和資料庫。不能修改全站文字，不能審核管理員申請，也不能變更超級管理員的身分。", "You can manage news, accounts, orders, KPIs, and the database. You cannot edit site text, review administrator applications, or change a super admin.")
               : (profile.role === "super_admin"
@@ -1574,6 +1630,7 @@
         document.getElementById("panel-data").hidden = name !== "data";
         document.getElementById("panel-kpi").hidden = name !== "kpi";
         document.getElementById("panel-shop").hidden = name !== "shop";
+        document.getElementById("panel-ratings").hidden = name !== "ratings";
         document.getElementById("panel-company").hidden = true;
         document.getElementById("panel-consumer").hidden = true;
         const title = sectionTitles[name] || sectionTitles.news;
@@ -1586,6 +1643,7 @@
         if (name === "changes") loadChanges();
         if (name === "logins") loadLogins();
         if (name === "shop" && window.TzuShop) window.TzuShop.mountSeller(document.getElementById("panel-shop"));
+        if (name === "ratings" && window.TzuShop) window.TzuShop.renderAdminRatings(document.getElementById("panel-ratings"));
       }
       document.querySelectorAll("#side-staff .side-link").forEach((button) => {
         button.addEventListener("click", () => showSection(button.getAttribute("data-section")));
@@ -1594,6 +1652,8 @@
       const consumerTitles = {
         notices: ["訂單通知", "Order notices"],
         orders: ["訂購的商品", "Ordered products"],
+        reviews: ["使用者評論", "User Reviews"],
+        ratings: ["商品評分", "Product Ratings"],
         apply: ["申請成為管理員", "Apply to be an administrator"]
       };
       function showConsumerSection(name) {
@@ -1604,7 +1664,11 @@
         });
         document.getElementById("consumer-view-notices").hidden = name !== "notices";
         document.getElementById("consumer-view-orders").hidden = name !== "orders";
+        document.getElementById("consumer-view-reviews").hidden = name !== "reviews";
+        document.getElementById("consumer-view-ratings").hidden = name !== "ratings";
         document.getElementById("form-admin-consumer").hidden = name !== "apply";
+        if (name === "reviews" && window.TzuShop) window.TzuShop.renderReviewBoard(document.getElementById("consumer-view-reviews"), "reviews");
+        if (name === "ratings" && window.TzuShop) window.TzuShop.renderReviewBoard(document.getElementById("consumer-view-ratings"), "ratings");
         const title = consumerTitles[name];
         setHero(title[0], title[1]);
       }
@@ -1621,6 +1685,8 @@
         request: ["索取報價單", "Request a quote"],
         contact: ["聯絡我們", "Contact us"],
         notes: ["聯絡紀錄", "Contact history"],
+        reviews: ["使用者評論", "User Reviews"],
+        ratings: ["商品評分", "Product Ratings"],
         apply: ["申請成為管理員", "Apply to be an administrator"]
       };
       function companySeenKey() {
@@ -1657,7 +1723,11 @@
         document.getElementById("form-quote").hidden = name !== "request";
         document.getElementById("form-company").hidden = name !== "contact";
         document.getElementById("company-view-notes").hidden = name !== "notes";
+        document.getElementById("company-view-reviews").hidden = name !== "reviews";
+        document.getElementById("company-view-ratings").hidden = name !== "ratings";
         document.getElementById("form-admin-company").hidden = name !== "apply";
+        if (name === "reviews" && window.TzuShop) window.TzuShop.renderReviewBoard(document.getElementById("company-view-reviews"), "reviews");
+        if (name === "ratings" && window.TzuShop) window.TzuShop.renderReviewBoard(document.getElementById("company-view-ratings"), "ratings");
         if (name === "inbox") markCompanyInboxRead();
         const title = companyTitles[name];
         setHero(title[0], title[1]);
@@ -2323,13 +2393,14 @@
           document.getElementById("panel-super").hidden = true;
           document.getElementById("form-content").hidden = true;
           document.getElementById("panel-shop").hidden = true;
+          document.getElementById("panel-ratings").hidden = true;
           document.getElementById("panel-apps").hidden = true;
           document.getElementById("news-admin").hidden = true;
         }
         document.getElementById("role-note").textContent = profile.role === "company"
-          ? t("左側可以看訊息通知、訂單、報價單、聯絡紀錄，或申請成為管理員。", "Use the left side for message notices, orders, quotes, contact history, or an administrator application.")
+            ? t("左側可以看訊息通知、訂單、報價單、評論、評分、聯絡紀錄，或申請成為管理員。", "Use the left side for message notices, orders, quotes, reviews, ratings, contact history, or an administrator application.")
           : (profile.role === "consumer"
-            ? t("左側可以看訂單通知、訂購的商品，或申請成為管理員。", "Use the left side for order notices, ordered products, or an administrator application.")
+            ? t("左側可以看訂單通知、訂購的商品、評論、評分，或申請成為管理員。", "Use the left side for order notices, ordered products, reviews, ratings, or an administrator application.")
             : (profile.role === "admin"
               ? t("左側可以管理公告、帳號、訂單、指標和資料庫。不能修改全站文字，不能審核管理員申請，也不能變更超級管理員的身分。", "You can manage news, accounts, orders, KPIs, and the database. You cannot edit site text, review administrator applications, or change a super admin.")
               : (profile.role === "super_admin"
@@ -2338,10 +2409,13 @@
         if (staff) showSection(section);
         if (profile.role === "company") { await loadCompany(); showApplyState("admin-apply-company"); }
         if (profile.role === "consumer" && window.TzuShop) {
+          if (window.TzuShop.pullShop) await window.TzuShop.pullShop();
           window.TzuShop.mountOrders(document.getElementById("consumer-orders"), profile.id);
           loadNotices();
           showApplyState("admin-apply-consumer");
         }
+        await paintPoints();
+        askForReviews();
         if (profile.role === "visitor") {
           const products = await client.from("product_details").select("flavor,detail_zh,detail_en").order("flavor");
           const list = document.getElementById("product-list");
