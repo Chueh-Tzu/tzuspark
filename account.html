@@ -111,6 +111,15 @@
     .shop-tabs .btn { border-color: var(--line); }
     .shop-tabs .btn.is-on { background: var(--plum); color: #fff; border-color: var(--plum); }
     .shop-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .news-admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    .news-check { display: flex; align-items: center; gap: 8px; margin: 14px 0 6px; }
+    .news-check input { width: 16px; height: 16px; }
+    .news-admin-preview { margin-top: 12px; }
+    .news-admin-preview img { display: block; max-width: 240px; max-height: 160px; object-fit: contain; margin-bottom: 8px; border-radius: 12px; background: #fff6f2; }
+    .news-admin-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+    .news-admin-date { color: #b0893e; font-weight: 700; }
+    .news-admin-top { display: inline-flex; margin-left: 8px; padding: 2px 8px; border-radius: 6px; background: #2f80ed; color: #fff; font-size: 12px; font-weight: 800; }
+    @media (max-width: 720px) { .news-admin-row, .news-admin-item { grid-template-columns: 1fr; } }
     .shop-order { border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin: 10px 0; background: #fff; }
     .shop-order p { margin: 4px 0; }
     .desk-note { margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: #e7f6ec; color: #1d6b3a; font-weight: 700; text-align: center; }
@@ -681,16 +690,42 @@
       </div>
 
       <form class="card" id="form-news" hidden style="margin-top:14px">
-        <h2><span class="zh">新增最新資訊</span><span class="en">Add a news item</span></h2>
-        <div class="two">
-          <label class="lang-zh"><span class="zh">標題</span><span class="en">Title</span><input name="title_zh"></label>
-          <label class="lang-en"><span class="zh">標題</span><span class="en">Title</span><input name="title_en"></label>
+        <h2 id="news-form-title"><span class="zh">新增最新資訊</span><span class="en">Add a news item</span></h2>
+        <div class="news-admin-row">
+          <label><span class="zh">日期</span><span class="en">Date</span><input name="news_date" type="date"></label>
+          <label class="news-check"><input name="is_top" type="checkbox"><span class="zh">標記為 TOP</span><span class="en">Mark as TOP</span></label>
         </div>
-        <label class="lang-zh"><span class="zh">內容</span><span class="en">Text</span><textarea name="body_zh"></textarea></label>
-        <label class="lang-en"><span class="zh">內容</span><span class="en">Text</span><textarea name="body_en"></textarea></label>
+        <div class="news-admin-row">
+          <label><span class="zh">照片上傳（選填）</span><span class="en">Photo upload (optional)</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+          <label><span class="zh">檔案上傳（選填）</span><span class="en">File upload (optional)</span><input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.txt,image/*"></label>
+        </div>
+        <div class="news-admin-preview" id="news-photo-preview" hidden>
+          <img id="news-photo-preview-img" alt="">
+          <button type="button" class="btn btn-line" id="news-clear-photo"><span class="zh">清除照片</span><span class="en">Clear photo</span></button>
+        </div>
+        <div class="news-admin-preview" id="news-file-preview" hidden>
+          <p id="news-file-name"></p>
+          <button type="button" class="btn btn-line" id="news-clear-file"><span class="zh">清除檔案</span><span class="en">Clear file</span></button>
+        </div>
+        <div class="two">
+          <label class="lang-zh"><span class="zh">標題</span><span class="en">Title</span><input name="title_zh" maxlength="200"></label>
+          <label class="lang-en"><span class="zh">標題</span><span class="en">Title</span><input name="title_en" maxlength="200"></label>
+        </div>
+        <label class="lang-zh"><span class="zh">連結（選填）</span><span class="en">URL (optional)</span><input name="url_zh" type="url" placeholder="https://"></label>
+        <label class="lang-en"><span class="zh">連結（選填）</span><span class="en">URL (optional)</span><input name="url_en" type="url" placeholder="https://"></label>
+        <label class="lang-zh"><span class="zh">內容</span><span class="en">Text</span><textarea name="body_zh" maxlength="2000"></textarea></label>
+        <label class="lang-en"><span class="zh">內容</span><span class="en">Text</span><textarea name="body_en" maxlength="2000"></textarea></label>
         <p class="hint"><span class="zh">用中文填寫時會自動翻譯成英文。用英文填寫時會自動翻譯成中文。</span><span class="en">Chinese entries are translated into English. English entries are translated into Chinese.</span></p>
         <input type="hidden" name="id">
-        <p><button class="btn btn-fill" type="submit"><span class="zh">發布到首頁</span><span class="en">Publish</span></button></p>
+        <input type="hidden" name="photo_url">
+        <input type="hidden" name="file_url">
+        <input type="hidden" name="file_name">
+        <div class="news-admin-preview" id="news-publish-preview" hidden></div>
+        <p class="shop-actions">
+          <button class="btn btn-line" type="button" id="news-preview"><span class="zh">預覽</span><span class="en">Preview</span></button>
+          <button class="btn btn-fill" type="submit"><span class="zh">發布到首頁</span><span class="en">Publish</span></button>
+          <button class="btn btn-line" type="button" id="news-cancel"><span class="zh">取消</span><span class="en">Cancel</span></button>
+        </p>
       </form>
       <section class="panel" id="news-admin" hidden style="margin-top:14px">
         <h2><span class="zh">已發布的最新資訊</span><span class="en">Published news</span></h2>
@@ -2101,7 +2136,7 @@
       }
       async function loadNewsAdmin() {
         const list = document.getElementById("news-admin-list");
-        const { data, error } = await client.from("news").select("id,title_zh,title_en,body_zh,body_en,published,created_at").order("created_at", { ascending: false });
+        const { data, error } = await client.from("news").select("id,title_zh,title_en,body_zh,body_en,published,created_at,news_date,is_top,photo_url,file_url,file_name,url_zh,url_en").order("is_top", { ascending: false }).order("news_date", { ascending: false });
         list.replaceChildren();
         if (error) { showAlert(officeAlert, officeError(error), false); return; }
         const rows = data || [];
@@ -2114,11 +2149,20 @@
         }
         rows.forEach((row) => {
           const item = document.createElement("article");
-          item.className = "item";
+          item.className = "item news-admin-item";
+          const meta = document.createElement("p");
+          const date = document.createElement("span");
+          date.className = "news-admin-date";
+          date.textContent = String(row.news_date || row.created_at || "").slice(0, 10).replace(/-/g, "/");
+          meta.append(date);
+          if (row.is_top) {
+            const top = document.createElement("span");
+            top.className = "news-admin-top";
+            top.textContent = "TOP";
+            meta.append(top);
+          }
           const title = document.createElement("h3");
           title.textContent = isZh() ? row.title_zh : row.title_en;
-          const body = document.createElement("p");
-          body.textContent = isZh() ? row.body_zh : row.body_en;
           const actions = document.createElement("div");
           actions.className = "shop-actions";
           const edit = document.createElement("button");
@@ -2126,13 +2170,7 @@
           edit.className = "btn btn-line";
           edit.textContent = t("編輯", "Edit");
           edit.addEventListener("click", () => {
-            const form = document.getElementById("form-news");
-            form.elements.id.value = row.id;
-            form.elements.title_zh.value = row.title_zh;
-            form.elements.title_en.value = row.title_en;
-            form.elements.body_zh.value = row.body_zh;
-            form.elements.body_en.value = row.body_en;
-            form.scrollIntoView({ block: "start" });
+            fillNewsForm(row);
           });
           const remove = document.createElement("button");
           remove.type = "button";
@@ -2150,7 +2188,7 @@
             loadNewsAdmin();
           });
           actions.append(edit, remove);
-          item.append(title, body, actions);
+          item.append(meta, title, actions);
           list.append(item);
         });
       }
@@ -2513,6 +2551,113 @@
         window.tzBindPair(newsForm.elements.title_zh, newsForm.elements.title_en);
         window.tzBindPair(newsForm.elements.body_zh, newsForm.elements.body_en);
       }
+      function todayNewsDate() {
+        const now = new Date();
+        const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+        return local.toISOString().slice(0, 10);
+      }
+      function paintNewsPhoto(url) {
+        const box = document.getElementById("news-photo-preview");
+        const img = document.getElementById("news-photo-preview-img");
+        box.hidden = !url;
+        img.src = url || "";
+      }
+      function paintNewsFile(name) {
+        const box = document.getElementById("news-file-preview");
+        document.getElementById("news-file-name").textContent = name || "";
+        box.hidden = !name;
+      }
+      function resetNewsForm() {
+        newsForm.reset();
+        newsForm.elements.id.value = "";
+        newsForm.elements.photo_url.value = "";
+        newsForm.elements.file_url.value = "";
+        newsForm.elements.file_name.value = "";
+        newsForm.elements.news_date.value = todayNewsDate();
+        document.getElementById("news-form-title").innerHTML = '<span class="zh">新增最新資訊</span><span class="en">Add a news item</span>';
+        document.getElementById("news-publish-preview").hidden = true;
+        paintNewsPhoto("");
+        paintNewsFile("");
+      }
+      function fillNewsForm(row) {
+        newsForm.elements.id.value = row.id;
+        newsForm.elements.news_date.value = row.news_date || String(row.created_at || "").slice(0, 10);
+        newsForm.elements.is_top.checked = !!row.is_top;
+        newsForm.elements.title_zh.value = row.title_zh || "";
+        newsForm.elements.title_en.value = row.title_en || "";
+        newsForm.elements.body_zh.value = row.body_zh || "";
+        newsForm.elements.body_en.value = row.body_en || "";
+        newsForm.elements.url_zh.value = row.url_zh || "";
+        newsForm.elements.url_en.value = row.url_en || "";
+        newsForm.elements.photo_url.value = row.photo_url || "";
+        newsForm.elements.file_url.value = row.file_url || "";
+        newsForm.elements.file_name.value = row.file_name || "";
+        document.getElementById("news-form-title").innerHTML = '<span class="zh">編輯最新資訊</span><span class="en">Edit a news item</span>';
+        paintNewsPhoto(row.photo_url || "");
+        paintNewsFile(row.file_name || "");
+        newsForm.scrollIntoView({ block: "start" });
+      }
+      function newsFileTooBig(file) {
+        return file && file.size > 1.5 * 1024 * 1024;
+      }
+      async function uploadNewsAsset(file, prefix) {
+        const ext = (file.name.split(".").pop() || "bin").toLowerCase();
+        const path = "news/" + prefix + "-" + Date.now() + "." + ext;
+        const uploaded = await client.storage.from("shop-images").upload(path, file, { upsert: true, contentType: file.type || "application/octet-stream" });
+        if (uploaded.error) throw uploaded.error;
+        return client.storage.from("shop-images").getPublicUrl(path).data.publicUrl;
+      }
+      function paintNewsPublishPreview() {
+        const box = document.getElementById("news-publish-preview");
+        const title = isZh() ? newsForm.elements.title_zh.value.trim() : newsForm.elements.title_en.value.trim();
+        const body = isZh() ? newsForm.elements.body_zh.value.trim() : newsForm.elements.body_en.value.trim();
+        const date = (newsForm.elements.news_date.value || "").replace(/-/g, "/");
+        box.replaceChildren();
+        const line = document.createElement("p");
+        line.textContent = date + (newsForm.elements.is_top.checked ? " · TOP" : "") + " · " + (title || t("尚未填寫標題", "No title yet"));
+        box.append(line);
+        if (body) {
+          const text = document.createElement("p");
+          text.textContent = body;
+          box.append(text);
+        }
+        box.hidden = false;
+      }
+      newsForm.elements.photo.addEventListener("change", () => {
+        const file = newsForm.elements.photo.files && newsForm.elements.photo.files[0];
+        if (!file) return;
+        if (newsFileTooBig(file)) {
+          showAlert(officeAlert, t("照片請小於 1.5 MB。", "Use a photo smaller than 1.5 MB."), false);
+          newsForm.elements.photo.value = "";
+          return;
+        }
+        paintNewsPhoto(URL.createObjectURL(file));
+      });
+      newsForm.elements.file.addEventListener("change", () => {
+        const file = newsForm.elements.file.files && newsForm.elements.file.files[0];
+        if (!file) return;
+        if (newsFileTooBig(file)) {
+          showAlert(officeAlert, t("檔案請小於 1.5 MB。", "Use a file smaller than 1.5 MB."), false);
+          newsForm.elements.file.value = "";
+          return;
+        }
+        newsForm.elements.file_name.value = file.name;
+        paintNewsFile(file.name);
+      });
+      document.getElementById("news-clear-photo").addEventListener("click", () => {
+        newsForm.elements.photo.value = "";
+        newsForm.elements.photo_url.value = "";
+        paintNewsPhoto("");
+      });
+      document.getElementById("news-clear-file").addEventListener("click", () => {
+        newsForm.elements.file.value = "";
+        newsForm.elements.file_url.value = "";
+        newsForm.elements.file_name.value = "";
+        paintNewsFile("");
+      });
+      document.getElementById("news-preview").addEventListener("click", () => paintNewsPublishPreview());
+      document.getElementById("news-cancel").addEventListener("click", () => resetNewsForm());
+      resetNewsForm();
       newsForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         const form = event.currentTarget;
@@ -2523,12 +2668,48 @@
         const titleEn = form.elements.title_en.value.trim();
         const bodyZh = form.elements.body_zh.value.trim();
         const bodyEn = form.elements.body_en.value.trim();
+        let urlZh = form.elements.url_zh.value.trim();
+        let urlEn = form.elements.url_en.value.trim();
+        if (!urlZh && urlEn) urlZh = urlEn;
+        if (!urlEn && urlZh) urlEn = urlZh;
         if (!ready || !titleZh || !titleEn || !bodyZh || !bodyEn) {
           showAlert(officeAlert, t("請填寫標題和內容。翻譯完成後會同時有中文和英文。", "Enter a title and the text. Translation adds both Chinese and English."), false);
           return;
         }
+        if ((urlZh && !/^https?:\/\//i.test(urlZh)) || (urlEn && !/^https?:\/\//i.test(urlEn))) {
+          showAlert(officeAlert, t("連結請以 https:// 開頭。", "Start the link with https://."), false);
+          return;
+        }
+        let photoUrl = form.elements.photo_url.value.trim();
+        let fileUrl = form.elements.file_url.value.trim();
+        let fileName = form.elements.file_name.value.trim();
+        try {
+          const photo = form.elements.photo.files && form.elements.photo.files[0];
+          const file = form.elements.file.files && form.elements.file.files[0];
+          if (photo) photoUrl = await uploadNewsAsset(photo, "photo");
+          if (file) {
+            fileUrl = await uploadNewsAsset(file, "file");
+            fileName = file.name;
+          }
+        } catch (uploadError) {
+          showAlert(officeAlert, t("照片或檔案沒有上傳成功。", "The photo or file was not uploaded."), false);
+          return;
+        }
         const newsId = form.elements.id.value;
-        const payload = { title_zh: titleZh, title_en: titleEn, body_zh: bodyZh, body_en: bodyEn, published: true };
+        const payload = {
+          title_zh: titleZh,
+          title_en: titleEn,
+          body_zh: bodyZh,
+          body_en: bodyEn,
+          published: true,
+          news_date: form.elements.news_date.value || todayNewsDate(),
+          is_top: form.elements.is_top.checked,
+          photo_url: photoUrl,
+          file_url: fileUrl,
+          file_name: fileName,
+          url_zh: urlZh,
+          url_en: urlEn
+        };
         const { error } = newsId
           ? await client.from("news").update(payload).eq("id", newsId)
           : await client.from("news").insert(Object.assign({ created_by: profile.id }, payload));
@@ -2541,8 +2722,7 @@
           titleZh,
           titleEn);
         showAlert(officeAlert, logged ? officeError(logged) : t("最新資訊已發布，首頁會即時更新。", "News published. The homepage updates live."), !logged);
-        event.currentTarget.reset();
-        form.elements.id.value = "";
+        resetNewsForm();
         loadNewsAdmin();
       });
       document.getElementById("form-content").addEventListener("submit", async (event) => {

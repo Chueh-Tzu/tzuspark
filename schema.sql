@@ -26,6 +26,13 @@ create table if not exists public.news (
   body_zh text not null,
   body_en text not null,
   published boolean not null default true,
+  news_date date not null default ((now() at time zone 'Asia/Taipei')::date),
+  is_top boolean not null default false,
+  photo_url text not null default '',
+  file_url text not null default '',
+  file_name text not null default '',
+  url_zh text not null default '',
+  url_en text not null default '',
   created_by uuid references public.profiles (id),
   created_at timestamptz not null default now()
 );
@@ -66,6 +73,7 @@ create table if not exists public.site_events (
 );
 
 create index if not exists news_created_at_idx on public.news (created_at desc);
+create index if not exists news_list_idx on public.news (published, is_top desc, news_date desc, created_at desc);
 create index if not exists messages_user_idx on public.messages (user_id, created_at desc);
 create index if not exists site_events_created_idx on public.site_events (created_at desc);
 

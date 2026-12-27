@@ -505,6 +505,19 @@
     .news { background: var(--paper); padding: 78px 0; }
     .news-list { display: grid; gap: 14px; }
     .news-empty { margin: 0; text-align: center; color: #7a4a52; font-size: 17px; }
+    .news-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 18px; align-items: center; width: 100%; background: #fff; border: 1.5px solid #e2c48a; border-radius: 16px; padding: 16px 18px; box-shadow: 0 10px 24px rgba(107, 42, 54, 0.08); color: inherit; text-align: left; cursor: pointer; font: inherit; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+    .news-card:hover, .news-card:focus-visible { transform: translateY(-6px); border-color: var(--gold); background: #fff8dc; box-shadow: 0 18px 36px rgba(242, 193, 75, 0.48), 0 8px 18px rgba(107, 42, 54, 0.1); }
+    .news-meta { display: flex; align-items: center; gap: 8px; flex: none; }
+    .news-date { color: #b0893e; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+    .news-top { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; padding: 2px 8px; border-radius: 6px; background: #2f80ed; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; }
+    .news-title { margin: 0; color: #3d4d73; font-size: 17px; font-weight: 700; line-height: 1.45; }
+    .news-more { color: #b0893e; font-weight: 700; white-space: nowrap; text-decoration: none; }
+    .news-detail { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(42, 24, 28, .46); }
+    .news-detail-card { width: min(680px, 100%); max-height: min(86vh, 760px); overflow: auto; background: #fff; border-radius: 18px; padding: 22px; }
+    .news-detail-card h2 { margin: 8px 0 12px; color: var(--wine); }
+    .news-detail-card p { margin: 0 0 12px; line-height: 1.75; white-space: pre-line; }
+    .news-detail-card img { display: block; width: 100%; max-height: 360px; object-fit: contain; margin: 0 0 14px; border-radius: 12px; background: #fff6f2; }
+    .news-detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
     .esg { background: #FBE6EA; padding: 78px 0; }
     .esg .center-copy { max-width: 760px; }
     .esg-list { display: grid; gap: 18px; }
@@ -517,8 +530,6 @@
     .esg .offer ul { margin: 0; padding-left: 1.2em; color: #6d4450; line-height: 1.75; }
     .esg .offer li + li { margin-top: 4px; }
     .offer[id] { scroll-margin-top: calc(var(--header) + 12px); }
-    .news-card { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: 0 10px 24px rgba(107, 42, 54, 0.08); }
-    .news-card h3 { margin: 0 0 6px; color: var(--wine); font-family: Calistoga, serif; font-weight: 400; }
     [data-content] { white-space: pre-line; }
     .hero-visual {
       position: relative;
@@ -1998,6 +2009,8 @@
       .oem-flow b { grid-row: span 2; margin: 0; }
       .oem-trust { padding: 22px 18px; }
       .hero-visual { height: 360px; }
+      .news-card { grid-template-columns: 1fr; gap: 8px; }
+      .news-more { justify-self: start; }
     }
     nav#site-nav > a,
     nav#site-nav > a:hover,
@@ -2493,6 +2506,15 @@
     .flavor-thumbs button:hover,
     .flavor-thumbs button:focus-visible { border-color: var(--wine); box-shadow: 0 0 0 2px var(--wine); }
     .can-dot:hover span, .can-dot:focus-visible span { background: var(--wine); transform: scale(1.35); }
+    button.news-card:not(:disabled):hover,
+    button.news-card:not(:disabled):focus-visible {
+      text-decoration: none;
+    }
+    button.news-card:hover .news-more,
+    button.news-card:focus-visible .news-more {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   </style>
 </head>
 <body>
@@ -4893,7 +4915,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
-  <script src="./supabase-live.js"></script>
+  <script src="./supabase-live.js?v=2"></script>
   <script src="./shop.js?v=16"></script>
 </body>
 </html>
