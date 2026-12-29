@@ -766,6 +766,7 @@
 
       <div id="panel-logins" hidden>
         <p class="hint" id="login-count"></p>
+        <p><button type="button" class="btn btn-line" id="login-csv"><span class="zh">下載CSV</span><span class="en">Download CSV</span></button></p>
         <div class="panel">
           <table>
             <thead>
@@ -1802,6 +1803,14 @@
         if (!dataCsvRows.length) { showAlert(officeAlert, t("目前沒有可下載的資料庫數據。", "There is no database data to download."), false); return; }
         downloadCsv("tzuspark-database.csv", dataCsvRows);
       });
+      document.getElementById("login-csv").addEventListener("click", async () => {
+        if (section !== "logins") return;
+        const { data, error } = await fetchLoginLogs();
+        if (error) { showAlert(officeAlert, officeError(error), false); return; }
+        const rows = data || [];
+        if (!rows.length) { showAlert(officeAlert, t("目前沒有可下載的登入紀錄。", "There are no sign-ins to download."), false); return; }
+        downloadCsv("tzuspark-logins.csv", loginCsvRows(rows));
+      });
       function actionButton(role, zh, en, filled) {
         const button = document.createElement("button");
         button.type = "button";
@@ -1894,8 +1903,30 @@
           list.append(row);
         });
       }
+      async function fetchLoginLogs(limit) {
+        const pageSize = 1000;
+        const all = [];
+        for (let from = 0; ; from += pageSize) {
+          const to = limit ? Math.min(from + pageSize, limit) - 1 : from + pageSize - 1;
+          if (to < from) break;
+          const { data, error } = await client.from("login_logs").select("email,display_name,role,created_at").order("created_at", { ascending: false }).range(from, to);
+          if (error) return { error };
+          const rows = data || [];
+          all.push(...rows);
+          if (rows.length < (to - from + 1) || (limit && all.length >= limit)) break;
+        }
+        return { data: limit ? all.slice(0, limit) : all };
+      }
+      function loginCsvRows(rows) {
+        return [[t("名稱", "Name"), t("帳號", "Account"), t("時間", "Time"), t("身分", "Role")]].concat(rows.map((row) => [
+          row.display_name || "—",
+          row.email || "—",
+          when(row.created_at),
+          roleLabel(row.role)
+        ]));
+      }
       async function loadLogins() {
-        const { data, error } = await client.from("login_logs").select("email,display_name,role,created_at").order("created_at", { ascending: false }).limit(80);
+        const { data, error } = await fetchLoginLogs(80);
         const body = document.getElementById("login-body");
         const count = document.getElementById("login-count");
         body.replaceChildren();
